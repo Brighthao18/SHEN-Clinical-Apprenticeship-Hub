@@ -46,6 +46,7 @@ function NavLink({ href, label, icon: Icon }: NavItem) {
   return (
     <Link
       href={href}
+      prefetch
       aria-current={active ? "page" : undefined}
       className={`focus-ring flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
         active ? "bg-jade-soft text-accent-strong" : "text-muted hover:bg-raised/70 hover:text-ink"
@@ -165,6 +166,7 @@ export function AppShell({ children, demo = false }: { children: React.ReactNode
             <Link
               key={href}
               href={href}
+              prefetch
               aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}
               className="focus-ring flex min-w-[4.6rem] flex-1 flex-col items-center gap-1 rounded-lg py-1 text-2xs leading-4 text-muted aria-[current=page]:bg-jade-soft aria-[current=page]:font-bold aria-[current=page]:text-accent-strong"
             >

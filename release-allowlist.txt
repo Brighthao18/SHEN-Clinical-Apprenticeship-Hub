@@ -232,6 +232,7 @@ apps/web/components/status-pill.tsx
 apps/web/components/theme-toggle.tsx
 apps/web/components/ui/button.tsx
 apps/web/components/ui/field.tsx
+apps/web/components/ui/intent-link.tsx
 apps/web/components/ui/notice.tsx
 apps/web/components/ui/page-header.tsx
 apps/web/components/ui/refresh-notice.tsx

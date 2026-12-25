@@ -12,6 +12,7 @@ import { RefreshNotice } from "@/components/ui/refresh-notice";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { prefetchApi, useApiQuery } from "@/lib/use-api-query";
 import type { PatientSummaryRead } from "@/lib/api-types.gen";
+import { IntentLink } from "@/components/ui/intent-link";
 
 type Patient = PatientSummaryRead;
 
@@ -99,11 +100,10 @@ export function PatientDirectory() {
             <RefreshNotice error={list.error} onRetry={() => void list.reload()} className="mb-3" />
             <div className="surface divide-y divide-line-soft overflow-hidden rounded-2xl">
               {patients.map((patient) => (
-                <Link
+                <IntentLink
                   key={patient.id}
                   href={`/patients/${patient.id}`}
-                  onPointerEnter={() => prefetchApi(`/api/v1/patients/${patient.id}?view=summary`)}
-                  onFocus={() => prefetchApi(`/api/v1/patients/${patient.id}?view=summary`)}
+                  onIntent={() => prefetchApi(`/api/v1/patients/${patient.id}?view=summary`)}
                   className="focus-ring flex items-center gap-4 px-4 py-4 hover:bg-sunken sm:px-5"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-jade-soft text-accent"><UserRound aria-hidden="true" size={19} /></span>
@@ -118,7 +118,7 @@ export function PatientDirectory() {
                     </p>
                   </div>
                   <ArrowRight aria-hidden="true" className="shrink-0 text-faint" size={17} />
-                </Link>
+                </IntentLink>
               ))}
             </div>
             {totalPages > 1 ? (

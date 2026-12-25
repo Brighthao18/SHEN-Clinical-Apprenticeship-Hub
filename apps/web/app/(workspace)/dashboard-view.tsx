@@ -26,6 +26,7 @@ import { prefetchApi, useApiQuery } from "@/lib/use-api-query";
 import { collectLocalContinueWork, type LocalContinueItem } from "@/lib/continue-work";
 import { inProgressNotesQuery, recentEncounterHref } from "@/lib/dashboard-work";
 import type { DashboardRead } from "@/lib/api-types.gen";
+import { IntentLink } from "@/components/ui/intent-link";
 
 type Dashboard = DashboardRead;
 
@@ -336,11 +337,10 @@ export function DashboardView() {
               {data.recent_encounters.length ? (
                 <div className="surface divide-y divide-line-soft overflow-hidden rounded-2xl">
                   {data.recent_encounters.map((encounter) => (
-                    <Link
+                    <IntentLink
                       href={recentEncounterHref(encounter.patient_id, encounter.id)}
                       key={encounter.id}
-                      onPointerEnter={() => prefetchApi(patientSummaryPath(encounter.patient_id))}
-                      onFocus={() => prefetchApi(patientSummaryPath(encounter.patient_id))}
+                      onIntent={() => prefetchApi(patientSummaryPath(encounter.patient_id))}
                       className="focus-ring flex items-center justify-between gap-4 px-5 py-4 hover:bg-sunken"
                     >
                       <div className="min-w-0">
@@ -350,7 +350,7 @@ export function DashboardView() {
                         <p className="mt-1 text-xs text-subtle">{new Date(encounter.encounter_at).toLocaleDateString("zh-CN")}</p>
                       </div>
                       <ArrowRight aria-hidden="true" className="shrink-0 text-faint" size={16} />
-                    </Link>
+                    </IntentLink>
                   ))}
                 </div>
               ) : (
@@ -363,11 +363,10 @@ export function DashboardView() {
               {data.recent_patients.length ? (
                 <div className="surface mb-6 divide-y divide-line-soft overflow-hidden rounded-2xl">
                   {data.recent_patients.map((patient) => (
-                    <Link
+                    <IntentLink
                       href={`/patients/${patient.id}`}
                       key={patient.id}
-                      onPointerEnter={() => prefetchApi(patientSummaryPath(patient.id))}
-                      onFocus={() => prefetchApi(patientSummaryPath(patient.id))}
+                      onIntent={() => prefetchApi(patientSummaryPath(patient.id))}
                       className="focus-ring flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-sunken"
                     >
                       <p className="truncate text-sm font-semibold text-ink">
@@ -377,7 +376,7 @@ export function DashboardView() {
                       <p className="shrink-0 text-xs text-subtle">
                         {patient.last_encounter_at ? `最近 ${new Date(patient.last_encounter_at).toLocaleDateString("zh-CN")}` : "暂无就诊"}
                       </p>
-                    </Link>
+                    </IntentLink>
                   ))}
                 </div>
               ) : null}
