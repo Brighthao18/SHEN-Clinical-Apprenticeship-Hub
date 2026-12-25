@@ -18,30 +18,11 @@ import { StatusPill } from "@/components/status-pill";
 import { apiFetch } from "@/lib/api";
 import { canRetryImportItem, isImportTerminalStatus } from "@/lib/import-status";
 import { RequestGeneration } from "@/lib/request-generation";
+import type { ImportBatchRead, ImportBatchSummaryRead } from "@/lib/api-types.gen";
 
-type ImportItem = {
-  id: string;
-  original_filename: string;
-  document_id: string;
-  status: string;
-  error_code: string | null;
-  patient_id: string | null;
-  encounter_id: string | null;
-};
-
-type ImportBatch = {
-  id: string;
-  label: string | null;
-  status: string;
-  total_items: number;
-  accepted_items: number;
-  review_items: number;
-  failed_items: number;
-  unresolved_items: number;
-  items: ImportItem[];
-};
-
-type ImportBatchSummary = Omit<ImportBatch, "items"> & { created_at: string };
+type ImportBatch = ImportBatchRead;
+type ImportItem = ImportBatch["items"][number];
+type ImportBatchSummary = ImportBatchSummaryRead;
 
 type Health = { ocr_provider: string };
 

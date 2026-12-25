@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.models.enums import NoteKind, ProcessingStatus, ReviewStatus
+from app.models.enums import AITaskType, NoteKind, ProcessingStatus, ReviewStatus, Sex
 
 
 class TokenResponse(BaseModel):
@@ -192,3 +192,69 @@ class PrescriptionDiffRead(BaseModel):
     current_encounter: PrescriptionDiffEncounterRead
     summary: PrescriptionDiffSummaryRead
     items: list[PrescriptionDiffItemRead]
+
+
+class PatientSummaryRead(BaseModel):
+    """One row of the patient directory. The name is already masked."""
+
+    id: uuid.UUID
+    internal_patient_code: str
+    display_name: str | None
+    sex: Sex
+    estimated_birth_year: int | None
+    first_encounter_at: datetime | None
+    last_encounter_at: datetime | None
+    encounter_count: int
+
+
+class PatientPageRead(BaseModel):
+    items: list[PatientSummaryRead]
+    limit: int
+    offset: int
+    total: int
+
+
+class DashboardCountsRead(BaseModel):
+    imported: int
+    accepted: int
+    unresolved: int
+    compatibility_reviews: int
+    new_patients: int
+    returning_patients: int
+
+
+class DashboardRecentPatientRead(BaseModel):
+    id: uuid.UUID
+    code: str
+    sex: Sex
+    last_encounter_at: datetime | None
+
+
+class DashboardRecentEncounterRead(BaseModel):
+    id: uuid.UUID
+    patient_id: uuid.UUID
+    encounter_at: datetime
+    chief_complaint: str | None
+
+
+class DashboardRecentAnalysisRead(BaseModel):
+    id: uuid.UUID
+    task_type: AITaskType
+    created_at: datetime
+
+
+class DashboardRecentNoteRead(BaseModel):
+    id: uuid.UUID
+    note_kind: NoteKind
+    created_at: datetime
+
+
+class DashboardRead(BaseModel):
+    timezone: str
+    week_start: date
+    ocr_provider: str
+    counts: DashboardCountsRead
+    recent_patients: list[DashboardRecentPatientRead]
+    recent_encounters: list[DashboardRecentEncounterRead]
+    recent_analyses: list[DashboardRecentAnalysisRead]
+    recent_notes: list[DashboardRecentNoteRead]

@@ -11,16 +11,9 @@ import { PageHeader } from "@/components/ui/page-header";
 import { RefreshNotice } from "@/components/ui/refresh-notice";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { prefetchApi, useApiQuery } from "@/lib/use-api-query";
+import type { PatientSummaryRead } from "@/lib/api-types.gen";
 
-type Patient = {
-  id: string;
-  internal_patient_code: string;
-  display_name: string | null;
-  sex: string;
-  estimated_birth_year: number | null;
-  last_encounter_at: string | null;
-  encounter_count: number;
-};
+type Patient = PatientSummaryRead;
 
 const PAGE_SIZE = 50;
 

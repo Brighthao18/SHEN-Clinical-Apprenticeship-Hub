@@ -13,26 +13,9 @@ import { ListSkeleton } from "@/components/ui/skeleton";
 import { apiContentUrl, apiFetch } from "@/lib/api";
 import { useApiQuery } from "@/lib/use-api-query";
 import { getIngestionReasonExplanation } from "@/lib/ingestion-reasons";
+import type { ReviewItemRead } from "@/lib/api-types.gen";
 
-type Review = {
-  id: string;
-  document_id: string;
-  encounter_id: string | null;
-  prescription_item_id: string | null;
-  issue_code: string;
-  field_path: string;
-  severity: string;
-  reason_category: string | null;
-  criticality: string | null;
-  blocking: boolean;
-  observed_value: Record<string, unknown>;
-  status: string;
-  resolution_note: string | null;
-  row_version: number;
-  created_at: string;
-  hospital: string | null;
-  encounter_date: string | null;
-};
+type Review = ReviewItemRead;
 
 type DrugOption = {
   id: string;

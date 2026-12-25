@@ -21,7 +21,7 @@ from app.models.domain import (
     PrescriptionItem,
     StudentNote,
 )
-from app.schemas.api import StudentNoteCreate, StudentNoteRead
+from app.schemas.api import PatientPageRead, StudentNoteCreate, StudentNoteRead
 
 router = APIRouter(tags=["patients"])
 DbSession = Annotated[Session, Depends(get_db)]
@@ -227,7 +227,7 @@ def _encounter_summaries(db: Session, patient_id: uuid.UUID) -> list[dict[str, A
     ]
 
 
-@router.get("/patients")
+@router.get("/patients", response_model=PatientPageRead)
 def list_patients(
     user: CurrentUser,
     db: DbSession,

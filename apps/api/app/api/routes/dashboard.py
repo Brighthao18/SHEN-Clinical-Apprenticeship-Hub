@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.security import CurrentUser
@@ -21,12 +21,13 @@ from app.models.domain import (
     StudentNote,
 )
 from app.models.enums import ProcessingStatus, ReviewStatus
+from app.schemas.api import DashboardRead
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 DbSession = Annotated[Session, Depends(get_db)]
 
 
-@router.get("")
+@router.get("", response_model=DashboardRead)
 def dashboard(user: CurrentUser, db: DbSession) -> dict[str, Any]:
     settings = get_settings()
     zone = ZoneInfo(settings.app_timezone)
@@ -84,11 +85,10 @@ def dashboard(user: CurrentUser, db: DbSession) -> dict[str, Any]:
         or 0
     )
 
+    # Only the internal code, sex and date are shown, so identity rows (names,
+    # record numbers) are deliberately not loaded here.
     recent_patients = db.scalars(
-        select(Patient)
-        .options(selectinload(Patient.identities))
-        .order_by(Patient.last_encounter_at.desc())
-        .limit(5)
+        select(Patient).order_by(Patient.last_encounter_at.desc()).limit(5)
     ).all()
     recent_encounters = db.scalars(
         select(Encounter).order_by(Encounter.encounter_at.desc()).limit(5)

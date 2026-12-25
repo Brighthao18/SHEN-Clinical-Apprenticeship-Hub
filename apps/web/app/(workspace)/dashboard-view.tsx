@@ -25,27 +25,9 @@ import { apiFetch } from "@/lib/api";
 import { prefetchApi, useApiQuery } from "@/lib/use-api-query";
 import { collectLocalContinueWork, type LocalContinueItem } from "@/lib/continue-work";
 import { inProgressNotesQuery, recentEncounterHref } from "@/lib/dashboard-work";
+import type { DashboardRead } from "@/lib/api-types.gen";
 
-type Dashboard = {
-  timezone: string;
-  week_start: string;
-  ocr_provider: string;
-  counts: {
-    imported: number;
-    accepted: number;
-    unresolved: number;
-    compatibility_reviews: number;
-    new_patients: number;
-    returning_patients: number;
-  };
-  recent_patients: Array<{ id: string; code: string; sex: string; last_encounter_at: string }>;
-  recent_encounters: Array<{
-    id: string;
-    patient_id: string;
-    encounter_at: string;
-    chief_complaint: string | null;
-  }>;
-};
+type Dashboard = DashboardRead;
 
 const countCards = [
   { key: "imported", label: "本周新导入", icon: FileUp, href: "/imports" },

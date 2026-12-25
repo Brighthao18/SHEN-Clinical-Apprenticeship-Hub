@@ -78,7 +78,7 @@ RUNS = 5
 # Statement budgets sit one above what each endpoint needs today, so a small
 # honest addition fits and a per-row lookup does not.
 BUDGETS: dict[str, tuple[int, int]] = {
-    "dashboard": (12, 600),
+    "dashboard": (11, 600),
     "patient list (50)": (5, 600),
     "patient workspace index (30 visits)": (7, 600),
     "one visit": (8, 600),

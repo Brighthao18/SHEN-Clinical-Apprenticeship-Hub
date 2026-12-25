@@ -134,6 +134,7 @@ apps/api/tests/fixtures/patient_longitudinal_analysis.json
 apps/api/tests/fixtures/prescription_diff_longitudinal.json
 apps/api/tests/test_ai_extraction.py
 apps/api/tests/test_ai_gateway.py
+apps/api/tests/test_api_types_generated.py
 apps/api/tests/test_apprenticeship_notes.py
 apps/api/tests/test_auth.py
 apps/api/tests/test_backup_status.py
@@ -253,6 +254,7 @@ apps/web/e2e/perf/page-walk.mjs
 apps/web/e2e/perf/run-perf.sh
 apps/web/e2e/run.mjs
 apps/web/eslint.config.mjs
+apps/web/lib/api-types.gen.ts
 apps/web/lib/api.ts
 apps/web/lib/continue-work.ts
 apps/web/lib/dashboard-work.ts
@@ -1021,6 +1023,7 @@ scripts/check_public_tree.py
 scripts/clinical_backup.py
 scripts/drill_container_checks.py
 scripts/fix_historical_ai_provenance.py
+scripts/generate_api_types.py
 scripts/mineru_calibration.py
 scripts/package_release.py
 scripts/production_restore_drill.py
