@@ -236,7 +236,7 @@ function exportVersion(version: NoteVersionData, patient: NoteHistory["patient"]
 function DiffRegionView({ region, index }: { region: ReturnType<typeof diffRegions>[number]; index: number }) {
   if (region.type === "gap") {
     return (
-      <li className="py-1 text-center text-xs text-stone-400" aria-label={`${region.count} 行未变`}>
+      <li className="py-1 text-center text-xs text-faint" aria-label={`${region.count} 行未变`}>
         …（{region.count} 行未变）…
       </li>
     );
@@ -252,7 +252,7 @@ function DiffRegionView({ region, index }: { region: ReturnType<typeof diffRegio
                 ? "rounded bg-emerald-50 px-2 py-0.5 text-emerald-800"
                 : line.type === "removed"
                   ? "rounded bg-rose-50 px-2 py-0.5 text-rose-800"
-                  : "px-2 py-0.5 text-stone-400"
+                  : "px-2 py-0.5 text-faint"
             }
           >
             {line.type === "added" ? "+ " : line.type === "removed" ? "− " : "  "}
@@ -885,7 +885,7 @@ export function NoteWorkspace({
 
   const pendingSummary = pendingCheckSummary(pendingChecks);
 
-  if (loading) return <div className="mt-4 h-40 animate-pulse rounded-xl bg-stone-100" />;
+  if (loading) return <div className="mt-4 h-40 animate-pulse rounded-xl bg-sunken-strong" />;
 
   const evidenceRefs = selected?.structured_output?.evidence_refs ?? [];
   // 正文范围的确定性检查（随编辑实时更新）：呈现文本的系统附录只含范围内
@@ -918,14 +918,14 @@ export function NoteWorkspace({
             有 {pendingSummary.total} 次保存的入库结果尚未确认：{pendingSummary.parts.join("；")}。可稍后再次核对；用原内容重试也不会产生重复版本（同一标识由服务端幂等收敛）。
           </p>
           <p className="mt-1">
-            <button type="button" disabled={busy !== "" || !pendingChannel.recheckableCount} onClick={() => void recheckPendingSaves()} className="focus-ring rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-800 disabled:opacity-60"><Search aria-hidden="true" size={13} />再次核对</button>
+            <button type="button" disabled={busy !== "" || !pendingChannel.recheckableCount} onClick={() => void recheckPendingSaves()} className="focus-ring rounded-lg border border-amber-300 bg-raised px-3 py-1.5 text-xs font-semibold text-amber-800 disabled:opacity-60"><Search aria-hidden="true" size={13} />再次核对</button>
           </p>
           <ul className="mt-2 space-y-2">
             {pendingChecks.map((check) => (
               <li key={check.entry.requestId} className="flex flex-wrap items-center justify-between gap-2">
                 <span className="min-w-0 flex-1 truncate">
                   {describePendingSaveEntry(check.entry)}
-                  <span className={`ml-2 rounded px-1.5 py-0.5 text-[10px] font-semibold ${PENDING_STATUS_VIEW[check.status].className}`}>
+                  <span className={`ml-2 rounded px-1.5 py-0.5 text-2xs font-semibold ${PENDING_STATUS_VIEW[check.status].className}`}>
                     {PENDING_STATUS_VIEW[check.status].label}
                   </span>
                 </span>
@@ -933,7 +933,7 @@ export function NoteWorkspace({
                   {check.status !== "verifying" ? (
                     <>
                       <button type="button" disabled={busy !== ""} onClick={() => void retryPendingSave(check.entry)} className="focus-ring inline-flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"><RefreshCw aria-hidden="true" size={13} />用原内容重试</button>
-                      <button type="button" disabled={busy !== ""} onClick={() => pendingChannel.drop(check.entry)} className="focus-ring inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs text-amber-800 disabled:opacity-60"><Trash2 aria-hidden="true" size={13} />丢弃记录</button>
+                      <button type="button" disabled={busy !== ""} onClick={() => pendingChannel.drop(check.entry)} className="focus-ring inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-raised px-3 py-1.5 text-xs text-amber-800 disabled:opacity-60"><Trash2 aria-hidden="true" size={13} />丢弃记录</button>
                     </>
                   ) : null}
                 </span>
@@ -961,13 +961,13 @@ export function NoteWorkspace({
                 >
                   <span className="min-w-0 flex-1 truncate">
                     {isResumeTarget ? (
-                      <span className="mr-2 inline-block rounded bg-amber-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">继续目标</span>
+                      <span className="mr-2 inline-block rounded bg-amber-600 px-1.5 py-0.5 text-2xs font-semibold text-white">继续目标</span>
                     ) : null}
                     基于 v{record.version} · {new Date(record.savedAt).toLocaleString("zh-CN")} · {record.text.length} 字
                   </span>
                   <span className="flex shrink-0 gap-2">
                     <button type="button" onClick={() => restoreBuffer(record)} className="focus-ring inline-flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white"><RotateCcw aria-hidden="true" size={13} />恢复编辑</button>
-                    <button type="button" onClick={() => discardBuffer(record)} className="focus-ring inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs text-amber-800"><Trash2 aria-hidden="true" size={13} />丢弃</button>
+                    <button type="button" onClick={() => discardBuffer(record)} className="focus-ring inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-raised px-3 py-1.5 text-xs text-amber-800"><Trash2 aria-hidden="true" size={13} />丢弃</button>
                   </span>
                 </li>
               );
@@ -977,13 +977,13 @@ export function NoteWorkspace({
       ) : null}
 
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <label className="text-xs font-semibold text-stone-600">
+        <label className="text-xs font-semibold text-muted">
           版本历史（所有版本永久保留）
           <select
             value={selected?.id ?? ""}
             disabled={busy !== "" || loading}
             onChange={(event) => selectVersion(event.target.value)}
-            className="focus-ring mt-1 block rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-normal"
+            className="focus-ring mt-1 block rounded-xl border border-line bg-raised px-3 py-2 text-sm font-normal"
           >
             {history?.versions.map((version) => (
               <option key={version.id} value={version.id}>
@@ -996,7 +996,7 @@ export function NoteWorkspace({
           type="button"
           onClick={regenerate}
           disabled={busy !== "" || loading}
-          className="focus-ring inline-flex items-center gap-2 rounded-xl border border-[#9bc5b8] bg-[#eef7f3] px-3 py-2 text-sm font-medium text-[#175849] disabled:opacity-60"
+          className="focus-ring inline-flex items-center gap-2 rounded-xl border border-jade-line bg-jade-tint px-3 py-2 text-sm font-medium text-accent-strong disabled:opacity-60"
         >
           {busy === "regen" ? <LoaderCircle aria-hidden="true" className="animate-spin" size={15} /> : <RefreshCw aria-hidden="true" size={15} />}
           重新生成（不覆盖旧草稿）
@@ -1004,7 +1004,7 @@ export function NoteWorkspace({
       </div>
 
       {selected ? (
-        <div className="mt-3 rounded-xl border border-stone-200 bg-white p-3 text-[11px] text-stone-500">
+        <div className="mt-3 rounded-xl border border-line-soft bg-raised p-3 text-2xs text-subtle">
           <span className={`mr-2 rounded px-1.5 py-0.5 font-semibold ${selected.version_type === "ai_draft" ? "bg-amber-100 text-amber-800" : "bg-blue-100 text-blue-800"}`}>
             {versionTypeLabels[selected.version_type] ?? selected.version_type}
           </span>
@@ -1023,7 +1023,7 @@ export function NoteWorkspace({
           <button
             type="button"
             onClick={() => exportVersion(selected, history?.patient ?? null)}
-            className="focus-ring ml-2 inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-[#faf8f2] px-2 py-1 text-[11px] font-medium text-stone-600"
+            className="focus-ring ml-2 inline-flex items-center gap-1 rounded-lg border border-line bg-sunken px-2 py-1 text-2xs font-medium text-muted"
           >
             <Download aria-hidden="true" size={12} />
             导出当前版本 (.md)
@@ -1055,12 +1055,12 @@ export function NoteWorkspace({
           <ul className="mt-1 space-y-1">
             {scopeFindings.map((finding) => (
               <li key={finding.identifier} className="break-all">
-                <span className="mr-1.5 rounded px-1.5 py-0.5 text-[10px] font-semibold text-white" style={{ backgroundColor: finding.kind === "out_of_scope_encounter" ? "#b45309" : "#78716c" }}>
+                <span className={`mr-1.5 rounded px-1.5 py-0.5 text-2xs font-semibold text-white ${finding.kind === "out_of_scope_encounter" ? "bg-fill-warn" : "bg-fill-neutral"}`}>
                   {finding.kind === "out_of_scope_encounter" ? "范围外就诊" : "未识别标识"}
                 </span>
-                <span className="font-mono text-[10px]">{finding.identifier}</span>
+                <span className="font-mono text-2xs">{finding.identifier}</span>
                 {finding.locations.length ? (
-                  <ul className="mt-0.5 space-y-0.5 font-sans text-stone-600">
+                  <ul className="mt-0.5 space-y-0.5 font-sans text-muted">
                     {finding.locations.map((location) => (
                       <li key={location.line} className="truncate">
                         行 {location.line}：{location.snippet}
@@ -1068,7 +1068,7 @@ export function NoteWorkspace({
                     ))}
                   </ul>
                 ) : finding.inStructuredRefs ? (
-                  <span className="ml-2 font-sans text-stone-600">· AI 证据引用</span>
+                  <span className="ml-2 font-sans text-muted">· AI 证据引用</span>
                 ) : null}
               </li>
             ))}
@@ -1080,9 +1080,9 @@ export function NoteWorkspace({
       ) : null}
 
       {previousVersion && selected ? (
-        <details className="mt-3 rounded-xl border border-stone-200 bg-[#faf8f2] p-4">
-          <summary className="focus-ring flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-stone-700">
-            <BookOpenText aria-hidden="true" size={15} className="text-[#1f6857]" />
+        <details className="mt-3 rounded-xl border border-line-soft bg-sunken p-4">
+          <summary className="focus-ring flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-ink-soft">
+            <BookOpenText aria-hidden="true" size={15} className="text-accent" />
             与上一版（v{previousVersion.version}）对比，看这次改了什么
             <ChevronDown aria-hidden="true" size={15} />
           </summary>
@@ -1098,12 +1098,12 @@ export function NoteWorkspace({
           setEdit({ versionId: selected?.id ?? "", text: event.target.value })
         }
         rows={18}
-        className="focus-ring mt-3 w-full rounded-xl border border-stone-300 bg-white p-4 font-mono text-[13px] leading-6 text-stone-800"
+        className="focus-ring mt-3 w-full rounded-xl border border-line bg-raised p-4 font-mono text-xs leading-6 text-ink"
       />
 
       <p
         role="status"
-        className={`mt-2 text-xs font-medium ${dirty ? "text-amber-700" : "text-stone-400"}`}
+        className={`mt-2 text-xs font-medium ${dirty ? "text-amber-700" : "text-faint"}`}
       >
         {dirty
           ? bufferHealthy
@@ -1117,7 +1117,7 @@ export function NoteWorkspace({
           type="button"
           onClick={() => saveRevision(false)}
           disabled={busy !== "" || !selected || !canSaveNoteVersion(selected.version_type, selected.content, displayedContent, false)}
-          className="focus-ring inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 disabled:opacity-60"
+          className="focus-ring inline-flex items-center gap-2 rounded-xl border border-line bg-raised px-4 py-2.5 text-sm font-medium text-ink-soft disabled:opacity-60"
         >
           {busy === "draft" ? <LoaderCircle aria-hidden="true" className="animate-spin" size={15} /> : <PencilLine aria-hidden="true" size={15} />}
           保存为草稿
@@ -1126,7 +1126,7 @@ export function NoteWorkspace({
           type="button"
           onClick={() => saveRevision(true)}
           disabled={busy !== "" || !selected || !canSaveNoteVersion(selected.version_type, selected.content, displayedContent, true)}
-          className="focus-ring inline-flex items-center gap-2 rounded-xl bg-[#1f6857] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
         >
           {busy === "final" ? <LoaderCircle aria-hidden="true" className="animate-spin" size={15} /> : <Stamp aria-hidden="true" size={15} />}
           保存最终版
@@ -1135,27 +1135,27 @@ export function NoteWorkspace({
           type="button"
           onClick={openEvidencePanel}
           disabled={busy !== "" || !selected || displayedContent.trim().length === 0}
-          className="focus-ring inline-flex items-center gap-2 rounded-xl border border-[#9bc5b8] bg-[#eef7f3] px-4 py-2.5 text-sm font-medium text-[#175849] disabled:opacity-60"
+          className="focus-ring inline-flex items-center gap-2 rounded-xl border border-jade-line bg-jade-tint px-4 py-2.5 text-sm font-medium text-accent-strong disabled:opacity-60"
         >
           <FileSearch aria-hidden="true" size={15} />
           更新依据…
         </button>
       </div>
-      <p className="mt-2 text-xs font-medium text-stone-500">
+      <p className="mt-2 text-xs font-medium text-subtle">
         保存最终版表示你已人工核对正文与所选依据；系统仅检查显式标识引用。
       </p>
-      <p className="mt-1 text-xs text-stone-400">
+      <p className="mt-1 text-xs text-faint">
         每次保存都会产生新版本；原始 AI 草稿与你的原稿永远不会被覆盖。「更新依据」先按你正在查看的版本预览变化（医案可调整就诊集合，跟师笔记范围固定），确认后携带预览凭证保存新草稿；若采用前资料再次变化，服务端会要求重新预览。需要新的 AI 草稿时使用「重新生成」，两者相互独立。
       </p>
 
       {evidencePanelOpen ? (
-        <div className="mt-3 rounded-xl border border-stone-200 bg-white p-4">
-          <p className="text-xs font-semibold text-stone-700">
+        <div className="mt-3 rounded-xl border border-line-soft bg-raised p-4">
+          <p className="text-xs font-semibold text-ink-soft">
             {isTeacherNote
               ? "更新依据（跟师笔记固定关联一次就诊，不调整范围）"
               : "更新依据（医案整理可选择多次就诊）"}
           </p>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-subtle">
             {isTeacherNote
               ? "按当前数据库资料重算这一诊的写作材料；只有点击“采用”才会生成新草稿。"
               : "勾选后自动预览将要发生的变化；只有点击“采用”才会生成新草稿。"}{" "}
@@ -1168,9 +1168,9 @@ export function NoteWorkspace({
                 .filter((row) => !isTeacherNote || evidenceDraft.includes(row.id))
                 .map((row) => (
                   <li key={row.id}>
-                    <label className="flex items-center gap-2 text-xs text-stone-700">
+                    <label className="flex items-center gap-2 text-xs text-ink-soft">
                       {isTeacherNote ? (
-                        <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-500">
+                        <span className="rounded bg-sunken-strong px-1.5 py-0.5 text-2xs font-semibold text-subtle">
                           固定依据
                         </span>
                       ) : (
@@ -1179,7 +1179,7 @@ export function NoteWorkspace({
                           checked={evidenceDraft.includes(row.id)}
                           onChange={() => toggleEvidenceEncounter(row.id)}
                           disabled={evidencePreviewState.loading}
-                          className="accent-[#1f6857]"
+                          className="accent-jade"
                         />
                       )}
                       <span>
@@ -1190,18 +1190,18 @@ export function NoteWorkspace({
                 ))}
             </ul>
           ) : (
-            <p className="mt-3 text-xs text-stone-400" aria-busy="true">
+            <p className="mt-3 text-xs text-faint" aria-busy="true">
               {evidencePreviewState.loading ? "正在读取就诊列表…" : "暂无可选就诊。"}
             </p>
           )}
           {evidencePreviewState.loading && evidencePreview ? (
-            <p className="mt-2 text-xs text-stone-400" aria-busy="true">正在预览所选范围…</p>
+            <p className="mt-2 text-xs text-faint" aria-busy="true">正在预览所选范围…</p>
           ) : null}
           {evidencePreviewState.error ? (
             <p role="alert" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{evidencePreviewState.error}</p>
           ) : null}
           {activePreview && !evidencePreviewState.loading && !evidencePreviewState.error ? (
-            <div className="mt-3 rounded-lg bg-[#faf8f2] p-3 text-xs leading-5 text-stone-600">
+            <div className="mt-3 rounded-lg bg-sunken p-3 text-xs leading-5 text-muted">
               <p>
                 基于 v{activePreview.based_on_version.version} 的依据：{activePreview.current.evidence_encounters.length} 次就诊 → 所选：
                 {activePreview.proposal.evidence_encounters.length} 次就诊；拟新增 {activePreview.proposal.added.length} 次、拟移除{" "}
@@ -1235,7 +1235,7 @@ export function NoteWorkspace({
                 evidenceDraft.length === 0 ||
                 displayedContent.trim().length === 0
               }
-              className="focus-ring inline-flex items-center gap-2 rounded-xl bg-[#1f6857] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
               <Stamp aria-hidden="true" size={14} />
               采用所选资料（保存新草稿）
@@ -1243,7 +1243,7 @@ export function NoteWorkspace({
             <button
               type="button"
               onClick={closeEvidencePanel}
-              className="focus-ring rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm text-stone-600"
+              className="focus-ring rounded-xl border border-line bg-raised px-4 py-2 text-sm text-muted"
             >
               收起
             </button>
@@ -1251,13 +1251,13 @@ export function NoteWorkspace({
         </div>
       ) : null}
 
-      <details className="mt-4 rounded-xl border border-stone-200 bg-[#faf8f2] p-4">
-        <summary className="focus-ring flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-stone-700">
-          <BookOpenText aria-hidden="true" size={16} className="text-[#1f6857]" />
+      <details className="mt-4 rounded-xl border border-line-soft bg-sunken p-4">
+        <summary className="focus-ring flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-ink-soft">
+          <BookOpenText aria-hidden="true" size={16} className="text-accent" />
           内容依据（Encounter 与证据）
           <ChevronDown aria-hidden="true" size={15} />
         </summary>
-        <div className="mt-3 space-y-2 text-xs text-stone-600">
+        <div className="mt-3 space-y-2 text-xs text-muted">
           <p className="flex flex-wrap items-center gap-1.5">
             <Landmark aria-hidden="true" size={13} />
             来源就诊：
@@ -1265,7 +1265,7 @@ export function NoteWorkspace({
               <Link
                 key={id}
                 href={`/patients/${selected.patient_id}?encounter=${id}`}
-                className="focus-ring rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#1f6857] underline decoration-dotted"
+                className="focus-ring rounded bg-raised px-1.5 py-0.5 font-mono text-2xs text-accent underline decoration-dotted"
               >
                 {id}
               </Link>
@@ -1274,8 +1274,8 @@ export function NoteWorkspace({
           {evidenceRefs.length ? (
             <ul className="space-y-1.5">
               {evidenceRefs.map((item) => (
-                <li key={item.evidence_ref_id} className="rounded-lg bg-white px-3 py-2">
-                  <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-500">
+                <li key={item.evidence_ref_id} className="rounded-lg bg-raised px-3 py-2">
+                  <span className="rounded bg-sunken-strong px-1.5 py-0.5 text-2xs text-subtle">
                     {evidenceTypeLabels[item.evidence_type] ?? item.evidence_type}
                   </span>
                   <span className="ml-2">{item.claim}</span>
@@ -1288,7 +1288,7 @@ export function NoteWorkspace({
         </div>
       </details>
 
-      <p className="mt-3 flex items-center gap-1.5 text-xs text-stone-400">
+      <p className="mt-3 flex items-center gap-1.5 text-xs text-faint">
         <Save aria-hidden="true" size={13} />
         系统只负责把真实病例资料组织成可靠草稿；师承材料以你的定稿为准。
       </p>
@@ -1300,7 +1300,7 @@ function VersionDiff({ previousContent, currentContent }: { previousContent: str
   const lines = diffLines(previousContent, currentContent);
   if (!lines) {
     return (
-      <p className="mt-3 rounded-lg bg-white px-3 py-2 text-xs text-stone-500">
+      <p className="mt-3 rounded-lg bg-raised px-3 py-2 text-xs text-subtle">
         版本内容过长，未生成行级对比；请直接阅读上下两版正文。
       </p>
     );
@@ -1309,12 +1309,12 @@ function VersionDiff({ previousContent, currentContent }: { previousContent: str
   const changedCount = lines.filter((line) => line.type !== "same").length;
   if (!changedCount) {
     return (
-      <p className="mt-3 rounded-lg bg-white px-3 py-2 text-xs text-stone-500">两版正文完全一致（可能是仅保存动作）。</p>
+      <p className="mt-3 rounded-lg bg-raised px-3 py-2 text-xs text-subtle">两版正文完全一致（可能是仅保存动作）。</p>
     );
   }
   return (
     <div className="mt-3">
-      <p className="text-xs text-stone-500">共 {changedCount} 处行级变化（绿为新增，红为删除）。</p>
+      <p className="text-xs text-subtle">共 {changedCount} 处行级变化（绿为新增，红为删除）。</p>
       <ul className="mt-2 space-y-2">
         {regions.map((region, index) => (
           <DiffRegionView key={index} region={region} index={index} />

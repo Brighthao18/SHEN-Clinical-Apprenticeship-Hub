@@ -146,17 +146,17 @@ export function CaseRecordPanel({
     <section id="case-record" className="surface mt-7 scroll-mt-5 rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div className="max-w-2xl">
-          <div className="flex items-center gap-2 text-[#1f6857]">
+          <div className="flex items-center gap-2 text-accent">
             <ScrollText aria-hidden="true" size={20} />
-            <h2 className="font-bold text-stone-900">医案整理</h2>
+            <h2 className="font-bold text-ink">医案整理</h2>
           </div>
-          <p className="mt-2 text-sm leading-6 text-stone-500">
+          <p className="mt-2 text-sm leading-6 text-subtle">
             按就诊时间顺序整理一段真实病程：初诊、二诊……方药变化直接引用 Phase 7 确定性 Diff，
             按语单独标注为 AI 辅助理解。AI 只产出草稿，最终医案由你定稿。
           </p>
         </div>
         {caseNotes.length ? (
-          <label className="text-xs font-medium text-stone-500">
+          <label className="text-xs font-medium text-subtle">
             查看已有医案（共 {notesTotal} 篇，按最近更新排序）
             <select
               value={activeId}
@@ -164,7 +164,7 @@ export function CaseRecordPanel({
                 if (!confirmLeaveEditor()) return;
                 setSelectedId(event.target.value);
               }}
-              className="focus-ring mt-1 block rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700"
+              className="focus-ring mt-1 block rounded-xl border border-line bg-raised px-3 py-2 text-sm text-ink-soft"
             >
               {caseNotes.map((note) => (
                 <option key={note.note_id} value={note.note_id}>
@@ -186,7 +186,7 @@ export function CaseRecordPanel({
                 type="button"
                 onClick={() => void loadMore()}
                 disabled={loadingMore}
-                className="focus-ring rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-600 disabled:opacity-50"
+                className="focus-ring rounded-lg border border-line bg-raised px-2.5 py-1.5 text-xs text-muted disabled:opacity-50"
               >
                 {loadingMore ? "正在加载更多医案…" : `显示更多医案（已加载 ${caseNotes.length} / ${notesTotal}）`}
               </button>
@@ -195,25 +195,25 @@ export function CaseRecordPanel({
         ) : null}
       </div>
 
-      <div className="mt-5 grid gap-3 rounded-xl border border-stone-200 bg-[#faf8f2] p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label className="text-xs font-semibold text-stone-600">
+      <div className="mt-5 grid gap-3 rounded-xl border border-line-soft bg-sunken p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+        <label className="text-xs font-semibold text-muted">
           开始就诊
           <select
             value={startId}
             onChange={(event) => setStartId(event.target.value)}
-            className="focus-ring mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal"
+            className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm font-normal"
           >
             {ordered.map((encounter) => (
               <option key={encounter.id} value={encounter.id}>{displayDate(encounter.encounter_at)}</option>
             ))}
           </select>
         </label>
-        <label className="text-xs font-semibold text-stone-600">
+        <label className="text-xs font-semibold text-muted">
           结束就诊
           <select
             value={endId}
             onChange={(event) => setEndId(event.target.value)}
-            className="focus-ring mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal"
+            className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm font-normal"
           >
             {ordered.map((encounter) => (
               <option key={encounter.id} value={encounter.id}>{displayDate(encounter.encounter_at)}</option>
@@ -224,7 +224,7 @@ export function CaseRecordPanel({
           type="button"
           onClick={generate}
           disabled={generating || !ordered.length}
-          className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl bg-[#1f6857] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
         >
           {generating ? <LoaderCircle aria-hidden="true" className="animate-spin" size={17} /> : <BookOpenText aria-hidden="true" size={17} />}
           整理医案（新草稿）
@@ -236,12 +236,12 @@ export function CaseRecordPanel({
           {error}
         </p>
       ) : null}
-      {!notes ? <div className="mt-5 h-32 animate-pulse rounded-xl bg-stone-100" /> : null}
+      {!notes ? <div className="mt-5 h-32 animate-pulse rounded-xl bg-sunken-strong" /> : null}
       {notes && !activeId ? (
-        <div className="mt-5 rounded-xl border border-dashed border-stone-300 px-5 py-8 text-center">
-          <Sparkles aria-hidden="true" className="mx-auto text-stone-400" size={22} />
-          <p className="mt-2 text-sm font-semibold text-stone-700">尚无医案</p>
-          <p className="mt-1 text-xs text-stone-500">选择就诊范围后点击“整理医案”，生成可编辑的草稿。</p>
+        <div className="mt-5 rounded-xl border border-dashed border-line px-5 py-8 text-center">
+          <Sparkles aria-hidden="true" className="mx-auto text-faint" size={22} />
+          <p className="mt-2 text-sm font-semibold text-ink-soft">尚无医案</p>
+          <p className="mt-1 text-xs text-subtle">选择就诊范围后点击“整理医案”，生成可编辑的草稿。</p>
         </div>
       ) : null}
 

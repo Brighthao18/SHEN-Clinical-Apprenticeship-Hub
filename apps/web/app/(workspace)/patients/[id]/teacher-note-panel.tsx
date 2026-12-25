@@ -106,21 +106,21 @@ export function TeacherNotePanel({
 
   if (!notes) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-[#faf8f2] p-4">
-        <div className="h-24 animate-pulse rounded-lg bg-stone-100" />
+      <div className="rounded-xl border border-line-soft bg-sunken p-4">
+        <div className="h-24 animate-pulse rounded-lg bg-sunken-strong" />
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-[#bcd8ce] bg-[#f4faf7] p-4">
+    <div className="rounded-xl border border-jade-line-soft bg-jade-wash p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="flex items-center gap-2 text-sm font-bold text-stone-900">
-            <BookOpenText aria-hidden="true" size={17} className="text-[#1f6857]" />
+          <p className="flex items-center gap-2 text-sm font-bold text-ink">
+            <BookOpenText aria-hidden="true" size={17} className="text-accent" />
             跟师笔记（师承写作 · Phase 9）
           </p>
-          <p className="mt-1 text-xs leading-5 text-stone-500">
+          <p className="mt-1 text-xs leading-5 text-subtle">
             围绕本次就诊，把结构化事实、学生补录与确定性处方变化整理成七段式草稿；
             “老师观点”只能来自你记录的口头补录，其余为标注过的学习理解。
           </p>
@@ -130,7 +130,7 @@ export function TeacherNotePanel({
             type="button"
             onClick={generate}
             disabled={generating}
-            className="focus-ring inline-flex items-center gap-2 rounded-xl bg-[#1f6857] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+            className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {generating ? <LoaderCircle aria-hidden="true" className="animate-spin" size={16} /> : <Sparkles aria-hidden="true" size={16} />}
             生成跟师笔记草稿
@@ -145,7 +145,7 @@ export function TeacherNotePanel({
       {activeId ? (
         <>
           {matching.length > 1 ? (
-            <label className="mt-3 block text-xs font-semibold text-stone-600">
+            <label className="mt-3 block text-xs font-semibold text-muted">
               选择笔记
               <select
                 value={activeId}
@@ -153,7 +153,7 @@ export function TeacherNotePanel({
                   if (!confirmLeaveEditor()) return;
                   setActiveNoteId(event.target.value);
                 }}
-                className="focus-ring mt-1 block rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-normal"
+                className="focus-ring mt-1 block rounded-xl border border-line bg-raised px-3 py-2 text-sm font-normal"
               >
                 {matching.map((note) => (
                   <option key={note.note_id} value={note.note_id}>

@@ -42,19 +42,19 @@ export function WritingWorkspace({
   if (error) {
     return (
       <div>
-        <Link href="/notes" className="focus-ring inline-flex items-center gap-1 text-sm text-[#1f6857]">
+        <Link href="/notes" className="focus-ring inline-flex items-center gap-1 text-sm text-accent">
           <ArrowLeft aria-hidden="true" size={15} /> 返回写作库
         </Link>
         <div className="mt-4">
           <EmptyState title="作品暂时无法读取" detail={error} />
-          <button type="button" onClick={() => void load()} className="focus-ring mt-3 rounded-xl border border-stone-300 px-4 py-2 text-sm">重试</button>
+          <button type="button" onClick={() => void load()} className="focus-ring mt-3 rounded-xl border border-line px-4 py-2 text-sm">重试</button>
         </div>
       </div>
     );
   }
 
   if (!history) {
-    return <div className="h-80 animate-pulse rounded-2xl bg-white/60" aria-busy="true" />;
+    return <div className="h-80 animate-pulse rounded-2xl bg-raised/60" aria-busy="true" />;
   }
 
   const latest = history.versions.at(-1);
@@ -68,25 +68,25 @@ export function WritingWorkspace({
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/notes" className="focus-ring inline-flex items-center gap-1 text-sm text-[#1f6857]">
+      <Link href="/notes" className="focus-ring inline-flex items-center gap-1 text-sm text-accent">
         <ArrowLeft aria-hidden="true" size={15} /> 返回写作库
       </Link>
 
       <header className="surface mt-3 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="flex items-center gap-2 text-sm font-medium text-[#1f6857]">
+            <p className="flex items-center gap-2 text-sm font-medium text-accent">
               {history.note_type === "teacher_note" ? <BookOpenText aria-hidden="true" size={15} /> : <ScrollText aria-hidden="true" size={15} />}
               师承写作 · {typeLabel}
             </p>
-            <h1 className="mt-1 text-xl font-bold tracking-tight text-stone-900 sm:text-2xl">
+            <h1 className="mt-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">
               {latest?.title || typeLabel}
             </h1>
           </div>
           {history.patient ? (
             <Link
               href={patientHref}
-              className="focus-ring inline-flex items-center gap-2 rounded-xl border border-[#9bc5b8] bg-[#eef7f3] px-4 py-2.5 text-sm font-semibold text-[#175849]"
+              className="focus-ring inline-flex items-center gap-2 rounded-xl border border-jade-line bg-jade-tint px-4 py-2.5 text-sm font-semibold text-accent-strong"
             >
               <UserRound aria-hidden="true" size={15} />
               {history.patient.internal_patient_code}
@@ -95,7 +95,7 @@ export function WritingWorkspace({
             </Link>
           ) : null}
         </div>
-        <p className="mt-2 text-xs leading-5 text-stone-500">
+        <p className="mt-2 text-xs leading-5 text-subtle">
           编辑与定稿都在这里完成；内容依据保留来源就诊，可随时回到患者时间线核对。
         </p>
         {history.evidence_window && history.evidence_window.later_encounter_count > 0 ? (

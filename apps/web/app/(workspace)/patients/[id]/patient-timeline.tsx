@@ -649,7 +649,7 @@ export function PatientTimeline({
   }
 
   if (error && !patient) return <EmptyState title="患者工作区暂时无法读取" detail={error} />;
-  if (!patient) return <div className="h-80 animate-pulse rounded-2xl bg-white/60" />;
+  if (!patient) return <div className="h-80 animate-pulse rounded-2xl bg-raised/60" />;
 
   const summaries = patient.encounters;
   const selectedSummary = summaries.find((item) => item.id === selectedId) ?? summaries[0];
@@ -669,8 +669,8 @@ export function PatientTimeline({
 
   const dateIndex = (
     <div className="surface rounded-2xl p-3">
-      <p className="flex items-center gap-2 px-2 pb-2 pt-1 text-xs font-bold tracking-wide text-stone-500">
-        <CalendarDays aria-hidden="true" size={14} className="text-[#1f6857]" />
+      <p className="flex items-center gap-2 px-2 pb-2 pt-1 text-xs font-bold tracking-wide text-subtle">
+        <CalendarDays aria-hidden="true" size={14} className="text-accent" />
         就诊索引（{summaries.length}）
       </p>
       <div className="flex gap-2 overflow-x-auto lg:max-h-[60vh] lg:flex-col lg:overflow-y-auto">
@@ -684,15 +684,15 @@ export function PatientTimeline({
               aria-current={active ? "true" : undefined}
               className={`focus-ring shrink-0 rounded-xl border px-3 py-2 text-left text-sm transition-colors lg:w-full lg:shrink ${
                 active
-                  ? "border-[#1f6857] bg-[#eef7f3] font-semibold text-[#175849]"
-                  : "border-stone-200 bg-white text-stone-600 hover:border-[#9bc5b8]"
+                  ? "border-accent bg-jade-tint font-semibold text-accent-strong"
+                  : "border-line-soft bg-raised text-muted hover:border-jade-line"
               }`}
             >
               <span className="block whitespace-nowrap font-medium lg:whitespace-normal">{formatDay(encounter.encounter_at)}</span>
-              <span className="mt-0.5 hidden max-w-[15rem] truncate text-xs text-stone-400 lg:block">
+              <span className="mt-0.5 hidden max-w-[15rem] truncate text-xs text-faint lg:block">
                 {encounter.chief_complaint_raw || "主诉未记录"}
               </span>
-              <span className="mt-0.5 hidden text-[11px] text-stone-400 lg:block">
+              <span className="mt-0.5 hidden text-2xs text-faint lg:block">
                 {encounter.prescription_item_count} 味药
                 {encounter.student_note_count ? ` · 补录 ${encounter.student_note_count}` : ""}
               </span>
@@ -708,25 +708,25 @@ export function PatientTimeline({
       <header className="surface rounded-2xl p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
-            <p className="text-sm font-medium text-[#1f6857]">患者工作区</p>
+            <p className="text-sm font-medium text-accent">患者工作区</p>
             <div className="mt-1 flex flex-wrap items-baseline gap-3">
-              <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">{patient.internal_patient_code}</h1>
-              {patient.display_name ? <span className="text-base text-stone-500">{patient.display_name}</span> : null}
+              <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{patient.internal_patient_code}</h1>
+              {patient.display_name ? <span className="text-base text-subtle">{patient.display_name}</span> : null}
             </div>
-            <p className="mt-2 text-sm text-stone-500">
+            <p className="mt-2 text-sm text-subtle">
               {patient.sex === "male" ? "男" : patient.sex === "female" ? "女" : "性别未记录"}
               {patient.estimated_birth_year ? ` · 约 ${patient.estimated_birth_year} 年出生` : ""}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {summaries.length >= 2 ? (
-              <button type="button" onClick={() => openTool("longitudinal-analysis-tool")} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-[#9bc5b8] bg-[#eef7f3] px-4 py-3 text-sm font-semibold text-[#175849]"><BrainCircuit aria-hidden="true" size={17} />病程分析</button>
+              <button type="button" onClick={() => openTool("longitudinal-analysis-tool")} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-jade-line bg-jade-tint px-4 py-3 text-sm font-semibold text-accent-strong"><BrainCircuit aria-hidden="true" size={17} />病程分析</button>
             ) : null}
             {summaries.length >= 1 ? (
-              <button type="button" onClick={() => openTool("case-record-tool")} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-[#9bc5b8] bg-[#eef7f3] px-4 py-3 text-sm font-semibold text-[#175849]"><ScrollText aria-hidden="true" size={17} />医案整理</button>
+              <button type="button" onClick={() => openTool("case-record-tool")} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-jade-line bg-jade-tint px-4 py-3 text-sm font-semibold text-accent-strong"><ScrollText aria-hidden="true" size={17} />医案整理</button>
             ) : null}
-            <div className="rounded-xl bg-[#f0ede4] px-4 py-3 text-sm text-stone-600">
-              共 <strong className="text-stone-900">{summaries.length}</strong> 次就诊
+            <div className="rounded-xl bg-sunken-strong px-4 py-3 text-sm text-muted">
+              共 <strong className="text-ink">{summaries.length}</strong> 次就诊
             </div>
           </div>
         </div>
@@ -739,7 +739,7 @@ export function PatientTimeline({
             detail="成功导入并匹配到该患者的病历会按日期出现在这里。"
           />
           <div className="mt-3 text-center">
-            <Link href="/imports" className="focus-ring inline-flex rounded-xl bg-[#1f6857] px-4 py-2 text-sm text-white">去导入病历</Link>
+            <Link href="/imports" className="focus-ring inline-flex rounded-xl bg-jade px-4 py-2 text-sm text-white">去导入病历</Link>
           </div>
         </div>
       ) : (
@@ -748,12 +748,12 @@ export function PatientTimeline({
             {/* 手机：下拉选择就诊；桌面：左侧日期索引。 */}
             <div className="lg:hidden">
               <label className="surface flex items-center gap-3 rounded-2xl px-4 py-3 text-sm">
-                <CalendarDays aria-hidden="true" size={16} className="shrink-0 text-[#1f6857]" />
+                <CalendarDays aria-hidden="true" size={16} className="shrink-0 text-accent" />
                 <span className="sr-only">选择就诊</span>
                 <select
                   value={selectedSummary.id}
                   onChange={(event) => selectEncounter(event.target.value)}
-                  className="focus-ring w-full bg-transparent text-sm font-medium text-stone-800"
+                  className="focus-ring w-full bg-transparent text-sm font-medium text-ink"
                 >
                   {summaries.map((encounter) => (
                     <option key={encounter.id} value={encounter.id}>
@@ -768,13 +768,13 @@ export function PatientTimeline({
 
           <div className="mt-4 lg:mt-0">
             <article className="surface overflow-hidden rounded-2xl">
-              <div className="border-b border-stone-200 bg-[#faf8f2] px-5 py-4 sm:px-6">
+              <div className="border-b border-line-soft bg-sunken px-5 py-4 sm:px-6">
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                   <div className="flex items-center gap-3">
-                    <CalendarDays aria-hidden="true" className="text-[#1f6857]" size={18} />
+                    <CalendarDays aria-hidden="true" className="text-accent" size={18} />
                     <div>
-                      <h2 className="font-bold text-stone-900">{formatDay(selectedSummary.encounter_at)}</h2>
-                      <p className="mt-0.5 text-xs text-stone-500">{selectedSummary.department ?? selectedSummary.hospital}{selectedSummary.physician ? ` · ${selectedSummary.physician}` : ""}</p>
+                      <h2 className="font-bold text-ink">{formatDay(selectedSummary.encounter_at)}</h2>
+                      <p className="mt-0.5 text-xs text-subtle">{selectedSummary.department ?? selectedSummary.hospital}{selectedSummary.physician ? ` · ${selectedSummary.physician}` : ""}</p>
                     </div>
                   </div>
                   <ProvenanceBadge source={selectedSummary.source} />
@@ -785,68 +785,68 @@ export function PatientTimeline({
                 {detailError && !detailLoading ? (
                   <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                     <p>{detailError}</p>
-                    <button type="button" onClick={() => void loadDetail(selectedSummary.id)} className="focus-ring mt-2 rounded-xl border border-red-300 bg-white px-3 py-1.5 text-xs">重试加载</button>
+                    <button type="button" onClick={() => void loadDetail(selectedSummary.id)} className="focus-ring mt-2 rounded-xl border border-red-300 bg-raised px-3 py-1.5 text-xs">重试加载</button>
                   </div>
                 ) : null}
                 {!selectedDetail && !detailError ? (
-                  <div className="h-64 animate-pulse rounded-xl bg-stone-100" aria-busy="true" />
+                  <div className="h-64 animate-pulse rounded-xl bg-sunken-strong" aria-busy="true" />
                 ) : null}
                 {selectedDetail ? (
                   <>
                 <section>
-                  <h3 className="text-xs font-bold tracking-wide text-stone-500">病历摘要</h3>
+                  <h3 className="text-xs font-bold tracking-wide text-subtle">病历摘要</h3>
                   <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-                    <div><dt className="text-xs text-stone-400">主诉</dt><dd className="mt-1 leading-6 text-stone-800">{selectedDetail.chief_complaint_raw || "未记录"}</dd></div>
-                    <div><dt className="text-xs text-stone-400">现病史</dt><dd className="mt-1 leading-6 text-stone-800">{selectedDetail.present_illness_raw || "未记录"}</dd></div>
-                    <div><dt className="text-xs text-stone-400">既往史</dt><dd className="mt-1 leading-6 text-stone-800">{selectedDetail.past_history_raw || "未记录"}</dd></div>
-                    <div><dt className="text-xs text-stone-400">过敏史</dt><dd className="mt-1 leading-6 text-stone-800">{selectedDetail.allergy_raw || "未记录"}</dd></div>
+                    <div><dt className="text-xs text-faint">主诉</dt><dd className="mt-1 leading-6 text-ink">{selectedDetail.chief_complaint_raw || "未记录"}</dd></div>
+                    <div><dt className="text-xs text-faint">现病史</dt><dd className="mt-1 leading-6 text-ink">{selectedDetail.present_illness_raw || "未记录"}</dd></div>
+                    <div><dt className="text-xs text-faint">既往史</dt><dd className="mt-1 leading-6 text-ink">{selectedDetail.past_history_raw || "未记录"}</dd></div>
+                    <div><dt className="text-xs text-faint">过敏史</dt><dd className="mt-1 leading-6 text-ink">{selectedDetail.allergy_raw || "未记录"}</dd></div>
                   </dl>
                 </section>
 
                 <section>
-                  <h3 className="text-xs font-bold tracking-wide text-stone-500">症状</h3>
+                  <h3 className="text-xs font-bold tracking-wide text-subtle">症状</h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {selectedDetail.symptoms.length ? selectedDetail.symptoms.map((symptom) => (
-                      <span key={symptom.id} className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-700">
+                      <span key={symptom.id} className="inline-flex items-center gap-2 rounded-xl border border-line-soft bg-raised px-3 py-2 text-sm text-ink-soft">
                         {symptom.normalized || symptom.raw}
-                        {symptom.trend ? <span className="text-xs font-semibold text-[#1f6857]">{trendLabels[symptom.trend] ?? symptom.trend}</span> : null}
+                        {symptom.trend ? <span className="text-xs font-semibold text-accent">{trendLabels[symptom.trend] ?? symptom.trend}</span> : null}
                       </span>
-                    )) : <span className="text-sm text-stone-500">未记录</span>}
+                    )) : <span className="text-sm text-subtle">未记录</span>}
                   </div>
                 </section>
 
                 <section>
-                  <h3 className="text-xs font-bold tracking-wide text-stone-500">诊断</h3>
+                  <h3 className="text-xs font-bold tracking-wide text-subtle">诊断</h3>
                   <div className="mt-3 space-y-2">
                     {selectedDetail.diagnoses.length ? selectedDetail.diagnoses.map((diagnosis) => (
                       <div key={diagnosis.id} className="flex flex-wrap items-center gap-2 text-sm">
-                        <Stethoscope aria-hidden="true" className="text-stone-400" size={16} />
-                        <span className="font-medium text-stone-800">{diagnosis.normalized || diagnosis.raw}</span>
-                        {diagnosis.is_primary ? <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[11px] text-stone-500">主诊断</span> : null}
+                        <Stethoscope aria-hidden="true" className="text-faint" size={16} />
+                        <span className="font-medium text-ink">{diagnosis.normalized || diagnosis.raw}</span>
+                        {diagnosis.is_primary ? <span className="rounded bg-sunken-strong px-1.5 py-0.5 text-2xs text-subtle">主诊断</span> : null}
                         <ProvenanceBadge source={diagnosis.source} />
                       </div>
-                    )) : <span className="text-sm text-stone-500">未记录</span>}
+                    )) : <span className="text-sm text-subtle">未记录</span>}
                   </div>
                 </section>
 
                 {selectedDetail.prescriptions.map((prescription) => (
                   <section key={prescription.id}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h3 className="text-xs font-bold tracking-wide text-stone-500">处方 · {prescription.total_decoctions ? `共 ${prescription.total_decoctions} 剂` : "剂数未记录"}</h3>
+                      <h3 className="text-xs font-bold tracking-wide text-subtle">处方 · {prescription.total_decoctions ? `共 ${prescription.total_decoctions} 剂` : "剂数未记录"}</h3>
                       <ProvenanceBadge source={prescription.source} />
                     </div>
                     {/* 桌面：表格；手机：条目卡片，避免横向滚动。 */}
-                    <div className="mt-3 hidden overflow-x-auto rounded-xl border border-stone-200 sm:block">
+                    <div className="mt-3 hidden overflow-x-auto rounded-xl border border-line-soft sm:block">
                       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-                        <thead className="bg-[#f4f1e9] text-xs text-stone-500"><tr><th className="px-4 py-3 font-semibold">原文</th><th className="px-4 py-3 font-semibold">标准药名</th><th className="px-4 py-3 font-semibold">包装</th><th className="px-4 py-3 font-semibold">计算剂量</th><th className="px-4 py-3 font-semibold">作用域</th></tr></thead>
-                        <tbody className="divide-y divide-stone-200 bg-white">
+                        <thead className="bg-paper text-xs text-subtle"><tr><th className="px-4 py-3 font-semibold">原文</th><th className="px-4 py-3 font-semibold">标准药名</th><th className="px-4 py-3 font-semibold">包装</th><th className="px-4 py-3 font-semibold">计算剂量</th><th className="px-4 py-3 font-semibold">作用域</th></tr></thead>
+                        <tbody className="divide-y divide-line-soft bg-raised">
                           {prescription.items.map((item) => (
                             <tr key={item.id}>
-                              <td className="px-4 py-3 text-stone-700">{item.original_text}</td>
-                              <td className="px-4 py-3"><span className="font-medium text-stone-800">{item.canonical_drug_name || "待确认"}</span>{item.processing_method ? <span className="ml-1 text-xs text-stone-500">· {item.processing_method}</span> : null}</td>
-                              <td className="px-4 py-3 tabular-nums text-stone-600">{item.package_count ? `${item.package_count}${item.original_package_unit ?? ""}` : "未记录"}</td>
-                              <td className="px-4 py-3 font-medium tabular-nums text-stone-800">{item.display_dose}</td>
-                              <td className="px-4 py-3 text-xs text-stone-500">
+                              <td className="px-4 py-3 text-ink-soft">{item.original_text}</td>
+                              <td className="px-4 py-3"><span className="font-medium text-ink">{item.canonical_drug_name || "待确认"}</span>{item.processing_method ? <span className="ml-1 text-xs text-subtle">· {item.processing_method}</span> : null}</td>
+                              <td className="px-4 py-3 tabular-nums text-muted">{item.package_count ? `${item.package_count}${item.original_package_unit ?? ""}` : "未记录"}</td>
+                              <td className="px-4 py-3 font-medium tabular-nums text-ink">{item.display_dose}</td>
+                              <td className="px-4 py-3 text-xs text-subtle">
                                 {item.dose_scope === "per_decoction"
                                   ? "每剂"
                                   : item.dose_scope === "total_prescription"
@@ -860,23 +860,23 @@ export function PatientTimeline({
                     </div>
                     <ul className="mt-3 space-y-2 sm:hidden">
                       {prescription.items.map((item) => (
-                        <li key={item.id} className="rounded-xl border border-stone-200 bg-white p-3">
+                        <li key={item.id} className="rounded-xl border border-line-soft bg-raised p-3">
                           <div className="flex items-start justify-between gap-3">
-                            <p className="min-w-0 font-medium text-stone-800">
+                            <p className="min-w-0 font-medium text-ink">
                               {item.canonical_drug_name || "待确认"}
-                              {item.processing_method ? <span className="ml-1 text-xs font-normal text-stone-500">· {item.processing_method}</span> : null}
+                              {item.processing_method ? <span className="ml-1 text-xs font-normal text-subtle">· {item.processing_method}</span> : null}
                             </p>
-                            <p className="shrink-0 text-right text-sm font-semibold tabular-nums text-stone-800">{item.display_dose}</p>
+                            <p className="shrink-0 text-right text-sm font-semibold tabular-nums text-ink">{item.display_dose}</p>
                           </div>
-                          <p className="mt-1 text-xs text-stone-500">
+                          <p className="mt-1 text-xs text-subtle">
                             {item.dose_scope === "per_decoction" ? "每剂剂量" : item.dose_scope === "total_prescription" ? "全疗程总量" : "剂量作用域尚未确认"}
                             {item.package_count ? ` · 包装 ${item.package_count}${item.original_package_unit ?? ""}` : " · 包装未记录"}
                           </p>
-                          <p className="mt-1 truncate text-xs text-stone-400">原文：{item.original_text}</p>
+                          <p className="mt-1 truncate text-xs text-faint">原文：{item.original_text}</p>
                         </li>
                       ))}
                     </ul>
-                    {prescription.raw_instruction_text ? <p className="mt-3 whitespace-pre-wrap rounded-xl bg-[#f7f4ec] px-4 py-3 text-xs leading-5 text-stone-600">{prescription.raw_instruction_text}</p> : null}
+                    {prescription.raw_instruction_text ? <p className="mt-3 whitespace-pre-wrap rounded-xl bg-sunken px-4 py-3 text-xs leading-5 text-muted">{prescription.raw_instruction_text}</p> : null}
                   </section>
                 ))}
 
@@ -896,14 +896,14 @@ export function PatientTimeline({
                       该就诊有 {pendingSummary.total} 次补录保存的入库结果尚未确认：{pendingSummary.parts.join("；")}。可稍后再次核对；用原内容重试也不会产生重复（同一标识由服务端幂等收敛）。
                     </p>
                     <p className="mt-1">
-                      <button type="button" disabled={busy !== "" || !studentPendingChannel.recheckableCount} onClick={() => void recheckStudentPendingSaves()} className="focus-ring rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-800 disabled:opacity-60">再次核对</button>
+                      <button type="button" disabled={busy !== "" || !studentPendingChannel.recheckableCount} onClick={() => void recheckStudentPendingSaves()} className="focus-ring rounded-lg border border-amber-300 bg-raised px-3 py-1.5 text-xs font-semibold text-amber-800 disabled:opacity-60">再次核对</button>
                     </p>
                     <ul className="mt-2 space-y-2">
                       {studentPendingChecks.map((check) => (
                         <li key={check.entry.requestId} className="flex flex-wrap items-center justify-between gap-2">
                           <span className="min-w-0 flex-1 truncate">
                             {describePendingSave(check.entry)}
-                            <span className={`ml-2 rounded px-1.5 py-0.5 text-[10px] font-semibold ${PENDING_STATUS_VIEW[check.status].className}`}>
+                            <span className={`ml-2 rounded px-1.5 py-0.5 text-2xs font-semibold ${PENDING_STATUS_VIEW[check.status].className}`}>
                               {PENDING_STATUS_VIEW[check.status].label}
                             </span>
                           </span>
@@ -911,7 +911,7 @@ export function PatientTimeline({
                             {check.status !== "verifying" ? (
                               <>
                                 <button type="button" disabled={busy !== ""} onClick={() => void retryStudentPendingSave(check.entry)} className="focus-ring rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60">用原内容重试</button>
-                                <button type="button" disabled={busy !== ""} onClick={() => dropStudentPendingSaveEntry(check.entry)} className="focus-ring rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs text-amber-800 disabled:opacity-60">丢弃记录</button>
+                                <button type="button" disabled={busy !== ""} onClick={() => dropStudentPendingSaveEntry(check.entry)} className="focus-ring rounded-lg border border-amber-300 bg-raised px-3 py-1.5 text-xs text-amber-800 disabled:opacity-60">丢弃记录</button>
                               </>
                             ) : null}
                           </span>
@@ -923,7 +923,7 @@ export function PatientTimeline({
 
                 {selectedDetail.student_notes.length ? (
                   <section>
-                    <h3 className="text-xs font-bold tracking-wide text-stone-500">学生补录</h3>
+                    <h3 className="text-xs font-bold tracking-wide text-subtle">学生补录</h3>
                     <div className="mt-3 space-y-2">
                       {selectedDetail.student_notes.map((note) => <div key={note.id} className="rounded-xl border border-blue-200 bg-blue-50 p-4"><div className="mb-2"><ProvenanceBadge source={note.source} /></div><p className="whitespace-pre-wrap text-sm leading-6 text-blue-950">{note.content}</p></div>)}
                     </div>
@@ -932,20 +932,20 @@ export function PatientTimeline({
 
                 {selectedDetail.ai_analyses.length ? (
                   <section>
-                    <h3 className="text-xs font-bold tracking-wide text-stone-500">AI 解读</h3>
+                    <h3 className="text-xs font-bold tracking-wide text-subtle">AI 解读</h3>
                     <div className="mt-3 space-y-2">
-                      {selectedDetail.ai_analyses.map((analysis) => <div key={analysis.id} className="rounded-xl border border-amber-200 bg-amber-50 p-4"><div className="mb-2 flex items-center gap-2"><ProvenanceBadge source={analysis.source} /><span className="text-[11px] text-amber-700">{analysis.provider} / {analysis.model}</span></div><p className="text-sm leading-6 text-amber-950">{analysis.output}</p></div>)}
+                      {selectedDetail.ai_analyses.map((analysis) => <div key={analysis.id} className="rounded-xl border border-amber-200 bg-amber-50 p-4"><div className="mb-2 flex items-center gap-2"><ProvenanceBadge source={analysis.source} /><span className="text-2xs text-amber-700">{analysis.provider} / {analysis.model}</span></div><p className="text-sm leading-6 text-amber-950">{analysis.output}</p></div>)}
                     </div>
                   </section>
                 ) : null}
 
-                <section className="flex flex-wrap gap-2 border-t border-stone-200 pt-5">
+                <section className="flex flex-wrap gap-2 border-t border-line-soft pt-5">
                   {olderSummary ? (
-                    <button type="button" onClick={() => compareWithPrevious(selectedDetail.id, olderSummary.id)} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-[#9bc5b8] bg-[#eef7f3] px-3 py-2 text-sm font-medium text-[#175849]"><GitCompareArrows aria-hidden="true" size={16} />与上次就诊比较</button>
+                    <button type="button" onClick={() => compareWithPrevious(selectedDetail.id, olderSummary.id)} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-jade-line bg-jade-tint px-3 py-2 text-sm font-medium text-accent-strong"><GitCompareArrows aria-hidden="true" size={16} />与上次就诊比较</button>
                   ) : null}
-                  <button type="button" onClick={() => setSourceOpen(!sourceOpen)} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700"><FileImage aria-hidden="true" size={16} />原始资料<ChevronDown aria-hidden="true" size={15} /></button>
+                  <button type="button" onClick={() => setSourceOpen(!sourceOpen)} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-line bg-raised px-3 py-2 text-sm text-ink-soft"><FileImage aria-hidden="true" size={16} />原始资料<ChevronDown aria-hidden="true" size={15} /></button>
                   <button type="button" onClick={toggleQuickNote} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800"><ClipboardPlus aria-hidden="true" size={16} />学生补录</button>
-                  <button type="button" onClick={toggleTeacherNote} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-[#9bc5b8] bg-[#eef7f3] px-3 py-2 text-sm font-medium text-[#175849]"><BookOpenText aria-hidden="true" size={16} />跟师笔记</button>
+                  <button type="button" onClick={toggleTeacherNote} className="focus-ring inline-flex items-center gap-2 rounded-xl border border-jade-line bg-jade-tint px-3 py-2 text-sm font-medium text-accent-strong"><BookOpenText aria-hidden="true" size={16} />跟师笔记</button>
                 </section>
 
                 {teacherNoteOpen ? (
@@ -957,19 +957,19 @@ export function PatientTimeline({
                 ) : null}
 
                 {sourceOpen ? (
-                  <div className="overflow-hidden rounded-xl border border-stone-300 bg-stone-100">
-                    <div className="flex items-center justify-between border-b border-stone-300 px-4 py-2 text-xs text-stone-600"><span>受保护原始资料</span><a href={apiContentUrl(selectedDetail.document_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-[#1f6857]">新窗口打开<ExternalLink size={13} /></a></div>
-                    <p className="border-b border-stone-200 bg-white px-4 py-2 text-xs leading-5 text-stone-500">
+                  <div className="overflow-hidden rounded-xl border border-line bg-sunken-strong">
+                    <div className="flex items-center justify-between border-b border-line px-4 py-2 text-xs text-muted"><span>受保护原始资料</span><a href={apiContentUrl(selectedDetail.document_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-accent">新窗口打开<ExternalLink size={13} /></a></div>
+                    <p className="border-b border-line-soft bg-raised px-4 py-2 text-xs leading-5 text-subtle">
                       当前入口可核对：原始页面图像。OCR 全文查看与字段级证据定位暂未提供；处方表中的文字即来自该图像的识别结果。
                     </p>
-                    <iframe title={`${patient.internal_patient_code} 原始病历`} src={apiContentUrl(selectedDetail.document_url)} className="h-[520px] w-full bg-white" />
+                    <iframe title={`${patient.internal_patient_code} 原始病历`} src={apiContentUrl(selectedDetail.document_url)} className="h-[520px] w-full bg-raised" />
                   </div>
                 ) : null}
 
                 {noteOpen ? (
                   <form onSubmit={(event) => addNote(event, selectedDetail.id)} className="rounded-xl border border-blue-200 bg-blue-50 p-4">
                     {noteBufferOffers.length ? (
-                      <div role="status" className="mb-3 rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs text-blue-900">
+                      <div role="status" className="mb-3 rounded-xl border border-blue-300 bg-raised px-3 py-2 text-xs text-blue-900">
                         <p className="font-semibold">检测到 {noteBufferOffers.length} 份本机留存的补录草稿（每个标签页独立保留，互不覆盖，不会自动删除）：</p>
                         <ul className="mt-2 space-y-2">
                           {noteBufferOffers.map((record) => {
@@ -985,13 +985,13 @@ export function PatientTimeline({
                               >
                                 <span className="min-w-0 flex-1 truncate">
                                   {isResumeTarget ? (
-                                    <span className="mr-2 inline-block rounded bg-blue-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">继续目标</span>
+                                    <span className="mr-2 inline-block rounded bg-blue-700 px-1.5 py-0.5 text-2xs font-semibold text-white">继续目标</span>
                                   ) : null}
                                   「{record.content.length > 16 ? `${record.content.slice(0, 16)}…` : record.content}」 · {new Date(record.savedAt).toLocaleString("zh-CN")} · {record.content.length} 字
                                 </span>
                                 <span className="flex shrink-0 gap-2">
-                                  <button type="button" onClick={() => restoreNoteBuffer(record)} className="focus-ring rounded-lg bg-blue-700 px-2.5 py-1 text-[11px] font-semibold text-white">恢复草稿</button>
-                                  <button type="button" onClick={() => discardNoteBuffer(record)} className="focus-ring rounded-lg border border-blue-300 bg-white px-2.5 py-1 text-[11px] text-blue-800">丢弃</button>
+                                  <button type="button" onClick={() => restoreNoteBuffer(record)} className="focus-ring rounded-lg bg-blue-700 px-2.5 py-1 text-2xs font-semibold text-white">恢复草稿</button>
+                                  <button type="button" onClick={() => discardNoteBuffer(record)} className="focus-ring rounded-lg border border-blue-300 bg-raised px-2.5 py-1 text-2xs text-blue-800">丢弃</button>
                                 </span>
                               </li>
                             );
@@ -1000,7 +1000,7 @@ export function PatientTimeline({
                       </div>
                     ) : null}
                     <div className="grid gap-3 sm:grid-cols-[180px_1fr]">
-                      <select ref={noteKindRef} name="note_kind" aria-label="补录类型" disabled={busy !== ""} className="focus-ring rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm"><option value="tongue">舌象</option><option value="pulse">脉象</option><option value="teacher_oral">老师口头信息</option><option value="student_observation">自己观察</option><option value="student_interpretation">个人理解</option></select>
+                      <select ref={noteKindRef} name="note_kind" aria-label="补录类型" disabled={busy !== ""} className="focus-ring rounded-xl border border-blue-200 bg-raised px-3 py-2 text-sm"><option value="tongue">舌象</option><option value="pulse">脉象</option><option value="teacher_oral">老师口头信息</option><option value="student_observation">自己观察</option><option value="student_interpretation">个人理解</option></select>
                       <textarea
                         name="content"
                         aria-label="学生补录内容"
@@ -1010,7 +1010,7 @@ export function PatientTimeline({
                         rows={3}
                         value={noteDraft}
                         onChange={(event) => setNoteDraft(event.target.value)}
-                        className="focus-ring rounded-xl border border-blue-200 bg-white p-3 text-sm"
+                        className="focus-ring rounded-xl border border-blue-200 bg-raised p-3 text-sm"
                       />
                     </div>
                     {noteFormError ? (
@@ -1021,10 +1021,10 @@ export function PatientTimeline({
                 ) : null}
 
                 {diffRequest ? (
-                  <div className="rounded-2xl border border-[#bcd8ce] bg-[#f4faf7] p-1">
+                  <div className="rounded-2xl border border-jade-line-soft bg-jade-wash p-1">
                     <div className="flex items-center justify-between px-4 pt-3">
-                      <p className="text-xs font-bold tracking-wide text-[#175849]">与上次就诊对比结果</p>
-                      <button type="button" onClick={() => setDiffRequest(null)} className="focus-ring inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-stone-500 hover:bg-white"><X aria-hidden="true" size={13} />关闭对比</button>
+                      <p className="text-xs font-bold tracking-wide text-accent-strong">与上次就诊对比结果</p>
+                      <button type="button" onClick={() => setDiffRequest(null)} className="focus-ring inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-subtle hover:bg-raised"><X aria-hidden="true" size={13} />关闭对比</button>
                     </div>
                     <PrescriptionDiffPanel
                       encounters={summaries}
@@ -1035,27 +1035,27 @@ export function PatientTimeline({
                   </>
                 ) : null}
 
-                <nav aria-label="就诊切换" className="flex items-center justify-between gap-3 border-t border-stone-200 pt-4 text-sm">
+                <nav aria-label="就诊切换" className="flex items-center justify-between gap-3 border-t border-line-soft pt-4 text-sm">
                   {olderSummary ? (
-                    <button type="button" onClick={() => selectEncounter(olderSummary.id)} className="focus-ring inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-700"><ChevronLeft aria-hidden="true" size={15} />上一次 {formatDay(olderSummary.encounter_at)}</button>
-                  ) : <span className="text-xs text-stone-400">这是最早一次就诊</span>}
+                    <button type="button" onClick={() => selectEncounter(olderSummary.id)} className="focus-ring inline-flex items-center gap-1 rounded-xl border border-line bg-raised px-3 py-2 text-ink-soft"><ChevronLeft aria-hidden="true" size={15} />上一次 {formatDay(olderSummary.encounter_at)}</button>
+                  ) : <span className="text-xs text-faint">这是最早一次就诊</span>}
                   {newerSummary ? (
-                    <button type="button" onClick={() => selectEncounter(newerSummary.id)} className="focus-ring inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-700">{formatDay(newerSummary.encounter_at)} 下一次<ChevronRight aria-hidden="true" size={15} /></button>
-                  ) : <span className="text-xs text-stone-400">这是最近一次就诊</span>}
+                    <button type="button" onClick={() => selectEncounter(newerSummary.id)} className="focus-ring inline-flex items-center gap-1 rounded-xl border border-line bg-raised px-3 py-2 text-ink-soft">{formatDay(newerSummary.encounter_at)} 下一次<ChevronRight aria-hidden="true" size={15} /></button>
+                  ) : <span className="text-xs text-faint">这是最近一次就诊</span>}
                 </nav>
               </div>
             </article>
 
             <section aria-labelledby="clinical-tools-title" className="mt-8">
-              <h2 id="clinical-tools-title" className="text-xl font-bold text-stone-900">病程分析与医案整理</h2>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-500">
+              <h2 id="clinical-tools-title" className="text-xl font-bold text-ink">病程分析与医案整理</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
                 患者级工具读取已记录事实，沿用原有 Phase 7、8、9 逻辑；跨就诊写作也可在「写作」库中继续。
               </p>
 
               {summaries.length >= 2 ? (
                 <details id="longitudinal-analysis-tool" className="group mt-4">
-                  <summary className="surface focus-ring flex cursor-pointer list-none items-center justify-between rounded-2xl px-5 py-4 font-semibold text-stone-800">
-                    <span className="flex items-center gap-2"><BrainCircuit aria-hidden="true" size={18} className="text-[#1f6857]" />Longitudinal Analysis · 病程分析</span>
+                  <summary className="surface focus-ring flex cursor-pointer list-none items-center justify-between rounded-2xl px-5 py-4 font-semibold text-ink">
+                    <span className="flex items-center gap-2"><BrainCircuit aria-hidden="true" size={18} className="text-accent" />Longitudinal Analysis · 病程分析</span>
                     <ChevronDown aria-hidden="true" size={17} className="transition-transform group-open:rotate-180" />
                   </summary>
                   <LongitudinalAnalysisPanel patientId={patientId} encounters={summaries} />
@@ -1063,11 +1063,11 @@ export function PatientTimeline({
               ) : null}
 
               <details id="case-record-tool" className="group mt-4">
-                <summary className="surface focus-ring flex cursor-pointer list-none items-center justify-between rounded-2xl px-5 py-4 font-semibold text-stone-800">
-                  <span className="flex items-center gap-2"><ScrollText aria-hidden="true" size={18} className="text-[#1f6857]" />Case Record · 医案整理</span>
+                <summary className="surface focus-ring flex cursor-pointer list-none items-center justify-between rounded-2xl px-5 py-4 font-semibold text-ink">
+                  <span className="flex items-center gap-2"><ScrollText aria-hidden="true" size={18} className="text-accent" />Case Record · 医案整理</span>
                   <ChevronDown aria-hidden="true" size={17} className="transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-4 rounded-xl border border-stone-200 bg-[#faf8f2] px-4 py-3 text-xs leading-5 text-stone-600">
+                <p className="mt-4 rounded-xl border border-line-soft bg-sunken px-4 py-3 text-xs leading-5 text-muted">
                   先选择就诊范围，再生成跨就诊医案草稿；单次就诊的跟师笔记入口在上方就诊卡片内。
                 </p>
                 <CaseRecordPanel patientId={patientId} encounters={summaries} />
@@ -1076,28 +1076,28 @@ export function PatientTimeline({
 
             <section aria-labelledby="works-title" className="mt-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 id="works-title" className="text-xl font-bold text-stone-900">该患者的师承作品</h2>
-                <Link href="/notes" className="focus-ring inline-flex items-center gap-1 text-sm text-[#1f6857]">打开写作库<ExternalLink aria-hidden="true" size={13} /></Link>
+                <h2 id="works-title" className="text-xl font-bold text-ink">该患者的师承作品</h2>
+                <Link href="/notes" className="focus-ring inline-flex items-center gap-1 text-sm text-accent">打开写作库<ExternalLink aria-hidden="true" size={13} /></Link>
               </div>
               {worksError && works === null ? (
                 <div role="alert" className="mt-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
                   <p>作品列表读取失败：{worksError}</p>
-                  <button type="button" onClick={() => void loadWorks(worksRetryOffset)} className="focus-ring mt-2 rounded-xl border border-red-300 bg-white px-3 py-1.5 text-xs">重试加载</button>
+                  <button type="button" onClick={() => void loadWorks(worksRetryOffset)} className="focus-ring mt-2 rounded-xl border border-red-300 bg-raised px-3 py-1.5 text-xs">重试加载</button>
                 </div>
               ) : works === null ? (
-                <div className="mt-3 h-16 animate-pulse rounded-2xl bg-white/60" />
+                <div className="mt-3 h-16 animate-pulse rounded-2xl bg-raised/60" />
               ) : works.length ? (
-                <ul className="surface mt-3 divide-y divide-stone-200 rounded-2xl">
+                <ul className="surface mt-3 divide-y divide-line-soft rounded-2xl">
                   {works.map((work) => (
                     <li key={work.note_id}>
-                      <Link href={`/notes/${work.note_id}`} className="focus-ring flex items-center gap-3 px-4 py-3.5 hover:bg-[#faf8f2] sm:px-5">
-                        <FileText aria-hidden="true" className="shrink-0 text-[#1f6857]" size={17} />
+                      <Link href={`/notes/${work.note_id}`} className="focus-ring flex items-center gap-3 px-4 py-3.5 hover:bg-sunken sm:px-5">
+                        <FileText aria-hidden="true" className="shrink-0 text-accent" size={17} />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-stone-800">
+                          <p className="truncate text-sm font-semibold text-ink">
                             {work.latest.title || noteTypeLabels[work.note_type] || work.note_type}
-                            <span className="ml-2 rounded bg-[#eef7f3] px-1.5 py-0.5 text-[11px] font-medium text-[#175849]">{noteTypeLabels[work.note_type] ?? work.note_type}</span>
+                            <span className="ml-2 rounded bg-jade-tint px-1.5 py-0.5 text-2xs font-medium text-accent-strong">{noteTypeLabels[work.note_type] ?? work.note_type}</span>
                           </p>
-                          <p className="mt-0.5 text-xs text-stone-500">
+                          <p className="mt-0.5 text-xs text-subtle">
                             {work.version_count} 个版本 · 最近：{versionTypeLabels[work.latest.version_type] ?? work.latest.version_type} · {new Date(work.latest.created_at).toLocaleString("zh-CN", { dateStyle: "short", timeStyle: "short" })}
                             {work.latest_final ? " · 已有定稿" : " · 尚未定稿"}
                           </p>
@@ -1107,13 +1107,13 @@ export function PatientTimeline({
                             </p>
                           ) : null}
                         </div>
-                        <ChevronRight aria-hidden="true" className="shrink-0 text-stone-400" size={16} />
+                        <ChevronRight aria-hidden="true" className="shrink-0 text-faint" size={16} />
                       </Link>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 rounded-2xl border border-dashed border-stone-300 px-5 py-6 text-center text-sm text-stone-500">
+                <p className="mt-3 rounded-2xl border border-dashed border-line px-5 py-6 text-center text-sm text-subtle">
                   还没有该患者的跟师笔记或医案；在上方就诊卡片点「跟师笔记」，或在医案整理中选择就诊范围。
                 </p>
               )}
@@ -1124,7 +1124,7 @@ export function PatientTimeline({
                     type="button"
                     disabled={worksLoading}
                     onClick={() => void loadWorks(worksRetryOffset)}
-                    className="focus-ring rounded-lg border border-red-300 bg-white px-2.5 py-1 text-red-700 disabled:opacity-40"
+                    className="focus-ring rounded-lg border border-red-300 bg-raised px-2.5 py-1 text-red-700 disabled:opacity-40"
                   >
                     重试本页
                   </button>
@@ -1134,7 +1134,7 @@ export function PatientTimeline({
                 <nav
                   aria-label="作品列表分页"
                   aria-busy={worksLoading}
-                  className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500"
+                  className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-subtle"
                 >
                   <span>共 {worksTotal} 件作品 · 按最近更新排序</span>
                   <span className="flex items-center gap-2">
@@ -1142,7 +1142,7 @@ export function PatientTimeline({
                       type="button"
                       disabled={worksLoading || worksOffset === 0}
                       onClick={() => void loadWorks(worksOffset - WORKS_PAGE_SIZE)}
-                      className="focus-ring rounded-lg border border-stone-300 bg-white px-2.5 py-1 disabled:opacity-40"
+                      className="focus-ring rounded-lg border border-line bg-raised px-2.5 py-1 disabled:opacity-40"
                     >
                       上一页
                     </button>
@@ -1153,14 +1153,14 @@ export function PatientTimeline({
                       type="button"
                       disabled={worksLoading || worksOffset + works.length >= worksTotal}
                       onClick={() => void loadWorks(worksOffset + WORKS_PAGE_SIZE)}
-                      className="focus-ring rounded-lg border border-stone-300 bg-white px-2.5 py-1 disabled:opacity-40"
+                      className="focus-ring rounded-lg border border-line bg-raised px-2.5 py-1 disabled:opacity-40"
                     >
                       {worksLoading ? "加载中…" : "下一页"}
                     </button>
                   </span>
                 </nav>
               ) : null}
-              <p className="mt-2 flex items-center gap-1 text-xs text-stone-400">
+              <p className="mt-2 flex items-center gap-1 text-xs text-faint">
                 <Stamp aria-hidden="true" size={12} />
                 作品在写作库统一管理，历史版本永久保留。
               </p>

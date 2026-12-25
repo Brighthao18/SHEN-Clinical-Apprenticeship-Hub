@@ -277,9 +277,9 @@ export function ImportWorkspace() {
   return (
     <div>
       <div>
-        <p className="text-sm font-medium text-[#1f6857]">批量入口 · 异常才审核</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">本周导入</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-500">
+        <p className="text-sm font-medium text-accent">批量入口 · 异常才审核</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">本周导入</h1>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
           原图按内容哈希保存；OCR、解析与标准化不会覆盖原始证据。完全相同的文件再次上传不会创建重复就诊。
         </p>
       </div>
@@ -289,13 +289,13 @@ export function ImportWorkspace() {
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="focus-ring flex min-h-52 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-stone-300 bg-[#faf8f2] px-6 text-center hover:border-[#6d9b8d]"
+            className="focus-ring flex min-h-52 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line bg-sunken px-6 text-center hover:border-jade-line-strong"
           >
-            <span className="grid size-12 place-items-center rounded-2xl bg-[#dcebe5] text-[#1f6857]">
+            <span className="grid size-12 place-items-center rounded-2xl bg-jade-soft text-accent">
               <Upload aria-hidden="true" size={23} />
             </span>
-            <span className="mt-4 text-sm font-semibold text-stone-800">选择扫描图片或 PDF</span>
-            <span className="mt-1 text-xs leading-5 text-stone-500">
+            <span className="mt-4 text-sm font-semibold text-ink">选择扫描图片或 PDF</span>
+            <span className="mt-1 text-xs leading-5 text-subtle">
               {provider === "mock" ? "Mock 模式：一次一份" : "MinerU 模式：可选择多份"}
             </span>
           </button>
@@ -311,10 +311,10 @@ export function ImportWorkspace() {
           {files.length ? (
             <div className="mt-4 space-y-2">
               {files.map((file) => (
-                <div key={`${file.name}-${file.size}`} className="flex items-center gap-3 rounded-xl border border-stone-200 px-3 py-2.5">
-                  <FileImage aria-hidden="true" className="text-stone-500" size={18} />
-                  <span className="min-w-0 flex-1 truncate text-sm text-stone-700">{file.name}</span>
-                  <span className="text-xs tabular-nums text-stone-400">{(file.size / 1024 / 1024).toFixed(1)} MB</span>
+                <div key={`${file.name}-${file.size}`} className="flex items-center gap-3 rounded-xl border border-line-soft px-3 py-2.5">
+                  <FileImage aria-hidden="true" className="text-subtle" size={18} />
+                  <span className="min-w-0 flex-1 truncate text-sm text-ink-soft">{file.name}</span>
+                  <span className="text-xs tabular-nums text-faint">{(file.size / 1024 / 1024).toFixed(1)} MB</span>
                 </div>
               ))}
             </div>
@@ -322,8 +322,8 @@ export function ImportWorkspace() {
 
           {provider === "mock" ? (
             <div className="mt-5">
-              <label htmlFor="mock-text" className="text-sm font-semibold text-stone-700">Mock OCR 明文</label>
-              <p className="mt-1 text-xs leading-5 text-stone-500">开发/回归测试专用。系统只使用你明确提供的文字，不读取图片内容。</p>
+              <label htmlFor="mock-text" className="text-sm font-semibold text-ink-soft">Mock OCR 明文</label>
+              <p className="mt-1 text-xs leading-5 text-subtle">开发/回归测试专用。系统只使用你明确提供的文字，不读取图片内容。</p>
               {ocrText === sampleText ? (
                 <p role="alert" className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
                   注意：当前仍是内置示例文本（张三）。此时上传的图片不会参与解析——入库的是这份示例病历。正式使用请切换 MinerU 或清空改写此文本。
@@ -334,7 +334,7 @@ export function ImportWorkspace() {
                 value={ocrText}
                 onChange={(event) => setOcrText(event.target.value)}
                 rows={12}
-                className="focus-ring mt-2 w-full rounded-xl border border-stone-300 bg-white p-3 font-mono text-xs leading-5"
+                className="focus-ring mt-2 w-full rounded-xl border border-line bg-raised p-3 font-mono text-xs leading-5"
               />
             </div>
           ) : (
@@ -348,7 +348,7 @@ export function ImportWorkspace() {
           <button
             type="submit"
             disabled={submitting}
-            className="focus-ring mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1f6857] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="focus-ring mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-jade px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
           >
             {submitting ? <LoaderCircle aria-hidden="true" className="animate-spin" size={17} /> : <Upload aria-hidden="true" size={17} />}
             {submitting ? "正在建立导入批次…" : "开始自动处理"}
@@ -357,18 +357,18 @@ export function ImportWorkspace() {
 
         <section aria-labelledby="batch-title">
           <div className="mb-3 flex items-center justify-between">
-            <h2 id="batch-title" className="text-base font-bold text-stone-900">处理结果</h2>
+            <h2 id="batch-title" className="text-base font-bold text-ink">处理结果</h2>
             {batch ? <StatusPill status={batch.status} /> : null}
           </div>
           {recentBatches.length ? (
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-stone-500">近期批次：</span>
+              <span className="text-xs font-medium text-subtle">近期批次：</span>
               {recentBatches.map((recentBatch) => (
                 <button
                   key={recentBatch.id}
                   type="button"
                   onClick={() => loadBatch(recentBatch.id).catch(() => setError("无法读取该批次，请稍后再试。"))}
-                  className={`focus-ring inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${batch?.id === recentBatch.id ? "border-[#1f6857] bg-[#eef7f3] text-[#175849]" : "border-stone-200 bg-white text-stone-600 hover:border-[#9bc5b8]"}`}
+                  className={`focus-ring inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${batch?.id === recentBatch.id ? "border-accent bg-jade-tint text-accent-strong" : "border-line-soft bg-raised text-muted hover:border-jade-line"}`}
                 >
                   {recentBatch.label || new Date(recentBatch.created_at).toLocaleString("zh-CN")}
                   <StatusPill status={recentBatch.status} />
@@ -378,20 +378,20 @@ export function ImportWorkspace() {
           ) : null}
           {!batch ? (
             <div className="surface flex min-h-80 flex-col items-center justify-center rounded-2xl px-6 text-center">
-              <FileImage aria-hidden="true" className="text-stone-300" size={32} />
-              <p className="mt-3 text-sm font-semibold text-stone-700">等待本周第一批病历</p>
-              <p className="mt-1 max-w-sm text-xs leading-5 text-stone-500">完成后这里只显示状态与异常，不要求逐字段确认每一张病历。</p>
+              <FileImage aria-hidden="true" className="text-faint" size={32} />
+              <p className="mt-3 text-sm font-semibold text-ink-soft">等待本周第一批病历</p>
+              <p className="mt-1 max-w-sm text-xs leading-5 text-subtle">完成后这里只显示状态与异常，不要求逐字段确认每一张病历。</p>
             </div>
           ) : (
             <div className="surface overflow-hidden rounded-2xl">
-              <div className="grid grid-cols-2 gap-3 border-b border-stone-200 bg-[#faf8f2] px-5 py-4 text-center sm:grid-cols-4">
-                <div><p className="text-xl font-bold">{batch.total_items}</p><p className="text-xs text-stone-500">病历</p></div>
-                <div><p className="text-xl font-bold text-emerald-700">{batch.accepted_items}</p><p className="text-xs text-stone-500">已导入</p></div>
-                <div><p className="text-xl font-bold text-slate-700">{batch.unresolved_items}</p><p className="text-xs text-stone-500">未解决</p></div>
-                <div><p className="text-xl font-bold text-red-700">{batch.failed_items}</p><p className="text-xs text-stone-500">失败</p></div>
+              <div className="grid grid-cols-2 gap-3 border-b border-line-soft bg-sunken px-5 py-4 text-center sm:grid-cols-4">
+                <div><p className="text-xl font-bold">{batch.total_items}</p><p className="text-xs text-subtle">病历</p></div>
+                <div><p className="text-xl font-bold text-emerald-700">{batch.accepted_items}</p><p className="text-xs text-subtle">已导入</p></div>
+                <div><p className="text-xl font-bold text-slate-700">{batch.unresolved_items}</p><p className="text-xs text-subtle">未解决</p></div>
+                <div><p className="text-xl font-bold text-red-700">{batch.failed_items}</p><p className="text-xs text-subtle">失败</p></div>
               </div>
               {isImportTerminalStatus(batch.status) ? (
-                <p className="border-b border-stone-200 bg-white px-5 py-3 text-xs leading-5 text-stone-600">
+                <p className="border-b border-line-soft bg-raised px-5 py-3 text-xs leading-5 text-muted">
                   本批处理已结束。已导入病例已写入临床数据库；未解决或失败病例没有进入临床数据库，也不会继续后台轮询。
                 </p>
               ) : null}
@@ -400,12 +400,12 @@ export function ImportWorkspace() {
                   另有 {batch.review_items} 项来自旧版兼容审查队列；它们不属于当前 UNRESOLVED 流程。
                 </p>
               ) : null}
-              <div className="divide-y divide-stone-200">
+              <div className="divide-y divide-line-soft">
                 {batch.items.map((item) => (
                   <article key={item.id} className="px-5 py-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-stone-800">{item.original_filename}</p>
+                        <p className="truncate text-sm font-semibold text-ink">{item.original_filename}</p>
                         <div className="mt-2"><StatusPill status={item.status} /></div>
                       </div>
                       {item.status === "ACCEPTED" ? <CheckCircle2 aria-label="处理完成" className="text-emerald-600" size={20} /> : null}
@@ -417,14 +417,14 @@ export function ImportWorkspace() {
                       <IngestionReasonDetails code={item.error_code} status={item.status} />
                     ) : null}
                     <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-medium">
-                      {item.patient_id ? <Link href={`/patients/${item.patient_id}`} className="text-[#1f6857] hover:underline">查看患者时间线</Link> : null}
+                      {item.patient_id ? <Link href={`/patients/${item.patient_id}`} className="text-accent hover:underline">查看患者时间线</Link> : null}
                       {item.status === "REVIEW_REQUIRED" ? <Link href="/reviews" className="text-amber-700 hover:underline">处理异常字段</Link> : null}
                       {canRetryImportItem(item.status) && item.document_id ? (
                         <button
                           type="button"
                           onClick={() => retryItem(item)}
                           disabled={retryingId !== "" || retrySubmitted.has(item.id)}
-                          className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 disabled:opacity-60"
+                          className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-raised px-2.5 py-1.5 text-xs font-semibold text-red-700 disabled:opacity-60"
                         >
                           {retryingId === item.id ? <LoaderCircle aria-hidden="true" className="animate-spin" size={13} /> : <RotateCcw aria-hidden="true" size={13} />}
                           {retrySubmitted.has(item.id) ? "已提交重试" : "重试处理"}
@@ -439,7 +439,7 @@ export function ImportWorkspace() {
                             <button
                               type="button"
                               onClick={refreshAfterRetry}
-                              className="focus-ring rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-700"
+                              className="focus-ring rounded-lg border border-line bg-raised px-2.5 py-1 text-xs font-semibold text-ink-soft"
                             >
                               重新查询
                             </button>

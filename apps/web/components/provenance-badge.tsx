@@ -4,7 +4,7 @@ const sourceMap = {
   physician_record: {
     label: "医生记录",
     icon: FileText,
-    style: "border-stone-300 bg-stone-50 text-stone-700",
+    style: "border-line bg-sunken text-ink-soft",
   },
   student_note: {
     label: "学生补录",
@@ -35,11 +35,11 @@ export function ProvenanceBadge({ source }: { source: string }) {
   const item = known ?? {
     label: source,
     icon: FileText,
-    style: "border-stone-300 bg-stone-50 text-stone-700",
+    style: "border-line bg-sunken text-ink-soft",
   };
   const Icon = item.icon;
   return (
-    <span className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] ${item.style}`}>
+    <span className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-2xs ${item.style}`}>
       <Icon aria-hidden="true" size={12} />
       {item.label}
     </span>

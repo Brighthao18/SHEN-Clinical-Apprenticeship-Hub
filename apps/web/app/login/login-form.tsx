@@ -52,32 +52,32 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} className="surface rounded-2xl p-6 sm:p-7">
-      <label className="block text-sm font-medium text-stone-700" htmlFor="username">
+      <label className="block text-sm font-medium text-ink-soft" htmlFor="username">
         用户名
       </label>
       <div className="relative mt-2">
-        <UserRound aria-hidden="true" className="absolute left-3 top-3 text-stone-400" size={18} />
+        <UserRound aria-hidden="true" className="absolute left-3 top-3 text-faint" size={18} />
         <input
           id="username"
           name="username"
           autoComplete="username"
           defaultValue="admin"
           required
-          className="focus-ring w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-10 pr-3 text-sm"
+          className="focus-ring w-full rounded-xl border border-line bg-raised py-2.5 pl-10 pr-3 text-sm"
         />
       </div>
-      <label className="mt-5 block text-sm font-medium text-stone-700" htmlFor="password">
+      <label className="mt-5 block text-sm font-medium text-ink-soft" htmlFor="password">
         密码
       </label>
       <div className="relative mt-2">
-        <LockKeyhole aria-hidden="true" className="absolute left-3 top-3 text-stone-400" size={18} />
+        <LockKeyhole aria-hidden="true" className="absolute left-3 top-3 text-faint" size={18} />
         <input
           id="password"
           name="password"
           type="password"
           autoComplete="current-password"
           required
-          className="focus-ring w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-10 pr-3 text-sm"
+          className="focus-ring w-full rounded-xl border border-line bg-raised py-2.5 pl-10 pr-3 text-sm"
         />
       </div>
       {error ? (
@@ -88,7 +88,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="focus-ring mt-6 w-full rounded-xl bg-[#1f6857] px-4 py-3 text-sm font-semibold text-white hover:bg-[#185548] disabled:opacity-60"
+        className="focus-ring mt-6 w-full rounded-xl bg-jade px-4 py-3 text-sm font-semibold text-white hover:bg-jade-strong disabled:opacity-60"
       >
         {submitting ? "正在验证…" : "进入我的师承工作台"}
       </button>

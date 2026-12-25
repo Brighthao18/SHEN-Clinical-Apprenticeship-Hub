@@ -219,7 +219,7 @@ const TAB_LABEL: Record<SlotKey, string> = {
 };
 
 function slotDotClass(view: ProviderSettingView | undefined) {
-  if (!view?.configured) return "bg-stone-300";
+  if (!view?.configured) return "bg-line";
   return view.enabled ? "bg-emerald-500" : "bg-amber-500";
 }
 
@@ -344,7 +344,7 @@ function ProviderCard({ slot, view, onChanged }: {
   return (
     <section aria-label={meta.title} className="surface mt-6 rounded-2xl p-5 sm:p-6">
       <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-[#dcebe5] text-[#1f6857]">
+        <span className="grid size-10 place-items-center rounded-xl bg-jade-soft text-accent">
           {slot === "vision_verification" ? (
             <Eye aria-hidden="true" size={19} />
           ) : slot === "longitudinal_analysis" ? (
@@ -358,16 +358,16 @@ function ProviderCard({ slot, view, onChanged }: {
           )}
         </span>
         <div>
-          <h2 className="text-sm font-semibold text-stone-800">{meta.title}</h2>
-          <p className="mt-0.5 text-xs leading-5 text-stone-500">{meta.blurb}</p>
+          <h2 className="text-sm font-semibold text-ink">{meta.title}</h2>
+          <p className="mt-0.5 text-xs leading-5 text-subtle">{meta.blurb}</p>
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl bg-stone-50 px-4 py-3 text-sm">
+      <div className="mt-4 rounded-xl bg-sunken px-4 py-3 text-sm">
         {view?.configured ? (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="flex items-center gap-2 font-semibold text-stone-800">
+              <p className="flex items-center gap-2 font-semibold text-ink">
                 <span
                   aria-hidden="true"
                   className={`size-2 rounded-full ${view.enabled ? "bg-emerald-500" : "bg-amber-500"}`}
@@ -378,7 +378,7 @@ function ProviderCard({ slot, view, onChanged }: {
                 type="button"
                 onClick={toggleEnabled}
                 disabled={toggling || saving || clearing}
-                className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-stone-400 disabled:opacity-60"
+                className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft hover:border-line-strong disabled:opacity-60"
               >
                 {toggling ? (
                   <LoaderCircle aria-hidden="true" className="animate-spin" size={13} />
@@ -388,14 +388,14 @@ function ProviderCard({ slot, view, onChanged }: {
                 {view.enabled ? "停用" : "重新启用"}
               </button>
             </div>
-            <p className="mt-0.5 text-xs text-stone-500">
+            <p className="mt-0.5 text-xs text-subtle">
               {view.base_url} · {view.model} · 密钥 {view.api_key_masked}
             </p>
           </>
         ) : (
           <>
-            <p className="font-semibold text-stone-800">未配置</p>
-            <p className="mt-0.5 text-xs text-stone-500">
+            <p className="font-semibold text-ink">未配置</p>
+            <p className="mt-0.5 text-xs text-subtle">
               {slot === "vision_verification"
                 ? "未配置时，OCR 缺损的病历将安全地保持 UNRESOLVED，不会触发图片外发。"
                 : slot === "longitudinal_analysis"
@@ -412,7 +412,7 @@ function ProviderCard({ slot, view, onChanged }: {
 
       <form onSubmit={save} className="mt-5 space-y-5">
         <div>
-          <p className="text-sm font-semibold text-stone-700">选择 Provider</p>
+          <p className="text-sm font-semibold text-ink-soft">选择 Provider</p>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {Object.entries(meta.presets).map(([key, preset]) => (
               <button
@@ -421,39 +421,39 @@ function ProviderCard({ slot, view, onChanged }: {
                 onClick={() => applyPreset(key)}
                 className={`focus-ring rounded-xl border px-4 py-3 text-left text-sm ${
                   adapter === key
-                    ? "border-[#1f6857] bg-[#eef6f2] font-semibold text-[#1f6857]"
-                    : "border-stone-200 bg-white text-stone-700 hover:border-stone-300"
+                    ? "border-accent bg-jade-tint font-semibold text-accent"
+                    : "border-line-soft bg-raised text-ink-soft hover:border-line"
                 }`}
               >
                 {preset.label}
-                <span className="mt-0.5 block text-xs font-normal text-stone-500">{preset.note}</span>
+                <span className="mt-0.5 block text-xs font-normal text-subtle">{preset.note}</span>
               </button>
             ))}
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm font-semibold text-stone-700">
+          <label className="block text-sm font-semibold text-ink-soft">
             Base URL
             <input
               value={baseUrl}
               onChange={(event) => setBaseUrl(event.target.value)}
               required
-              className="focus-ring mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal text-stone-800"
+              className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm font-normal text-ink"
             />
           </label>
-          <label className="block text-sm font-semibold text-stone-700">
+          <label className="block text-sm font-semibold text-ink-soft">
             {meta.modelLabel ?? "模型"}
             <input
               value={model}
               onChange={(event) => setModel(event.target.value)}
               required
-              className="focus-ring mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal text-stone-800"
+              className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm font-normal text-ink"
             />
           </label>
         </div>
 
-        <label className="block text-sm font-semibold text-stone-700">
+        <label className="block text-sm font-semibold text-ink-soft">
           {meta.apiKeyLabel ?? "API Key"}
           <input
             type="password"
@@ -466,10 +466,10 @@ function ProviderCard({ slot, view, onChanged }: {
                 ? "留空保留已保存的 Key；输入则替换"
                 : (meta.apiKeyPlaceholder ?? "sk-…")
             }
-            className="focus-ring mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal text-stone-800"
+            className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm font-normal text-ink"
           />
           {view?.configured ? (
-            <span className="mt-1 block text-xs font-normal text-stone-500">
+            <span className="mt-1 block text-xs font-normal text-subtle">
               已保存密钥 {view.api_key_masked}：只改地址/模型时留空即可；更换服务商时请粘贴新
               Key。
             </span>
@@ -496,7 +496,7 @@ function ProviderCard({ slot, view, onChanged }: {
           <button
             type="submit"
             disabled={saving || clearing || toggling}
-            className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl bg-[#1f6857] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl bg-jade px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
           >
             {saving ? <LoaderCircle aria-hidden="true" className="animate-spin" size={16} /> : <Save aria-hidden="true" size={16} />}
             {view?.configured ? "保存修改并启用" : "保存并启用"}
@@ -517,7 +517,7 @@ function ProviderCard({ slot, view, onChanged }: {
                   type="button"
                   onClick={() => setConfirmingClear(false)}
                   disabled={saving || clearing || toggling}
-                  className="focus-ring inline-flex items-center rounded-xl border border-stone-300 px-4 py-3 text-sm font-semibold text-stone-700 hover:border-stone-400 disabled:opacity-60"
+                  className="focus-ring inline-flex items-center rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink-soft hover:border-line-strong disabled:opacity-60"
                 >
                   取消
                 </button>
@@ -527,7 +527,7 @@ function ProviderCard({ slot, view, onChanged }: {
                 type="button"
                 onClick={() => setConfirmingClear(true)}
                 disabled={saving || clearing || toggling}
-                className="focus-ring inline-flex items-center gap-2 rounded-xl border border-stone-300 px-4 py-3 text-sm font-semibold text-stone-700 hover:border-stone-400 disabled:opacity-60"
+                className="focus-ring inline-flex items-center gap-2 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink-soft hover:border-line-strong disabled:opacity-60"
               >
                 <Trash2 aria-hidden="true" size={16} />
                 清除配置
@@ -570,8 +570,8 @@ export function ProviderSettings() {
   return (
     <div className="mx-auto w-full max-w-3xl">
       <header>
-        <h1 className="text-xl font-bold text-stone-900">AI Provider 设置</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-500">
+        <h1 className="text-xl font-bold text-ink">AI Provider 设置</h1>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
           为结构化抽取、视觉核验、患者纵向分析、师承写作与 MinerU 云端
           OCR 分别配置 Provider。密钥加密保存于本机数据库，绝不回传页面；修改地址/模型时可不重输密钥；每个
           Provider 可随时停用/启用或清除。点击页签切换分组，圆点表示状态：绿色已启用、琥珀色已停用、灰色未配置。
@@ -586,7 +586,7 @@ export function ProviderSettings() {
 
       <nav
         aria-label="Provider 分组页签"
-        className="sticky top-16 z-20 -mx-1 mt-5 flex flex-wrap gap-2 bg-[#f4f1e9]/95 px-1 py-2 backdrop-blur"
+        className="sticky top-16 z-20 -mx-1 mt-5 flex flex-wrap gap-2 bg-paper/95 px-1 py-2 backdrop-blur"
       >
         {SLOT_KEYS.map((slot) => {
           const active = slot === activeSlot;
@@ -599,8 +599,8 @@ export function ProviderSettings() {
               onClick={() => switchSlot(slot)}
               className={`focus-ring inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm ${
                 active
-                  ? "border-[#1f6857] bg-[#1f6857] font-semibold text-white"
-                  : "border-stone-300 bg-white text-stone-700 hover:border-stone-400"
+                  ? "border-accent bg-jade font-semibold text-white"
+                  : "border-line bg-raised text-ink-soft hover:border-line-strong"
               }`}
             >
               <span
@@ -686,7 +686,7 @@ function BackupStatusCard() {
   if (error) {
     return (
       <section aria-labelledby="backup-status-title" className="surface mt-6 rounded-2xl p-5 sm:p-6">
-        <h2 id="backup-status-title" className="flex items-center gap-2 text-base font-bold text-stone-900"><Archive aria-hidden="true" size={18} className="text-[#1f6857]" />备份状态</h2>
+        <h2 id="backup-status-title" className="flex items-center gap-2 text-base font-bold text-ink"><Archive aria-hidden="true" size={18} className="text-accent" />备份状态</h2>
         <p role="alert" className="mt-3 text-sm text-red-700">备份状态读取失败：{error}</p>
       </section>
     );
@@ -697,7 +697,7 @@ function BackupStatusCard() {
 
   const attemptDetail = (run: RestoreRun) => {
     if (run.status === "passed") {
-      return <>演练通过<span className="ml-2 text-xs text-stone-500">结束于 {run.ended_at ? formatTime(run.ended_at) : "时间未记录"}</span></>;
+      return <>演练通过<span className="ml-2 text-xs text-subtle">结束于 {run.ended_at ? formatTime(run.ended_at) : "时间未记录"}</span></>;
     }
     if (run.status === "failed") {
       return <>演练未通过<span className="ml-2 text-xs text-rose-700">阶段 {run.last_stage ?? "未记录"} · 错误类型 {run.error_type ?? "未记录"}</span></>;
@@ -712,13 +712,13 @@ function BackupStatusCard() {
 
   return (
     <section aria-labelledby="backup-status-title" className="surface mt-6 rounded-2xl p-5 sm:p-6">
-      <h2 id="backup-status-title" className="flex items-center gap-2 text-base font-bold text-stone-900">
-        <Archive aria-hidden="true" size={18} className="text-[#1f6857]" />
+      <h2 id="backup-status-title" className="flex items-center gap-2 text-base font-bold text-ink">
+        <Archive aria-hidden="true" size={18} className="text-accent" />
         备份状态
       </h2>
       {!status?.configured ? (
-        <p className="mt-3 text-sm leading-6 text-stone-500">
-          尚未配置备份目录（环境变量 BACKUP_MANIFEST_DIR），系统无法显示备份与恢复验证状态。备份由 <code className="rounded bg-stone-100 px-1">scripts/clinical_backup.py</code> 产生，恢复验证由 <code className="rounded bg-stone-100 px-1">scripts/production_restore_drill.py</code> 产生。
+        <p className="mt-3 text-sm leading-6 text-subtle">
+          尚未配置备份目录（环境变量 BACKUP_MANIFEST_DIR），系统无法显示备份与恢复验证状态。备份由 <code className="rounded bg-sunken-strong px-1">scripts/clinical_backup.py</code> 产生，恢复验证由 <code className="rounded bg-sunken-strong px-1">scripts/production_restore_drill.py</code> 产生。
         </p>
       ) : !status.directory_accessible ? (
         <p role="status" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
@@ -732,39 +732,39 @@ function BackupStatusCard() {
             </p>
           ) : null}
           <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-stone-200 bg-white p-4">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-stone-500"><Archive aria-hidden="true" size={13} />最近备份记录</dt>
-              <dd className="mt-2 text-sm text-stone-800">
+            <div className="rounded-xl border border-line-soft bg-raised p-4">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-subtle"><Archive aria-hidden="true" size={13} />最近备份记录</dt>
+              <dd className="mt-2 text-sm text-ink">
                 {status.latest_backup
-                  ? <>{formatTime(status.latest_backup.created_at)}<span className="ml-2 font-mono text-xs text-stone-400">{status.latest_backup.backup_id.slice(0, 8)}</span></>
-                  : <span className="text-stone-500">{status.scan_complete ? "未找到任何备份记录" : "扫描不完整，无法确认最新"}</span>}
+                  ? <>{formatTime(status.latest_backup.created_at)}<span className="ml-2 font-mono text-xs text-faint">{status.latest_backup.backup_id.slice(0, 8)}</span></>
+                  : <span className="text-subtle">{status.scan_complete ? "未找到任何备份记录" : "扫描不完整，无法确认最新"}</span>}
               </dd>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-white p-4">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-stone-500"><History aria-hidden="true" size={13} />最近恢复演练（最近尝试）</dt>
-              <dd className="mt-2 text-sm text-stone-800">
+            <div className="rounded-xl border border-line-soft bg-raised p-4">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-subtle"><History aria-hidden="true" size={13} />最近恢复演练（最近尝试）</dt>
+              <dd className="mt-2 text-sm text-ink">
                 {attempt
-                  ? <>{attemptDetail(attempt)}<span className="ml-2 font-mono text-xs text-stone-400">{attempt.backup_id.slice(0, 8)}{attempt.run_id ? ` · 运行 ${attempt.run_id.slice(0, 8)}` : ""}</span></>
-                  : <span className="text-stone-500">{status.scan_complete ? "未找到演练运行记录" : "扫描不完整，无法确认最新"}</span>}
+                  ? <>{attemptDetail(attempt)}<span className="ml-2 font-mono text-xs text-faint">{attempt.backup_id.slice(0, 8)}{attempt.run_id ? ` · 运行 ${attempt.run_id.slice(0, 8)}` : ""}</span></>
+                  : <span className="text-subtle">{status.scan_complete ? "未找到演练运行记录" : "扫描不完整，无法确认最新"}</span>}
               </dd>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-white p-4">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-stone-500"><ShieldCheck aria-hidden="true" size={13} />最近恢复验证成功</dt>
-              <dd className="mt-2 text-sm text-stone-800">
+            <div className="rounded-xl border border-line-soft bg-raised p-4">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-subtle"><ShieldCheck aria-hidden="true" size={13} />最近恢复验证成功</dt>
+              <dd className="mt-2 text-sm text-ink">
                 {status.latest_restore_verification
-                  ? <>{formatTime(status.latest_restore_verification.verified_at)}<span className="ml-2 font-mono text-xs text-stone-400">{status.latest_restore_verification.backup_id.slice(0, 8)}</span></>
+                  ? <>{formatTime(status.latest_restore_verification.verified_at)}<span className="ml-2 font-mono text-xs text-faint">{status.latest_restore_verification.backup_id.slice(0, 8)}</span></>
                   : <span className="text-amber-700">{status.scan_complete ? "未找到恢复验证记录" : "扫描不完整，无法确认最新"} —— 备份成功不等于恢复可用，请定期运行恢复演练</span>}
               </dd>
             </div>
           </dl>
-          <p className="mt-3 text-xs leading-5 text-stone-500">
+          <p className="mt-3 text-xs leading-5 text-subtle">
             完整性验证：未找到运行记录。备份清单（backup_manifest.json）内含各文件 SHA-256，可据此人工或脚本核对；清单存在本身不算验证成功。
           </p>
           {status.backups.length ? (
-            <ul className="mt-4 divide-y divide-stone-100 text-xs text-stone-600">
+            <ul className="mt-4 divide-y divide-line-soft text-xs text-muted">
               {status.backups.slice(0, 5).map((backup) => (
                 <li key={backup.backup_id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <span className="font-mono text-stone-500">{backup.backup_id.slice(0, 8)}</span>
+                  <span className="font-mono text-subtle">{backup.backup_id.slice(0, 8)}</span>
                   <span>{backup.created_at ? formatTime(backup.created_at) : "时间未记录"}</span>
                   <span>
                     {backup.restore_status === "passed" ? (
@@ -774,7 +774,7 @@ function BackupStatusCard() {
                     ) : backup.restore_status === "pending" ? (
                       <span className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-700">结果待核对</span>
                     ) : (
-                      <span className="rounded bg-stone-100 px-1.5 py-0.5 text-stone-500">未找到验证记录</span>
+                      <span className="rounded bg-sunken-strong px-1.5 py-0.5 text-subtle">未找到验证记录</span>
                     )}
                   </span>
                 </li>

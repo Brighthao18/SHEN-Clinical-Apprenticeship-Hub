@@ -198,6 +198,7 @@ apps/web/components/ingestion-reason-details.tsx
 apps/web/components/provenance-badge.tsx
 apps/web/components/service-worker-registration.tsx
 apps/web/components/status-pill.tsx
+apps/web/components/theme-toggle.tsx
 apps/web/e2e/01-auth-deeplink.spec.mjs
 apps/web/e2e/02-dashboard.spec.mjs
 apps/web/e2e/03-save-loss.spec.mjs
@@ -233,6 +234,7 @@ apps/web/lib/request-generation.ts
 apps/web/lib/save-request.ts
 apps/web/lib/session-login.ts
 apps/web/lib/student-note-buffer.ts
+apps/web/lib/theme.ts
 apps/web/lib/use-pending-save-channel.ts
 apps/web/lib/workspace-auth.ts
 apps/web/next-env.d.ts
@@ -247,6 +249,7 @@ apps/web/scripts/response-loss-proxy.mjs
 apps/web/tests/api.test.mjs
 apps/web/tests/continue-work.test.mjs
 apps/web/tests/dashboard-work.test.mjs
+apps/web/tests/design-tokens.test.mjs
 apps/web/tests/import-retry.test.mjs
 apps/web/tests/import-status.test.mjs
 apps/web/tests/line-diff.test.mjs
@@ -262,6 +265,7 @@ apps/web/tests/run-lock.test.mjs
 apps/web/tests/save-request.test.mjs
 apps/web/tests/session-login.test.mjs
 apps/web/tests/student-note-buffer.test.mjs
+apps/web/tests/theme.test.mjs
 apps/web/tsconfig.json
 compose.demo.yaml
 compose.production.yaml

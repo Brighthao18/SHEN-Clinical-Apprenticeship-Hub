@@ -123,8 +123,8 @@ export function DrugDictionaryView() {
   return (
     <div className="mx-auto w-full max-w-5xl">
       <header>
-        <h1 className="text-xl font-bold text-stone-900">中药词典</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-500">
+        <h1 className="text-xl font-bold text-ink">中药词典</h1>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
           老师的常用药集合相对稳定：一味新药只需确认一次，之后系统永久复用。确认前条目为
           PENDING，对应处方条目已随病例入库并保留原始药名、canonical 暂空，统计口径可排除。
           PENDING 是药名标准化状态，不是未进入临床数据库的 UNRESOLVED。
@@ -140,16 +140,16 @@ export function DrugDictionaryView() {
 
       <section aria-labelledby="pending-title" className="surface mt-6 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="pending-title" className="flex items-center gap-2 text-base font-bold text-stone-900">
+          <h2 id="pending-title" className="flex items-center gap-2 text-base font-bold text-ink">
             <BookLock aria-hidden="true" size={18} />
-            待标准化药名 <span className="text-sm font-normal text-stone-500">{pending.length}</span>
+            待标准化药名 <span className="text-sm font-normal text-subtle">{pending.length}</span>
           </h2>
           {pending.length ? (
             <button
               type="button"
               disabled={busy}
               onClick={() => batchAccept(pending)}
-              className="focus-ring inline-flex items-center gap-2 rounded-xl bg-[#1f6857] px-3.5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-3.5 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
               <CheckCheck aria-hidden="true" size={16} />
               {selected.size ? `批量确认标准名 ${selected.size}` : "采用全部候选标准名"}
@@ -158,15 +158,15 @@ export function DrugDictionaryView() {
         </div>
 
         {loading ? (
-          <p className="mt-4 flex items-center gap-2 text-sm text-stone-500">
+          <p className="mt-4 flex items-center gap-2 text-sm text-subtle">
             <LoaderCircle aria-hidden="true" className="animate-spin" size={16} /> 加载中…
           </p>
         ) : !pending.length ? (
-          <p className="mt-4 text-sm text-stone-500">没有待标准化药名。</p>
+          <p className="mt-4 text-sm text-subtle">没有待标准化药名。</p>
         ) : (
           <ul className="mt-4 space-y-3">
             {pending.map((entry) => (
-              <li key={entry.id} className="rounded-xl border border-stone-200 p-4">
+              <li key={entry.id} className="rounded-xl border border-line-soft p-4">
                 <div className="flex flex-wrap items-center gap-3">
                   <input
                     type="checkbox"
@@ -175,12 +175,12 @@ export function DrugDictionaryView() {
                     className="size-4"
                     aria-label={`选择 ${entry.candidate_raw_name ?? ""}`}
                   />
-                  <span className="text-sm font-semibold text-stone-900">
+                  <span className="text-sm font-semibold text-ink">
                     {entry.candidate_raw_name ?? entry.canonical_name}
                   </span>
-                  <span className="text-xs text-stone-500">出现 {entry.usage_count} 次</span>
+                  <span className="text-xs text-subtle">出现 {entry.usage_count} 次</span>
                   {entry.pending_raw_item_count > 0 ? (
-                    <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
+                    <span className="rounded bg-amber-50 px-1.5 py-0.5 text-2xs font-medium text-amber-800">
                       确认后可回填 {entry.pending_raw_item_count} 条同名记录
                     </span>
                   ) : null}
@@ -190,19 +190,19 @@ export function DrugDictionaryView() {
                         value={editCanonical}
                         onChange={(event) => setEditCanonical(event.target.value)}
                         placeholder="标准药名"
-                        className="focus-ring rounded-lg border border-stone-300 px-2.5 py-1.5 text-sm"
+                        className="focus-ring rounded-lg border border-line px-2.5 py-1.5 text-sm"
                       />
                       <input
                         value={editProcessing}
                         onChange={(event) => setEditProcessing(event.target.value)}
                         placeholder="炮制（可空）"
-                        className="focus-ring rounded-lg border border-stone-300 px-2.5 py-1.5 text-sm"
+                        className="focus-ring rounded-lg border border-line px-2.5 py-1.5 text-sm"
                       />
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => saveEdit(entry)}
-                        className="focus-ring rounded-lg bg-[#1f6857] px-3 py-1.5 text-xs font-semibold text-white"
+                        className="focus-ring rounded-lg bg-jade px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         保存确认
                       </button>
@@ -213,7 +213,7 @@ export function DrugDictionaryView() {
                         type="button"
                         disabled={busy}
                         onClick={() => acceptSuggestion(entry)}
-                        className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-[#1f6857] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+                        className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-jade px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
                       >
                         <CheckCircle2 aria-hidden="true" size={14} />
                         接受建议「{entry.canonical_name}
@@ -226,7 +226,7 @@ export function DrugDictionaryView() {
                           setEditCanonical(entry.canonical_name);
                           setEditProcessing(entry.processing_method ?? "");
                         }}
-                        className="focus-ring rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700"
+                        className="focus-ring rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft"
                       >
                         修改后确认
                       </button>
@@ -238,7 +238,7 @@ export function DrugDictionaryView() {
                             await apiFetch(`/api/v1/drug-dictionary/${entry.id}/disable`, { method: "POST" });
                           }, "已停用（疑似误报，不进入词典）。")
                         }
-                        className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600"
+                        className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-muted"
                       >
                         <ShieldOff aria-hidden="true" size={14} />
                         非药物/误报
@@ -247,7 +247,7 @@ export function DrugDictionaryView() {
                   )}
                 </div>
                 {entry.representative_evidence ? (
-                  <p className="mt-2 truncate text-xs text-stone-500">
+                  <p className="mt-2 truncate text-xs text-subtle">
                     证据：{entry.representative_evidence}
                   </p>
                 ) : null}
@@ -258,16 +258,16 @@ export function DrugDictionaryView() {
       </section>
 
       <section aria-labelledby="verified-title" className="surface mt-6 rounded-2xl p-5 sm:p-6">
-        <h2 id="verified-title" className="text-base font-bold text-stone-900">
-          已确认词条 <span className="text-sm font-normal text-stone-500">{verified.length}</span>
+        <h2 id="verified-title" className="text-base font-bold text-ink">
+          已确认词条 <span className="text-sm font-normal text-subtle">{verified.length}</span>
         </h2>
         {!verified.length ? (
-          <p className="mt-4 text-sm text-stone-500">尚无已确认词条。</p>
+          <p className="mt-4 text-sm text-subtle">尚无已确认词条。</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="text-xs uppercase tracking-wide text-stone-500">
+                <tr className="text-xs uppercase tracking-wide text-subtle">
                   <th className="py-2 pr-3">标准药名</th>
                   <th className="py-2 pr-3">炮制</th>
                   <th className="py-2 pr-3">原始名/别名</th>
@@ -279,17 +279,17 @@ export function DrugDictionaryView() {
               </thead>
               <tbody>
                 {verified.map((entry) => (
-                  <tr key={entry.id} className="border-t border-stone-100">
-                    <td className="py-2 pr-3 font-medium text-stone-800">{entry.canonical_name}</td>
-                    <td className="py-2 pr-3 text-stone-600">{entry.processing_method ?? "—"}</td>
-                    <td className="py-2 pr-3 text-xs text-stone-500">
+                  <tr key={entry.id} className="border-t border-line-soft">
+                    <td className="py-2 pr-3 font-medium text-ink">{entry.canonical_name}</td>
+                    <td className="py-2 pr-3 text-muted">{entry.processing_method ?? "—"}</td>
+                    <td className="py-2 pr-3 text-xs text-subtle">
                       {[entry.candidate_raw_name, ...entry.aliases].filter(Boolean).join("、") || "—"}
                     </td>
-                    <td className="py-2 pr-3 tabular-nums text-stone-700">{entry.usage_count}</td>
-                    <td className="py-2 pr-3 tabular-nums text-stone-700">
-                      {entry.linked_item_count || <span className="text-stone-400">0</span>}
+                    <td className="py-2 pr-3 tabular-nums text-ink-soft">{entry.usage_count}</td>
+                    <td className="py-2 pr-3 tabular-nums text-ink-soft">
+                      {entry.linked_item_count || <span className="text-faint">0</span>}
                     </td>
-                    <td className="py-2 pr-3 tabular-nums text-stone-700">{entry.source_documents}</td>
+                    <td className="py-2 pr-3 tabular-nums text-ink-soft">{entry.source_documents}</td>
                     <td className="py-2">
                       <button
                         type="button"
@@ -302,7 +302,7 @@ export function DrugDictionaryView() {
                             await apiFetch(`/api/v1/drug-dictionary/${entry.id}/disable`, { method: "POST" });
                           }, "已停用。");
                         }}
-                        className="focus-ring rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-semibold text-stone-600"
+                        className="focus-ring rounded-lg border border-line px-2.5 py-1 text-xs font-semibold text-muted"
                       >
                         停用
                       </button>
@@ -319,13 +319,13 @@ export function DrugDictionaryView() {
             event.preventDefault();
             merge();
           }}
-          className="mt-5 flex flex-wrap items-center gap-2 border-t border-stone-100 pt-4"
+          className="mt-5 flex flex-wrap items-center gap-2 border-t border-line-soft pt-4"
         >
-          <Merge aria-hidden="true" size={16} className="text-stone-500" />
+          <Merge aria-hidden="true" size={16} className="text-subtle" />
           <select
             value={mergeSource}
             onChange={(event) => setMergeSource(event.target.value)}
-            className="focus-ring rounded-lg border border-stone-300 px-2.5 py-1.5 text-sm"
+            className="focus-ring rounded-lg border border-line px-2.5 py-1.5 text-sm"
           >
             <option value="">合并来源词条…</option>
             {entries.map((e) => (
@@ -338,7 +338,7 @@ export function DrugDictionaryView() {
           <select
             value={mergeTarget}
             onChange={(event) => setMergeTarget(event.target.value)}
-            className="focus-ring rounded-lg border border-stone-300 px-2.5 py-1.5 text-sm"
+            className="focus-ring rounded-lg border border-line px-2.5 py-1.5 text-sm"
           >
             <option value="">合并到…</option>
             {verified.map((e) => (
@@ -351,14 +351,14 @@ export function DrugDictionaryView() {
           <button
             type="submit"
             disabled={busy || !mergeSource || !mergeTarget}
-            className="focus-ring rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 disabled:opacity-50"
+            className="focus-ring rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft disabled:opacity-50"
           >
             合并
           </button>
         </form>
 
         {disabled.length ? (
-          <p className="mt-4 text-xs text-stone-500">
+          <p className="mt-4 text-xs text-subtle">
             已停用 {disabled.length} 条（可在需要时恢复）。
           </p>
         ) : null}
