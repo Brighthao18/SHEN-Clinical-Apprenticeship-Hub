@@ -7,8 +7,9 @@ import uuid
 from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
+from sqlalchemy import event
 
-from app.db.session import SessionLocal
+from app.db.session import SessionLocal, engine
 from app.db.types import pii_fingerprint
 from app.models.domain import (
     Document,
@@ -122,6 +123,64 @@ def test_list_patients_pagination_and_identityless_summary(
     assert rows["P000002"]["id"] == str(second.id)
     assert rows["P000002"]["display_name"] is None
     assert rows["P000002"]["encounter_count"] == 0
+
+
+def test_list_patients_counts_visits_without_loading_them(
+    client: TestClient, auth_headers, db_session
+) -> None:
+    """The directory needs a visit COUNT per patient. It must come from one
+    grouped query for the page, never from loading the encounter rows."""
+
+    first = _seed_patient(db_session, "P000001", "张三", with_encounter=True)
+    # A second visit for the same patient, with its own source document.
+    digest = hashlib.sha256(b"P000001-second-visit").hexdigest()
+    second_document = Document(
+        id=uuid.uuid4(),
+        original_filename="P000001-2.jpg",
+        original_file_path=f"synthetic/{digest}.jpg",
+        sha256=digest,
+        byte_size=10,
+        mime_type="image/jpeg",
+        document_type=DocumentTypeEnum.OUTPATIENT_RECORD,
+        processing_status=ProcessingStatus.ACCEPTED,
+    )
+    db_session.add(second_document)
+    db_session.add(
+        Encounter(
+            patient_id=first.id,
+            primary_document_id=second_document.id,
+            hospital="暨南大学附属第一医院",
+            encounter_at=datetime(2026, 8, 21, tzinfo=UTC),
+            chief_complaint_raw="腹痛复诊",
+        )
+    )
+    _seed_patient(db_session, "P000002", "李四", with_encounter=True)
+    _seed_patient(db_session, "P000003")
+    db_session.commit()
+
+    statements: list[str] = []
+
+    def _capture(_conn, _cursor, statement, *_args) -> None:
+        statements.append(statement)
+
+    event.listen(engine, "before_cursor_execute", _capture)
+    try:
+        listing = client.get("/api/v1/patients", headers=auth_headers)
+    finally:
+        event.remove(engine, "before_cursor_execute", _capture)
+
+    assert listing.status_code == 200, listing.text
+    counts = {
+        row["internal_patient_code"]: row["encounter_count"] for row in listing.json()["items"]
+    }
+    assert counts == {"P000001": 2, "P000002": 1, "P000003": 0}
+
+    touching_encounters = [sql for sql in statements if "FROM encounters" in sql]
+    assert len(touching_encounters) == 1, touching_encounters
+    assert "count(" in touching_encounters[0].lower()
+    assert "GROUP BY" in touching_encounters[0]
+    # No clinical column of the encounter is read for the directory.
+    assert "chief_complaint_raw" not in touching_encounters[0]
 
 
 def test_get_patient_404(client: TestClient, auth_headers) -> None:

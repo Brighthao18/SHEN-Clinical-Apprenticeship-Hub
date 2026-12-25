@@ -226,7 +226,7 @@ def test_review_list_carries_hospital_and_encounter_date(client, auth_headers) -
     review_id = _seed_review_chain()
     response = client.get("/api/v1/reviews?status=open", headers=auth_headers)
     assert response.status_code == 200
-    rows = {row["id"]: row for row in response.json()}
+    rows = {row["id"]: row for row in response.json()["items"]}
     assert str(review_id) in rows
     row = rows[str(review_id)]
     assert row["hospital"] == "暨南大学附属第一医院"

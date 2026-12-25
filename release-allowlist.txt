@@ -147,6 +147,7 @@ apps/api/tests/test_drug_dictionary_routes.py
 apps/api/tests/test_drug_specifications.py
 apps/api/tests/test_health.py
 apps/api/tests/test_import_dispatch_failure.py
+apps/api/tests/test_import_status_read.py
 apps/api/tests/test_legacy_parsers.py
 apps/api/tests/test_legacy_structuring.py
 apps/api/tests/test_live_provider.py
@@ -165,6 +166,7 @@ apps/api/tests/test_provider_settings.py
 apps/api/tests/test_recalculation.py
 apps/api/tests/test_reprocess.py
 apps/api/tests/test_reviews_routes.py
+apps/api/tests/test_speed_budget.py
 apps/api/tests/test_storage.py
 apps/api/tests/test_testing_safety.py
 apps/api/tests/test_validation_policy.py

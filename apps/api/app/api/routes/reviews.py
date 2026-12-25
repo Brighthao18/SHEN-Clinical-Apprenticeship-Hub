@@ -18,7 +18,7 @@ from app.models.domain import (
     ReviewItem,
 )
 from app.models.enums import ProcessingStatus, ReviewStatus
-from app.schemas.api import ReviewItemRead, ReviewResolveRequest
+from app.schemas.api import ReviewItemRead, ReviewPageRead, ReviewResolveRequest
 from app.services.audit import append_audit_event
 from app.services.imports import recalculate_batch
 
@@ -26,33 +26,50 @@ router = APIRouter(prefix="/reviews", tags=["reviews"])
 DbSession = Annotated[Session, Depends(get_db)]
 
 
-@router.get("", response_model=list[ReviewItemRead])
+@router.get("", response_model=ReviewPageRead)
 def list_reviews(
     user: CurrentUser,
     db: DbSession,
     review_status: Annotated[ReviewStatus, Query(alias="status")] = ReviewStatus.OPEN,
-) -> list[ReviewItemRead]:
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> ReviewPageRead:
+    in_scope = (
+        ReviewItem.status == review_status,
+        Document.processing_status != ProcessingStatus.UNRESOLVED,
+    )
+    total = db.scalar(
+        select(func.count(ReviewItem.id))
+        .join(Document, Document.id == ReviewItem.document_id)
+        .where(*in_scope)
+    )
     rows = db.execute(
         select(ReviewItem, Encounter)
         .join(Document, Document.id == ReviewItem.document_id)
         .join(Encounter, Encounter.id == ReviewItem.encounter_id, isouter=True)
-        .where(
-            ReviewItem.status == review_status,
-            Document.processing_status != ProcessingStatus.UNRESOLVED,
-        )
-        .order_by(ReviewItem.created_at.desc())
+        .where(*in_scope)
+        # id breaks ties between records created in the same instant, so a
+        # record can never appear on two pages or be skipped between them.
+        .order_by(ReviewItem.created_at.desc(), ReviewItem.id.desc())
+        .offset(offset)
+        .limit(limit)
     ).all()
-    return [
-        ReviewItemRead.model_validate(review).model_copy(
-            update={
-                "hospital": encounter.hospital if encounter is not None else None,
-                "encounter_date": (
-                    encounter.encounter_at.date() if encounter is not None else None
-                ),
-            }
-        )
-        for review, encounter in rows
-    ]
+    return ReviewPageRead(
+        items=[
+            ReviewItemRead.model_validate(review).model_copy(
+                update={
+                    "hospital": encounter.hospital if encounter is not None else None,
+                    "encounter_date": (
+                        encounter.encounter_at.date() if encounter is not None else None
+                    ),
+                }
+            )
+            for review, encounter in rows
+        ],
+        total=total or 0,
+        limit=limit,
+        offset=offset,
+    )
 
 
 @router.post("/{review_id}/resolve", response_model=ReviewItemRead)

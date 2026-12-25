@@ -252,13 +252,28 @@ def list_patients(
     patients = db.scalars(
         select(Patient)
         .where(Patient.id.in_(filtered))
-        .options(selectinload(Patient.identities), selectinload(Patient.encounters))
+        .options(selectinload(Patient.identities))
         .order_by(Patient.last_encounter_at.desc())
         .offset(offset)
         .limit(limit)
     ).all()
+    # The directory shows only HOW MANY visits each patient has: count them in
+    # the database for this page instead of loading every Encounter row.
+    encounter_counts: dict[uuid.UUID, int] = {}
+    if patients:
+        encounter_counts = {
+            patient_id: count
+            for patient_id, count in db.execute(
+                select(Encounter.patient_id, func.count(Encounter.id))
+                .where(Encounter.patient_id.in_([patient.id for patient in patients]))
+                .group_by(Encounter.patient_id)
+            )
+        }
     return {
-        "items": [_patient_summary(patient) for patient in patients],
+        "items": [
+            _patient_summary(patient, encounter_count=encounter_counts.get(patient.id, 0))
+            for patient in patients
+        ],
         "limit": limit,
         "offset": offset,
         "total": total or 0,

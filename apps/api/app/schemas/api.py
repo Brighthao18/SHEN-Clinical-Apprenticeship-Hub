@@ -78,6 +78,16 @@ class ReviewItemRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ReviewPageRead(BaseModel):
+    """One page of review records, newest first, with the size of the whole
+    filtered set so the client can page instead of loading everything."""
+
+    items: list[ReviewItemRead]
+    total: int
+    limit: int
+    offset: int
+
+
 class ReviewResolveRequest(BaseModel):
     note: str = Field(min_length=1, max_length=1000)
     value: dict[str, Any] | None = None
