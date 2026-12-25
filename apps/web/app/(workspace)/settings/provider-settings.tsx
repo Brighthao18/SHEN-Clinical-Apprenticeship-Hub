@@ -4,6 +4,9 @@ import { Archive, BookOpenText, BrainCircuit, Eye, FileScan, History, KeyRound, 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 import { apiFetch } from "@/lib/api";
+import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 
 type SlotKey =
   | "clinical_extraction"
@@ -54,19 +57,19 @@ const SLOT_META: Record<
         label: "智谱 GLM",
         base_url: "https://open.bigmodel.cn/api/paas/v4",
         model: "glm-4.7",
-        note: "云端；OCR 原文将发送至智谱。",
+        note: "云端；识别出的病历文字将发送至智谱。",
       },
       deepseek: {
         label: "DeepSeek",
         base_url: "https://api.deepseek.com",
         model: "deepseek-chat",
-        note: "云端；OCR 原文将发送至 DeepSeek。",
+        note: "云端；识别出的病历文字将发送至 DeepSeek。",
       },
       openai: {
         label: "OpenAI",
         base_url: "https://api.openai.com/v1",
         model: "gpt-4.1",
-        note: "云端；OCR 原文将发送至 OpenAI。",
+        note: "云端；识别出的病历文字将发送至 OpenAI。",
       },
       ollama: {
         label: "本地 Ollama（隐私最优）",
@@ -211,11 +214,11 @@ const SLOT_META: Record<
 const SLOT_KEYS = Object.keys(SLOT_META) as SlotKey[];
 
 const TAB_LABEL: Record<SlotKey, string> = {
-  clinical_extraction: "结构化抽取",
-  vision_verification: "视觉核验",
-  longitudinal_analysis: "患者纵向分析",
+  clinical_extraction: "病历结构化",
+  vision_verification: "图片核验",
+  longitudinal_analysis: "病程分析",
   apprenticeship_writing: "师承写作",
-  mineru_ocr: "MinerU OCR",
+  mineru_ocr: "文字识别",
 };
 
 function slotDotClass(view: ProviderSettingView | undefined) {
@@ -434,7 +437,7 @@ function ProviderCard({ slot, view, onChanged }: {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-sm font-semibold text-ink-soft">
-            Base URL
+            服务地址（Base URL）
             <input
               value={baseUrl}
               onChange={(event) => setBaseUrl(event.target.value)}
@@ -454,7 +457,7 @@ function ProviderCard({ slot, view, onChanged }: {
         </div>
 
         <label className="block text-sm font-semibold text-ink-soft">
-          {meta.apiKeyLabel ?? "API Key"}
+          {meta.apiKeyLabel ?? "访问密钥（API Key）"}
           <input
             type="password"
             value={apiKey}
@@ -489,14 +492,14 @@ function ProviderCard({ slot, view, onChanged }: {
           </label>
         </div>
 
-        {error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+        {error ? <Notice tone="danger">{error}</Notice> : null}
         {notice ? <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p> : null}
 
         <div className="flex flex-wrap gap-3">
           <button
             type="submit"
             disabled={saving || clearing || toggling}
-            className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl bg-jade px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className={buttonClass({ variant: "primary", size: "lg" })}
           >
             {saving ? <LoaderCircle aria-hidden="true" className="animate-spin" size={16} /> : <Save aria-hidden="true" size={16} />}
             {view?.configured ? "保存修改并启用" : "保存并启用"}
@@ -569,19 +572,22 @@ export function ProviderSettings() {
 
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <header>
-        <h1 className="text-xl font-bold text-ink">AI 服务设置</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
-          为病历结构化、图片核验、病程分析、师承写作与 MinerU
-          云端文字识别分别配置服务。密钥加密保存于本机数据库，绝不回传页面；修改地址/模型时可不重输密钥；每项
-          服务可随时停用/启用或清除。点击页签切换分组，圆点表示状态：绿色已启用、琥珀色已停用、灰色未配置。
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="维护 · 外部服务"
+        title="AI 服务设置"
+        description={
+          <>
+              为病历结构化、图片核验、病程分析、师承写作与 MinerU
+              云端文字识别分别配置服务。密钥加密保存于本机数据库，绝不回传页面；修改地址/模型时可不重输密钥；每项
+              服务可随时停用/启用或清除。点击页签切换分组，圆点表示状态：绿色已启用、琥珀色已停用、灰色未配置。
+          </>
+        }
+      />
 
       {loadError ? (
-        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+        <Notice tone="danger" className="mt-4">
           读取服务配置失败：{loadError}。下方显示的不是当前真实配置状态。
-        </p>
+        </Notice>
       ) : null}
 
       <nav

@@ -3,6 +3,8 @@
 import { LockKeyhole, UserRound } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
 
 /** 只接受站内相对路径，拒绝 //、外链与协议型地址（开放重定向防护）。 */
 function safeNextPath(raw: string | null): string {
@@ -81,14 +83,14 @@ export function LoginForm() {
         />
       </div>
       {error ? (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <Notice tone="danger" className="mt-4">
           {error}
-        </p>
+        </Notice>
       ) : null}
       <button
         type="submit"
         disabled={submitting}
-        className="focus-ring mt-6 w-full rounded-xl bg-jade px-4 py-3 text-sm font-semibold text-white hover:bg-jade-strong disabled:opacity-60"
+        className={buttonClass({ variant: "primary", size: "lg", className: "mt-6 w-full" })}
       >
         {submitting ? "正在验证…" : "进入我的师承工作台"}
       </button>

@@ -6,6 +6,7 @@ import { PENDING_STATUS_VIEW, describePendingSave, pendingCheckSummary } from "@
 
 import type { StudentQuickNote } from "./use-student-quick-note";
 import { type Encounter } from "./patient-types";
+import { Notice } from "@/components/ui/notice";
 
 /** Outcome messages for student-note saves, including saves still awaiting confirmation. */
 export function StudentSaveNotices({ note }: { note: StudentQuickNote }) {
@@ -27,9 +28,9 @@ export function StudentSaveNotices({ note }: { note: StudentQuickNote }) {
       ) : null}
 
       {noteProtectionUnavailable ? (
-        <p role="alert" className="mb-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <Notice tone="danger" className="mb-3">
           本次补录保存未能写入本地“待核对”记录：如果保存结果因刷新或断网丢失，将无法自动核对或补交。请检查浏览器存储（隐私模式/配额）后重试；现在仍会尝试提交本次保存。
-        </p>
+        </Notice>
       ) : null}
 
       {studentPendingChecks.length ? (
@@ -136,7 +137,7 @@ export function StudentQuickNoteForm({
         />
       </div>
       {noteFormError ? (
-        <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{noteFormError}</p>
+        <Notice tone="danger" className="mt-3">{noteFormError}</Notice>
       ) : null}
       <button type="submit" disabled={busy === `note-${selectedDetail.id}`} className="focus-ring mt-3 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-3 py-2 text-sm font-semibold text-white"><Plus size={15} />保存新版本</button>
     </form>

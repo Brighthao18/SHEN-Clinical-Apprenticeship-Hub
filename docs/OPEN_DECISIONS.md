@@ -15,3 +15,5 @@
 待独立决定：新医院语义、新平台/模型、多人协作、公网配置、RAG/相似医案/老师规律分析。每项需定义输入、范围、临床风险、合成反例和验收，不在本次打包中静默开启。
 
 2026-10-05，用户要求上传发布，公开源码仓库确定为 [Brighthao18/SHEN-Clinical-Apprenticeship-Hub](https://github.com/Brighthao18/SHEN-Clinical-Apprenticeship-Hub)，原名称为 Brighthao18/SHEN，私密漏洞报告入口已启用。发布保持 v0.2.0-rc.1 预览版定位，只上传审阅过的源码、校验清单与合成验收附件；原私有项目、真实资料和容器镜像不上传。GitHub 执行与公开版本状态以仓库 Actions 和 Releases 为准。
+
+2026-12-25，拆分模块时发现一处既有缺陷，因属冻结的摄取路径，本次未改动，留待单独决定：`apps/api/app/services/pipeline/review.py` 的 `_field_path_for_reason` 以 `("document.ingestion")` 作为默认值，这是字符串而不是单元素元组，因此未列入 `_CRITICAL_FIELDS_BY_REASON` 的原因代码会得到字段路径 `"d"`，而不是 `"document.ingestion"`。影响仅限兼容审查记录上显示的“记录位置”，不影响患者、就诊、处方或剂量的写入判定。修正只需补上逗号，但会改变此后新建审查记录的 `field_path` 取值，既有记录是否回填需一并决定。

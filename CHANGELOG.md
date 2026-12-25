@@ -9,6 +9,14 @@
 - Add authentication tests and a Web login exchange unit test.
 - Override `source-map-js` to 1.2.2 for GHSA-68fv-2mgg-jv7q (production path next -> postcss) and update only that component's inventory, SBOM and license entry.
 - Upgrade Next.js and `eslint-config-next` from 16.3.8 to 16.4.6 and override `semver` to 6.3.2/7.8.6 after the production audit began reporting 12 advisories (2 critical); `sharp` moves to 0.35.6 with it. Exactly 41 locked packages are replaced, and only their inventory, SBOM and license entries change.
+- Web: keep visited screens in browser memory and refresh them in the background (never on disk; cleared on logout, on any 401 and after every write), replace the blank loading box with skeletons, and open the patient screen with four requests instead of six.
+- Web: move colour, type and spacing to design tokens with a dark theme; add shared buttons, notices, form controls, page headers and skeletons; rebuild the dashboard around stat tiles; raise the smallest text to 13px; replace developer vocabulary on screen with plain Chinese.
+- Web: fix the review search, which sent a status the API rejects (`status=VERIFIED`).
+- Split the largest files without changing behaviour: notes routes (1,743 lines) into `app/api/notes/`, the import pipeline (1,392) into the `app/services/pipeline/` package, the note editor (1,325) and the patient timeline (1,173) into hooks and view components. The OpenAPI description is byte-identical across the backend split.
+- **API change:** `GET /api/v1/reviews` returns one page, `{items, total, limit, offset}` (default 50, max 100), instead of every record.
+- Count visits for the patient list with one grouped query instead of loading every visit; resolve import-status links in one query and write only when batch counters changed, so an idle status poll is read-only.
+- Declare response shapes for `GET /api/v1/dashboard` and `GET /api/v1/patients` (responses byte-identical), and generate `apps/web/lib/api-types.gen.ts` from the API with `scripts/generate_api_types.py`; the backend suite fails when that file is out of date.
+- Add `tests/test_speed_budget.py`: SQL-statement and time budgets for nine everyday read endpoints on synthetic data, run on every platform and on PostgreSQL in CI.
 
 Clinical ingestion, matching, dose calculations, deterministic prescription comparison and append-only writing behavior are unchanged. No schema migration is added.
 

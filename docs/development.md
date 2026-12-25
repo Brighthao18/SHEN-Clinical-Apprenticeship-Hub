@@ -16,6 +16,16 @@ corepack pnpm build:web
 
 Windows 静态检查：`work/venv/Scripts/ruff.exe check apps/api/app apps/api/tests apps/api/alembic`；Linux 用 `work/venv/bin/ruff`。继承外层忽略规则的工作区可加 `--no-respect-gitignore`，使用各文件所属的现有 Ruff 配置。新包装工具用 `python -m compileall -q scripts examples` 验证语法。时间显示保留用户本地时区，相关测试显式覆盖 UTC 与 Asia/Shanghai，不依赖执行机器的时区。
 
+改动 API 的请求或响应模型后重新生成 Web 类型并一并提交：
+
+```sh
+work/venv/bin/python scripts/generate_api_types.py
+```
+
+Windows 用 `work/venv/Scripts/python.exe`。后端测试 `tests/test_api_types_generated.py` 会在 `apps/web/lib/api-types.gen.ts` 过期时失败。
+
+读取速度预算是后端测试的一部分（`tests/test_speed_budget.py`）：用从零合成的数据检查常用读取接口每次请求的 SQL 语句数（精确、与机器无关）和中位耗时（预算刻意宽松），并打印实测表。它随 `python scripts/shen.py test-api` 在 SQLite 上运行，CI 中在 PostgreSQL 上运行；`SHEN_BENCH_PATIENTS=2000` 可手动放大数据量查看。新增一次性查询应相应调整预算并说明原因；按行查询（N+1）不应通过放宽预算解决。
+
 完整浏览器测试：
 
 ```sh

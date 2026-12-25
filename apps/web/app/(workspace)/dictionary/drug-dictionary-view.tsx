@@ -4,6 +4,8 @@ import { BookLock, CheckCheck, CheckCircle2, LoaderCircle, Merge, ShieldOff } fr
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 import { apiFetch } from "@/lib/api";
+import { Notice } from "@/components/ui/notice";
+import { PageHeader } from "@/components/ui/page-header";
 
 type Entry = {
   id: string;
@@ -122,20 +124,23 @@ export function DrugDictionaryView() {
 
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <header>
-        <h1 className="text-xl font-bold text-ink">中药词典</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
-          老师的常用药集合相对稳定：一味新药只需确认一次，之后系统永久复用。确认前条目为
-          “待确认”：对应处方条目已随病例入库并保留原始药名，标准药名暂时留空，统计时可以排除。
-          “待确认”只是药名还没有标准化，不等于病例“未解决”（未解决的病例没有进入临床数据库）。
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="维护 · 药名标准化"
+        title="中药词典"
+        description={
+          <>
+              老师的常用药集合相对稳定：一味新药只需确认一次，之后系统永久复用。确认前条目为
+              “待确认”：对应处方条目已随病例入库并保留原始药名，标准药名暂时留空，统计时可以排除。
+              “待确认”只是药名还没有标准化，不等于病例“未解决”（未解决的病例没有进入临床数据库）。
+          </>
+        }
+      />
 
       {notice ? (
         <p className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p>
       ) : null}
       {error ? (
-        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <Notice tone="danger" className="mt-4">{error}</Notice>
       ) : null}
 
       <section aria-labelledby="pending-title" className="surface mt-6 rounded-2xl p-5 sm:p-6">

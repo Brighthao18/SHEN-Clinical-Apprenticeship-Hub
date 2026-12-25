@@ -17,6 +17,7 @@ import { useState } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { clearQueryCache } from "@/lib/query-cache";
+import { Notice } from "@/components/ui/notice";
 
 // Four daily entries; maintenance surfaces live in the secondary group and
 // stay out of the daily path (mobile bottom bar carries only the primary
@@ -150,7 +151,7 @@ export function AppShell({ children, demo = false }: { children: React.ReactNode
           </div>
         </header>
         <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1500px] px-4 py-6 pb-28 sm:px-6 md:px-8 md:py-8 md:pb-10">
-          {logoutError ? <p role="alert" className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{logoutError}</p> : null}
+          {logoutError ? <Notice tone="danger" className="mb-4">{logoutError}</Notice> : null}
           {children}
         </main>
       </div>

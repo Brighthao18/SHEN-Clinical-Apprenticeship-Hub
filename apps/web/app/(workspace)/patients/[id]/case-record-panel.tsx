@@ -7,6 +7,8 @@ import { apiFetch } from "@/lib/api";
 
 import { NoteWorkspace } from "./note-editor";
 import { listPatientNotes, type NoteListItem } from "./note-types";
+import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
 
 type EncounterOption = { id: string; encounter_at: string };
 
@@ -225,7 +227,7 @@ export function CaseRecordPanel({
           type="button"
           onClick={generate}
           disabled={generating || !ordered.length}
-          className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className={buttonClass({ variant: "primary" })}
         >
           {generating ? <LoaderCircle aria-hidden="true" className="animate-spin" size={17} /> : <BookOpenText aria-hidden="true" size={17} />}
           整理医案（新草稿）
@@ -233,9 +235,9 @@ export function CaseRecordPanel({
       </div>
 
       {error ? (
-        <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <Notice tone="danger" className="mt-4">
           {error}
-        </p>
+        </Notice>
       ) : null}
       {!notes ? <div className="mt-5 h-32 animate-pulse rounded-xl bg-sunken-strong" /> : null}
       {notes && !activeId ? (

@@ -5,6 +5,7 @@ import { Stamp } from "lucide-react";
 import { describeMaterialsBreakdown } from "@/lib/note-evidence-preview";
 
 import type { NoteWorkspaceState } from "./use-note-workspace";
+import { buttonClass } from "@/components/ui/button";
 
 /** Choose which visits a work is based on, preview the materials, then adopt them. */
 export function NoteEvidencePanel({ ws }: { ws: NoteWorkspaceState }) {
@@ -111,7 +112,7 @@ export function NoteEvidencePanel({ ws }: { ws: NoteWorkspaceState }) {
                 evidenceDraft.length === 0 ||
                 displayedContent.trim().length === 0
               }
-              className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className={buttonClass({ variant: "primary" })}
             >
               <Stamp aria-hidden="true" size={14} />
               采用所选资料（保存新草稿）

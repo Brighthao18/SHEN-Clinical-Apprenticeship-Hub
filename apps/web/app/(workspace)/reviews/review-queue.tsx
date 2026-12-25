@@ -6,7 +6,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { IngestionReasonDetails } from "@/components/ingestion-reason-details";
 import { StatusPill } from "@/components/status-pill";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClass } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { RefreshNotice } from "@/components/ui/refresh-notice";
 import { ListSkeleton } from "@/components/ui/skeleton";
@@ -212,12 +212,12 @@ function SpecSupplementForm({ review }: { review: Review }) {
             </label>
           </div>
 
-          {error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p> : null}
+          {error ? <Notice tone="danger">{error}</Notice> : null}
 
           <button
             type="submit"
             disabled={saving || !selected}
-            className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+            className={buttonClass({ variant: "primary" })}
           >
             {saving ? <LoaderCircle className="animate-spin" size={14} /> : <Plus aria-hidden="true" size={14} />}
             保存规格到药物字典
@@ -344,7 +344,7 @@ export function ReviewQueue() {
                   <label htmlFor={`note-${review.id}`} className="text-xs font-semibold text-muted">兼容核对说明</label>
                   <input id={`note-${review.id}`} name="note" required placeholder="例如：已核对，当前医院规格尚无可信来源，剂量继续保持空值" className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm" />
                 </div>
-                <button type="submit" disabled={busy === review.id} className="focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60">
+                <button type="submit" disabled={busy === review.id} className={buttonClass({ variant: "primary", className: "shrink-0" })}>
                   {busy === review.id ? <LoaderCircle className="animate-spin" size={16} /> : <Check aria-hidden="true" size={16} />}标记为已核对
                 </button>
               </form>

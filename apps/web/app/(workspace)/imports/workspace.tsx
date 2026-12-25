@@ -19,6 +19,9 @@ import { apiFetch } from "@/lib/api";
 import { canRetryImportItem, isImportTerminalStatus } from "@/lib/import-status";
 import { RequestGeneration } from "@/lib/request-generation";
 import type { ImportBatchRead, ImportBatchSummaryRead } from "@/lib/api-types.gen";
+import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 
 type ImportBatch = ImportBatchRead;
 type ImportItem = ImportBatch["items"][number];
@@ -257,13 +260,11 @@ export function ImportWorkspace() {
 
   return (
     <div>
-      <div>
-        <p className="text-sm font-medium text-accent">批量入口 · 异常才审核</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">本周导入</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
-          原图按内容哈希保存；OCR、解析与标准化不会覆盖原始证据。完全相同的文件再次上传不会创建重复就诊。
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="批量入口 · 异常才审核"
+        title="本周导入"
+        description="原始文件按内容指纹保存；文字识别、解析与标准化都不会覆盖原始证据。完全相同的文件再次上传不会创建重复就诊。"
+      />
 
       <div className="mt-7 grid gap-6 xl:grid-cols-[.9fr_1.1fr]">
         <form onSubmit={submit} className="surface rounded-2xl p-5 sm:p-6">
@@ -325,11 +326,11 @@ export function ImportWorkspace() {
             </div>
           )}
 
-          {error ? <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+          {error ? <Notice tone="danger" className="mt-4">{error}</Notice> : null}
           <button
             type="submit"
             disabled={submitting}
-            className="focus-ring mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-jade px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className={buttonClass({ variant: "primary", size: "lg", className: "mt-5 w-full" })}
           >
             {submitting ? <LoaderCircle aria-hidden="true" className="animate-spin" size={17} /> : <Upload aria-hidden="true" size={17} />}
             {submitting ? "正在建立导入批次…" : "开始自动处理"}

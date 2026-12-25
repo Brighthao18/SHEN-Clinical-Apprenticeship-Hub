@@ -12,6 +12,8 @@ import { NoteSaveNotices } from "./note-save-notices";
 import { evidenceTypeLabels, versionTypeLabels } from "./note-types";
 import { useNoteWorkspace, type NoteWorkspaceOptions } from "./use-note-workspace";
 import { VersionDiff } from "./version-diff";
+import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
 
 /**
  * The editor for one teacher note or case record. All state and saving
@@ -43,7 +45,7 @@ export function NoteWorkspace(props: NoteWorkspaceOptions) {
   return (
     <div className="mt-4">
       {error ? (
-        <p role="alert" className="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <Notice tone="danger" className="mb-3">{error}</Notice>
       ) : null}
       {notice ? (
         <p role="status" className="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p>
@@ -171,7 +173,7 @@ export function NoteWorkspace(props: NoteWorkspaceOptions) {
           type="button"
           onClick={() => saveRevision(true)}
           disabled={busy !== "" || !selected || !canSaveNoteVersion(selected.version_type, selected.content, displayedContent, true)}
-          className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className={buttonClass({ variant: "primary" })}
         >
           {busy === "final" ? <LoaderCircle aria-hidden="true" className="animate-spin" size={15} /> : <Stamp aria-hidden="true" size={15} />}
           保存最终版

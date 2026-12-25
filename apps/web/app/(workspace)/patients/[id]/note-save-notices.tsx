@@ -6,6 +6,7 @@ import { NOTE_EDIT_BUFFER_SOFT_LIMIT } from "@/lib/note-edit-buffer";
 import { PENDING_STATUS_VIEW } from "@/lib/pending-save-checks";
 
 import type { NoteWorkspaceState } from "./use-note-workspace";
+import { Notice } from "@/components/ui/notice";
 
 /** Unconfirmed saves and recoverable local drafts for this work. */
 export function NoteSaveNotices({ ws }: { ws: NoteWorkspaceState }) {
@@ -27,9 +28,9 @@ export function NoteSaveNotices({ ws }: { ws: NoteWorkspaceState }) {
   return (
     <>
       {saveProtectionUnavailable ? (
-        <p role="alert" className="mb-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <Notice tone="danger" className="mb-3">
           本次保存未能写入本地“待核对”记录：如果保存结果因刷新或断网丢失，将无法自动核对或补交。请检查浏览器存储（隐私模式/配额）后重试；现在仍会尝试提交本次保存。
-        </p>
+        </Notice>
       ) : null}
 
       {pendingChecks.length ? (
