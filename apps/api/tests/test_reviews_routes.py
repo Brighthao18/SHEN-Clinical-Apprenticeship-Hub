@@ -36,7 +36,7 @@ def _import_document(client: TestClient, auth_headers: dict[str, str]) -> str:
 def _open_reviews(client: TestClient, auth_headers: dict[str, str]) -> list[dict]:
     response = client.get("/api/v1/reviews?status=open", headers=auth_headers)
     assert response.status_code == 200, response.text
-    return response.json()
+    return response.json()["items"]
 
 
 def test_list_reviews_returns_open_items_with_encounter_context(
@@ -58,7 +58,33 @@ def test_list_reviews_returns_open_items_with_encounter_context(
 
     resolved_response = client.get("/api/v1/reviews?status=resolved", headers=auth_headers)
     assert resolved_response.status_code == 200
-    assert resolved_response.json() == []
+    assert resolved_response.json() == {"items": [], "total": 0, "limit": 50, "offset": 0}
+
+
+def test_list_reviews_pages_without_gaps_or_repeats(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    """Paging walks the whole open set exactly once, and `total` is the size
+    of the filtered set, not of the page."""
+
+    _import_document(client, auth_headers)
+    everything = _open_reviews(client, auth_headers)
+    assert len(everything) == 2
+
+    seen: list[str] = []
+    for offset in (0, 1, 2):
+        response = client.get(
+            f"/api/v1/reviews?status=open&limit=1&offset={offset}", headers=auth_headers
+        )
+        assert response.status_code == 200, response.text
+        page = response.json()
+        assert (page["total"], page["limit"], page["offset"]) == (2, 1, offset)
+        seen.extend(item["id"] for item in page["items"])
+    # Same order as the unpaged read; the page past the end is empty.
+    assert seen == [review["id"] for review in everything]
+
+    too_large = client.get("/api/v1/reviews?limit=101", headers=auth_headers)
+    assert too_large.status_code == 422
 
 
 def test_resolve_review_rejects_unknown_id_and_bad_version(

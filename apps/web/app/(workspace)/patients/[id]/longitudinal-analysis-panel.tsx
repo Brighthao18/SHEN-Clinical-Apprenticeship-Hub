@@ -16,6 +16,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import { ProvenanceBadge } from "@/components/provenance-badge";
 import { apiFetch } from "@/lib/api";
+import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
 
 type EncounterOption = { id: string; encounter_at: string };
 
@@ -122,7 +124,7 @@ function EvidenceLinks({
         <span
           key={item.evidence_ref_id}
           title={item.claim}
-          className="rounded-md border border-stone-200 bg-white px-2 py-1 text-[11px] text-stone-500"
+          className="rounded-md border border-line-soft bg-raised px-2 py-1 text-2xs text-subtle"
         >
           {sourceLabels[item.evidence_type] ?? item.evidence_type} ·{" "}
           {item.evidence_encounter_ids.map((id) => dates.get(id) ?? id.slice(0, 8)).join(" / ")}
@@ -216,21 +218,21 @@ export function LongitudinalAnalysisPanel({
     <section id="longitudinal-analysis" className="surface mt-7 scroll-mt-5 rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div className="max-w-2xl">
-          <div className="flex items-center gap-2 text-[#1f6857]">
+          <div className="flex items-center gap-2 text-accent">
             <BrainCircuit aria-hidden="true" size={20} />
-            <h2 className="font-bold text-stone-900">纵向分析</h2>
+            <h2 className="font-bold text-ink">纵向分析</h2>
           </div>
-          <p className="mt-2 text-sm leading-6 text-stone-500">
-            数据库与 Phase 7 Diff 回答“发生了什么”；AI 只串联证据，并把推测单独标记。未记录不会被解释为正常或消失。
+          <p className="mt-2 text-sm leading-6 text-subtle">
+            已记录的事实与按规则算出的处方对比回答“发生了什么”；AI 只串联证据，并把推测单独标记。未记录不会被解释为正常或消失。
           </p>
         </div>
         {versions.length ? (
-          <label className="text-xs font-medium text-stone-500">
+          <label className="text-xs font-medium text-subtle">
             查看历史版本
             <select
               value={selected?.id ?? ""}
               onChange={(event) => setSelectedId(event.target.value)}
-              className="focus-ring mt-1 block rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700"
+              className="focus-ring mt-1 block rounded-xl border border-line bg-raised px-3 py-2 text-sm text-ink-soft"
             >
               {versions.map((version) => (
                 <option key={version.id} value={version.id}>
@@ -242,25 +244,25 @@ export function LongitudinalAnalysisPanel({
         ) : null}
       </div>
 
-      <div className="mt-5 grid gap-3 rounded-xl border border-stone-200 bg-[#faf8f2] p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label className="text-xs font-semibold text-stone-600">
+      <div className="mt-5 grid gap-3 rounded-xl border border-line-soft bg-sunken p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+        <label className="text-xs font-semibold text-muted">
           开始就诊
           <select
             value={startId}
             onChange={(event) => setStartId(event.target.value)}
-            className="focus-ring mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal"
+            className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm font-normal"
           >
             {ordered.map((encounter) => (
               <option key={encounter.id} value={encounter.id}>{displayDate(encounter.encounter_at)}</option>
             ))}
           </select>
         </label>
-        <label className="text-xs font-semibold text-stone-600">
+        <label className="text-xs font-semibold text-muted">
           结束就诊
           <select
             value={endId}
             onChange={(event) => setEndId(event.target.value)}
-            className="focus-ring mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal"
+            className="focus-ring mt-1.5 w-full rounded-xl border border-line bg-raised px-3 py-2.5 text-sm font-normal"
           >
             {ordered.map((encounter) => (
               <option key={encounter.id} value={encounter.id}>{displayDate(encounter.encounter_at)}</option>
@@ -271,7 +273,7 @@ export function LongitudinalAnalysisPanel({
           type="button"
           onClick={generate}
           disabled={generating || ordered.length < 2}
-          className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl bg-[#1f6857] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className={buttonClass({ variant: "primary" })}
         >
           {generating ? <LoaderCircle aria-hidden="true" className="animate-spin" size={17} /> : <Sparkles aria-hidden="true" size={17} />}
           {versions.length ? "重新生成新版本" : "生成纵向分析"}
@@ -279,22 +281,22 @@ export function LongitudinalAnalysisPanel({
       </div>
 
       {error ? (
-        <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <Notice tone="danger" className="mt-4">
           {error}
-        </p>
+        </Notice>
       ) : null}
-      {loading ? <div className="mt-5 h-36 animate-pulse rounded-xl bg-stone-100" /> : null}
+      {loading ? <div className="mt-5 h-36 animate-pulse rounded-xl bg-sunken-strong" /> : null}
       {!loading && !output ? (
-        <div className="mt-5 rounded-xl border border-dashed border-stone-300 px-5 py-8 text-center">
-          <Bot aria-hidden="true" className="mx-auto text-stone-400" size={24} />
-          <p className="mt-2 text-sm font-semibold text-stone-700">尚无纵向分析版本</p>
-          <p className="mt-1 text-xs text-stone-500">默认分析全部就诊，也可选择连续的开始与结束就诊。</p>
+        <div className="mt-5 rounded-xl border border-dashed border-line px-5 py-8 text-center">
+          <Bot aria-hidden="true" className="mx-auto text-faint" size={24} />
+          <p className="mt-2 text-sm font-semibold text-ink-soft">尚无纵向分析版本</p>
+          <p className="mt-1 text-xs text-subtle">默认分析全部就诊，也可选择连续的开始与结束就诊。</p>
         </div>
       ) : null}
 
       {output && selected ? (
         <div className="mt-6 space-y-6">
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-500">
+          <div className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
             <ProvenanceBadge source="ai_inferred" />
             <span>{selected.provider} / {selected.model}</span>
             <span>·</span>
@@ -309,24 +311,24 @@ export function LongitudinalAnalysisPanel({
             </p>
           ) : null}
 
-          <section className="rounded-2xl border border-[#bcd8ce] bg-[#f4faf7] p-5">
+          <section className="rounded-2xl border border-jade-line-soft bg-jade-wash p-5">
             <div className="flex items-center gap-2">
-              <ShieldCheck aria-hidden="true" className="text-[#1f6857]" size={19} />
-              <h3 className="font-bold text-stone-900">病程事实</h3>
+              <ShieldCheck aria-hidden="true" className="text-accent" size={19} />
+              <h3 className="font-bold text-ink">病程事实</h3>
             </div>
-            <p className="mt-3 text-sm leading-7 text-stone-800">{output.course_summary.text}</p>
+            <p className="mt-3 text-sm leading-7 text-ink">{output.course_summary.text}</p>
             <EvidenceLinks refIds={output.course_summary.evidence_ref_ids} refs={refs} dates={dateById} />
 
             {output.key_turning_points.length ? (
               <div className="mt-5">
-                <h4 className="text-xs font-bold tracking-wide text-stone-500">关键变化</h4>
+                <h4 className="text-xs font-bold tracking-wide text-subtle">关键变化</h4>
                 <ol className="mt-3 space-y-3">
                   {output.key_turning_points.map((point, index) => (
-                    <li key={`${point.previous_encounter_id}-${point.current_encounter_id}`} className="rounded-xl bg-white p-4 text-sm">
-                      <p className="font-semibold text-stone-800">
+                    <li key={`${point.previous_encounter_id}-${point.current_encounter_id}`} className="rounded-xl bg-raised p-4 text-sm">
+                      <p className="font-semibold text-ink">
                         {index + 1}. {dateById.get(point.previous_encounter_id)} → {dateById.get(point.current_encounter_id)}
                       </p>
-                      <ul className="mt-2 space-y-1 text-stone-700">
+                      <ul className="mt-2 space-y-1 text-ink-soft">
                         {point.recorded_changes.map((change) => <li key={change}>· {change}</li>)}
                       </ul>
                       <EvidenceLinks refIds={point.evidence_ref_ids} refs={refs} dates={dateById} />
@@ -338,64 +340,64 @@ export function LongitudinalAnalysisPanel({
           </section>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <section className="rounded-2xl border border-stone-200 p-5">
-              <div className="flex items-center gap-2"><Route aria-hidden="true" size={18} className="text-[#1f6857]" /><h3 className="font-bold text-stone-900">症状轨迹</h3></div>
+            <section className="rounded-2xl border border-line-soft p-5">
+              <div className="flex items-center gap-2"><Route aria-hidden="true" size={18} className="text-accent" /><h3 className="font-bold text-ink">症状轨迹</h3></div>
               <div className="mt-4 space-y-4">
                 {output.symptom_trajectory.map((trajectory) => (
                   <div key={trajectory.symptom}>
-                    <h4 className="text-sm font-semibold text-stone-800">{trajectory.symptom}</h4>
-                    <div className="mt-2 space-y-2 border-l border-stone-200 pl-3">
+                    <h4 className="text-sm font-semibold text-ink">{trajectory.symptom}</h4>
+                    <div className="mt-2 space-y-2 border-l border-line-soft pl-3">
                       {trajectory.points.map((point) => (
                         <div key={`${trajectory.symptom}-${point.encounter_id}`} className="text-sm">
-                          <p><span className="font-medium text-stone-700">{displayDate(point.date)}</span><span className="ml-2 rounded bg-stone-100 px-1.5 py-0.5 text-[11px] text-stone-500">{stateLabels[point.state] ?? point.state}</span></p>
-                          <p className="mt-1 leading-6 text-stone-600">{point.description}</p>
+                          <p><span className="font-medium text-ink-soft">{displayDate(point.date)}</span><span className="ml-2 rounded bg-sunken-strong px-1.5 py-0.5 text-2xs text-subtle">{stateLabels[point.state] ?? point.state}</span></p>
+                          <p className="mt-1 leading-6 text-muted">{point.description}</p>
                           <EvidenceLinks refIds={point.evidence_ref_ids} refs={refs} dates={dateById} />
                         </div>
                       ))}
                     </div>
                   </div>
                 ))}
-                {!output.symptom_trajectory.length ? <p className="text-sm text-stone-500">现有记录不足以形成症状轨迹。</p> : null}
+                {!output.symptom_trajectory.length ? <p className="text-sm text-subtle">现有记录不足以形成症状轨迹。</p> : null}
               </div>
             </section>
 
-            <section className="rounded-2xl border border-stone-200 p-5">
-              <div className="flex items-center gap-2"><History aria-hidden="true" size={18} className="text-[#1f6857]" /><h3 className="font-bold text-stone-900">诊断 / 证候轨迹</h3></div>
+            <section className="rounded-2xl border border-line-soft p-5">
+              <div className="flex items-center gap-2"><History aria-hidden="true" size={18} className="text-accent" /><h3 className="font-bold text-ink">诊断 / 证候轨迹</h3></div>
               <div className="mt-4 space-y-4">
                 {output.diagnosis_trajectory.map((trajectory) => (
                   <div key={trajectory.diagnosis}>
-                    <h4 className="text-sm font-semibold text-stone-800">{trajectory.diagnosis}</h4>
-                    <div className="mt-2 space-y-2 border-l border-stone-200 pl-3">
+                    <h4 className="text-sm font-semibold text-ink">{trajectory.diagnosis}</h4>
+                    <div className="mt-2 space-y-2 border-l border-line-soft pl-3">
                       {trajectory.points.map((point) => (
                         <div key={`${trajectory.diagnosis}-${point.encounter_id}`} className="text-sm">
-                          <p><span className="font-medium text-stone-700">{displayDate(point.date)}</span><span className="ml-2 rounded bg-stone-100 px-1.5 py-0.5 text-[11px] text-stone-500">{stateLabels[point.state] ?? point.state}</span></p>
-                          <p className="mt-1 leading-6 text-stone-600">{point.description}</p>
+                          <p><span className="font-medium text-ink-soft">{displayDate(point.date)}</span><span className="ml-2 rounded bg-sunken-strong px-1.5 py-0.5 text-2xs text-subtle">{stateLabels[point.state] ?? point.state}</span></p>
+                          <p className="mt-1 leading-6 text-muted">{point.description}</p>
                           <EvidenceLinks refIds={point.evidence_ref_ids} refs={refs} dates={dateById} />
                         </div>
                       ))}
                     </div>
                   </div>
                 ))}
-                {!output.diagnosis_trajectory.length ? <p className="text-sm text-stone-500">现有记录不足以形成诊断或证候轨迹。</p> : null}
+                {!output.diagnosis_trajectory.length ? <p className="text-sm text-subtle">现有记录不足以形成诊断或证候轨迹。</p> : null}
               </div>
             </section>
 
-            <section className="rounded-2xl border border-stone-200 p-5 lg:col-span-2">
-              <div className="flex items-center gap-2"><History aria-hidden="true" size={18} className="text-[#1f6857]" /><h3 className="font-bold text-stone-900">处方调整轨迹</h3></div>
+            <section className="rounded-2xl border border-line-soft p-5 lg:col-span-2">
+              <div className="flex items-center gap-2"><History aria-hidden="true" size={18} className="text-accent" /><h3 className="font-bold text-ink">处方调整轨迹</h3></div>
               <div className="mt-4 space-y-3">
                 {output.prescription_strategy_trajectory.map((item) => (
-                  <article key={`${item.previous_encounter_id}-${item.current_encounter_id}`} className="rounded-xl bg-stone-50 p-4">
-                    <p className="text-xs font-semibold text-stone-500">{dateById.get(item.previous_encounter_id)} → {dateById.get(item.current_encounter_id)}</p>
-                    <p className="mt-2 text-sm leading-6 text-stone-700">{item.summary}</p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">{item.deterministic_changes.map((change) => <span key={change} className="rounded-md bg-white px-2 py-1 text-[11px] text-stone-600">{change}</span>)}</div>
+                  <article key={`${item.previous_encounter_id}-${item.current_encounter_id}`} className="rounded-xl bg-sunken p-4">
+                    <p className="text-xs font-semibold text-subtle">{dateById.get(item.previous_encounter_id)} → {dateById.get(item.current_encounter_id)}</p>
+                    <p className="mt-2 text-sm leading-6 text-ink-soft">{item.summary}</p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">{item.deterministic_changes.map((change) => <span key={change} className="rounded-md bg-raised px-2 py-1 text-2xs text-muted">{change}</span>)}</div>
                     <EvidenceLinks refIds={item.evidence_ref_ids} refs={refs} dates={dateById} />
                   </article>
                 ))}
               </div>
               {output.persistent_medications.length ? (
-                <div className="mt-4 border-t border-stone-200 pt-4">
-                  <h4 className="text-xs font-bold text-stone-500">持续保留的药物</h4>
-                  <div className="mt-2 flex flex-wrap gap-2">{output.persistent_medications.map((item) => <span key={item.medication} className="rounded-xl border border-[#bcd8ce] bg-[#f4faf7] px-3 py-2 text-sm text-[#175849]">{item.medication}</span>)}</div>
+                <div className="mt-4 border-t border-line-soft pt-4">
+                  <h4 className="text-xs font-bold text-subtle">持续保留的药物</h4>
+                  <div className="mt-2 flex flex-wrap gap-2">{output.persistent_medications.map((item) => <span key={item.medication} className="rounded-xl border border-jade-line-soft bg-jade-wash px-3 py-2 text-sm text-accent-strong">{item.medication}</span>)}</div>
                 </div>
               ) : null}
             </section>
@@ -409,7 +411,7 @@ export function LongitudinalAnalysisPanel({
             </div>
             <div className="mt-4 space-y-3">
               {output.possible_clinical_reasoning.map((item, index) => (
-                <div key={`${index}-${item.inference}`} className="rounded-xl border border-amber-200 bg-white/70 p-4">
+                <div key={`${index}-${item.inference}`} className="rounded-xl border border-amber-200 bg-raised/70 p-4">
                   <p className="text-sm leading-7 text-amber-950">{item.inference}</p>
                   <EvidenceLinks refIds={item.evidence_ref_ids} refs={refs} dates={dateById} />
                 </div>
@@ -422,7 +424,7 @@ export function LongitudinalAnalysisPanel({
             <div className="flex items-center gap-2"><MessageCircleQuestion aria-hidden="true" className="text-blue-700" size={19} /><h3 className="font-bold text-blue-950">值得跟老师讨论</h3></div>
             <ol className="mt-4 space-y-3">
               {output.discussion_questions.map((item, index) => (
-                <li key={`${index}-${item.question}`} className="rounded-xl bg-white p-4 text-sm leading-6 text-blue-950">
+                <li key={`${index}-${item.question}`} className="rounded-xl bg-raised p-4 text-sm leading-6 text-blue-950">
                   <p><strong>{index + 1}.</strong> {item.question}</p>
                   <EvidenceLinks refIds={item.evidence_ref_ids} refs={refs} dates={dateById} />
                 </li>
@@ -431,13 +433,13 @@ export function LongitudinalAnalysisPanel({
           </section>
 
           {output.uncertainty_and_missing_data.length ? (
-            <details className="rounded-2xl border border-stone-200 p-5">
-              <summary className="focus-ring flex cursor-pointer list-none items-center gap-2 font-semibold text-stone-800">
+            <details className="rounded-2xl border border-line-soft p-5">
+              <summary className="focus-ring flex cursor-pointer list-none items-center gap-2 font-semibold text-ink">
                 <AlertTriangle aria-hidden="true" size={18} className="text-amber-600" />不确定性与缺失记录<ChevronDown aria-hidden="true" size={16} />
               </summary>
               <div className="mt-4 space-y-3">
                 {output.uncertainty_and_missing_data.map((item) => (
-                  <div key={item.text} className="text-sm leading-6 text-stone-600">
+                  <div key={item.text} className="text-sm leading-6 text-muted">
                     <p>{item.text}</p><EvidenceLinks refIds={item.evidence_ref_ids} refs={refs} dates={dateById} />
                   </div>
                 ))}

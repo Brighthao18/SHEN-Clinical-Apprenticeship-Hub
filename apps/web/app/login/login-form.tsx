@@ -3,6 +3,8 @@
 import { LockKeyhole, UserRound } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
 
 /** 只接受站内相对路径，拒绝 //、外链与协议型地址（开放重定向防护）。 */
 function safeNextPath(raw: string | null): string {
@@ -52,43 +54,43 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} className="surface rounded-2xl p-6 sm:p-7">
-      <label className="block text-sm font-medium text-stone-700" htmlFor="username">
+      <label className="block text-sm font-medium text-ink-soft" htmlFor="username">
         用户名
       </label>
       <div className="relative mt-2">
-        <UserRound aria-hidden="true" className="absolute left-3 top-3 text-stone-400" size={18} />
+        <UserRound aria-hidden="true" className="absolute left-3 top-3 text-faint" size={18} />
         <input
           id="username"
           name="username"
           autoComplete="username"
           defaultValue="admin"
           required
-          className="focus-ring w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-10 pr-3 text-sm"
+          className="focus-ring w-full rounded-xl border border-line bg-raised py-2.5 pl-10 pr-3 text-sm"
         />
       </div>
-      <label className="mt-5 block text-sm font-medium text-stone-700" htmlFor="password">
+      <label className="mt-5 block text-sm font-medium text-ink-soft" htmlFor="password">
         密码
       </label>
       <div className="relative mt-2">
-        <LockKeyhole aria-hidden="true" className="absolute left-3 top-3 text-stone-400" size={18} />
+        <LockKeyhole aria-hidden="true" className="absolute left-3 top-3 text-faint" size={18} />
         <input
           id="password"
           name="password"
           type="password"
           autoComplete="current-password"
           required
-          className="focus-ring w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-10 pr-3 text-sm"
+          className="focus-ring w-full rounded-xl border border-line bg-raised py-2.5 pl-10 pr-3 text-sm"
         />
       </div>
       {error ? (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <Notice tone="danger" className="mt-4">
           {error}
-        </p>
+        </Notice>
       ) : null}
       <button
         type="submit"
         disabled={submitting}
-        className="focus-ring mt-6 w-full rounded-xl bg-[#1f6857] px-4 py-3 text-sm font-semibold text-white hover:bg-[#185548] disabled:opacity-60"
+        className={buttonClass({ variant: "primary", size: "lg", className: "mt-6 w-full" })}
       >
         {submitting ? "正在验证…" : "进入我的师承工作台"}
       </button>

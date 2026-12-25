@@ -321,7 +321,7 @@ def _run_pipeline_once(ocr_text: str, replay_payload: dict[str, Any]) -> tuple[d
     Returns (terminal report, committed prescription payload or None, unresolved reasons).
     """
 
-    import app.services.pipeline as pipeline_module
+    import app.services.pipeline.structuring as pipeline_module
     from app.db.base import Base
     from app.db.session import SessionLocal, engine
     from app.main import app

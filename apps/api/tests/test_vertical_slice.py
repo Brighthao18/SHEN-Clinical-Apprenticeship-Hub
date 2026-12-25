@@ -77,11 +77,12 @@ def test_upload_to_patient_timeline_is_idempotent(client, auth_headers) -> None:
 
     review_response = client.get("/api/v1/reviews?status=open", headers=auth_headers)
     assert review_response.status_code == 200
-    assert len(review_response.json()) == 2
-    assert {review["issue_code"] for review in review_response.json()} == {
+    assert review_response.json()["total"] == 2
+    assert len(review_response.json()["items"]) == 2
+    assert {review["issue_code"] for review in review_response.json()["items"]} == {
         "HOSPITAL_SPECIFICATION_UNKNOWN"
     }
-    assert all(review["blocking"] is False for review in review_response.json())
+    assert all(review["blocking"] is False for review in review_response.json()["items"])
 
     duplicate = client.post(
         "/api/v1/imports",
@@ -170,7 +171,8 @@ def test_unknown_template_routes_to_unresolved_without_clinical_rows(client, aut
         "/api/v1/reviews?status=open", headers=auth_headers
     )
     assert compatibility_reviews.status_code == 200
-    assert compatibility_reviews.json() == []
+    assert compatibility_reviews.json()["items"] == []
+    assert compatibility_reviews.json()["total"] == 0
 
     # Explicit reprocess is a dry run unless --apply semantics are requested.
     with SessionLocal() as session:

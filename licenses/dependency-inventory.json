@@ -3,7 +3,7 @@
   "generated_date": "2026-10-05",
   "scope": "Python runtime/dev and all pnpm lock packages, including platform-optional packages",
   "locks": {
-    "pnpm-lock.yaml": "77722b43cf639333facaa73b57bad1134ceb75c2df541df43a4fcc9a7569e4bf",
+    "pnpm-lock.yaml": "f8465ee8b23a5e7a2d13bbe85d10a1faf57f1c4221cb5caf062e370c2d81fce9",
     "apps/api/requirements.lock": "6d77507bf8c98c11f00118a5a76636bc87cef4d2828b195ee7ad070a1bcb46d4",
     "apps/api/requirements-dev.lock": "8cc5206215276ec8332315ab4fe13072c496eb83a88c4b7afffe94c8b3d39dae"
   },
@@ -613,438 +613,438 @@
     {
       "ecosystem": "npm",
       "name": "@img/sharp-darwin-arm64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-darwin-arm64/0.35.4",
-      "artifact_sha256": "03e524ae990783e8b343b0d32425f1582216a4f1cd9c140d34c964ed4cf9450a",
-      "lock_integrity": "sha512-Uhfl4V4lhP2nbUVF9+hyH1+luj86f1gUFeo8ALYxFoULoU+G87D43BfeMP8XHsk9boxAnCY/bf2EHwhA7MuGsA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-darwin-arm64/0.35.6",
+      "artifact_sha256": "eced7e4ac797fbd5010a5f79f65db13baf4e0dc82815df63a2a17051667463aa",
+      "lock_integrity": "sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-darwin-arm64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-darwin-arm64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-darwin-arm64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-darwin-arm64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-darwin-x64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-darwin-x64/0.35.4",
-      "artifact_sha256": "9b253050dc8b68f6e0750e05c10ce652a13fbd69a5c6d909af68d0846600f21d",
-      "lock_integrity": "sha512-hWniXY3bG5qKpkKrAwPe4y+VTPmf086YQAnkxWh7uA1YrlRouWGa0M0Mxj3ZjnXFkv7/TD1bTy9lGUK26vRvWw==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-darwin-x64/0.35.6",
+      "artifact_sha256": "ade99fc9cd018cb229d2fbaf39b75ea8b3031ccea4a3cc69cdf45cdaad003c5e",
+      "lock_integrity": "sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-darwin-x64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-darwin-x64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-darwin-x64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-darwin-x64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-freebsd-wasm32",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-freebsd-wasm32/0.35.4",
-      "artifact_sha256": "1e3209fcd5889ae7aad9c8e83edd9198bdf678d8e98edd99d1d5bc48ce4d1b34",
-      "lock_integrity": "sha512-lIsKw/BU+kjB4eZjxrYrZmwOJYi3Ajrv66iAlBmUPyKc3HpnloevB1g3wxGD9P/5BbQ1brBGl65VRRrCvQDEqA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-freebsd-wasm32/0.35.6",
+      "artifact_sha256": "78bdb0bf89937cc6b97ee9ab98157f47d077702fead38ee598296716cc83f5b1",
+      "lock_integrity": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-freebsd-wasm32-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-freebsd-wasm32-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-freebsd-wasm32@0.35.4"
+      "purl": "pkg:npm/@img/sharp-freebsd-wasm32@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-darwin-arm64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-arm64/1.3.3",
-      "artifact_sha256": "81b140db70a2e92420c1ddeb2dacf43dc70a76c7d55bc1dde118b5914a067b99",
-      "lock_integrity": "sha512-suTBPTDGrI9WodccaDdwZItTSaBYASlBk1NSfElSHrUfzu3szG6lvIF58+WiFvnfzuK8ZBFS5zE00PxqxnRiPg==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-arm64/1.3.5",
+      "artifact_sha256": "621dcd7e48eabaa250f822f6cba9aabc77fc1349c448e1c2e46837c9049f4e70",
+      "lock_integrity": "sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-darwin-arm64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-darwin-arm64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-darwin-arm64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-darwin-arm64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-darwin-x64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-x64/1.3.3",
-      "artifact_sha256": "23c0a9cec8e8c8a663b10cb56f39b310fde4efb0ffabb520aa8c00f6d8fb38b4",
-      "lock_integrity": "sha512-FVJZ5mITMobmXIz/hPDTw0EintTW5H3WfrxwLqEqjiIihlu+hVRyGrFQ60xl0Lxn7Bt3zdpevPaQi0HEzqz9fw==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-x64/1.3.5",
+      "artifact_sha256": "7738f7ad3b97c4ff5bbb9ccc272e71717ba7b55c224fdd30fedfbf5a3ede20d4",
+      "lock_integrity": "sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-darwin-x64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-darwin-x64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-darwin-x64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-darwin-x64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linux-arm",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm/1.3.3",
-      "artifact_sha256": "0443175cbaca2f548049da8ef3204007beef38030799b3d9fb06c56b009b59ef",
-      "lock_integrity": "sha512-3rbU4vqXXc3hY/OiXdl52xZvT0F1yEngWfvqudtPJg/KkyiaQw2DRsFrNzpmLvfavbwOq3qXn36GP8obHRULQA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm/1.3.5",
+      "artifact_sha256": "c91d56b600270fc6d8e04d9f48ace7c19f396223c51701a6b6f14637df585219",
+      "lock_integrity": "sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linux-arm-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linux-arm-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linux-arm@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-arm@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linux-arm64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm64/1.3.3",
-      "artifact_sha256": "b56f6488e113c385a463fd3be8134b043a17114228f544701fc9c040227e4a59",
-      "lock_integrity": "sha512-0DaL0A6Xu6sQSQFwe4iVCrKWU2cCTItnRsYsCdxAMm9NF6twAA9BKnoqy4hqz4+azQ0JHuA26qiUKsf1XJ/v5A==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm64/1.3.5",
+      "artifact_sha256": "f84ec2e063e030d8aaa223f6461b01788544a8aac4b989d7e33b0c6e3797bc1b",
+      "lock_integrity": "sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linux-arm64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linux-arm64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linux-arm64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-arm64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linux-ppc64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-ppc64/1.3.3",
-      "artifact_sha256": "866e8a21ea15c79556ea93c0a28702888a1a9a8cad1883d6e5f7290b74a7c252",
-      "lock_integrity": "sha512-cdn1OvUBwsXhbC0zSzJnNzf5MZ/mTrobawDvNXBTxe8VtqKAm0sRuEY2Evzovb/w9JMk4TvRxqt1mekSuJz64w==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-ppc64/1.3.5",
+      "artifact_sha256": "29baae2bbcfc9925479c78c217d6b627d35abcf616d414193712d97c3865abce",
+      "lock_integrity": "sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linux-ppc64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linux-ppc64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linux-ppc64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-ppc64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linux-riscv64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-riscv64/1.3.3",
-      "artifact_sha256": "f61dea685bcdb3740c3b4b0c83de018d5073da066684e137de169bd2be3065fb",
-      "lock_integrity": "sha512-HjPVx7yKz+0lqdhDlTw1tt90wamBoxhiXpvl1XZpJLiHH4RCJ5yDTqH+VlYPv2fwFs89JFw4c1IexYOcQUi4IQ==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-riscv64/1.3.5",
+      "artifact_sha256": "48cad5a9fe74f8c42e34d450046f8590054065e5a9e15938351c3b681845c055",
+      "lock_integrity": "sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linux-riscv64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linux-riscv64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linux-riscv64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-riscv64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linux-s390x",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-s390x/1.3.3",
-      "artifact_sha256": "b8d8c75eda81f597c1577c6a31f8640c9f45d077463af37a0981af0f5a200422",
-      "lock_integrity": "sha512-neWLh+3yCNThxnfy3c4BbVBeGgt9aftno+XbT56iK28RgeDs3UOFWviLWlUu0bArYVYJaFDK+RRohbicUNCm8Q==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-s390x/1.3.5",
+      "artifact_sha256": "7a54b969b7566cbf453f55197b590be66815a4f535647cda22442cfd461fd8ca",
+      "lock_integrity": "sha512-euEyiYAiYzQsQaMiD2ozdHIhv6z7zpQAQ/+DF4U+rK+WX5O/HOtoUG4gzE9RDG3SnH14fjmb0doIETOmSXIXnQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linux-s390x-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linux-s390x-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linux-s390x@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-s390x@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linux-x64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-x64/1.3.3",
-      "artifact_sha256": "74b6fa0abb2e41a163853a00e2f247188df5ec1e25bf62c4c5a041f2042a1f6a",
-      "lock_integrity": "sha512-4vKmvAst9nrowcqquKFAyZJUDolUaIp8uRiN0mWFguJ1IplC9/pitXtlnnlU4aa/eJw3J7i67V+pwUL+wZGdsA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-x64/1.3.5",
+      "artifact_sha256": "608d489355053a22215a3f6cf0f5741f907c3b5ff38b7fb5c9f4e84e8298e008",
+      "lock_integrity": "sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linux-x64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linux-x64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linux-x64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-x64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linuxmusl-arm64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-arm64/1.3.3",
-      "artifact_sha256": "5f00ec306367cc523e641d43fbfbb539f20519103b075caa1c628810b9fe73a6",
-      "lock_integrity": "sha512-Y9kQaLMuNoB0bPYOOdcZMaseNrFpPodIWWMrx+CZyydf2xn68j9WYc6sWWRrDwNkzCQjKYfc68L7jKjGlHMibw==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-arm64/1.3.5",
+      "artifact_sha256": "25dcf22711d68d794b89a424e5c9e765527ed5bc8d641ba45d3868c6a84026f7",
+      "lock_integrity": "sha512-9HL8D3phclHet2O7tYDc2iCvXWwK53K2Aq8vAhyRP0sGlaaPkNrjPSIHB0Zv70OV/k2XEOfM/R/TOQZf5YqTuA==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linuxmusl-arm64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linuxmusl-arm64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-arm64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-arm64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-libvips-linuxmusl-x64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "license": "LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-x64/1.3.3",
-      "artifact_sha256": "4261dcae140dbb569ff4b96a09dbfb1c75fec728b8ff1f58b00b60e828947333",
-      "lock_integrity": "sha512-fj8Mv0HHfD1Rr+4I68+3agJynxDWtBFgicTbSOb9Bke6pIwzGcJ+RX/yHjmiEGFMCavY/dxvem7MyNaJF+wDiw==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-x64/1.3.5",
+      "artifact_sha256": "477d52ada4f4eb410c65d38c4593c998c0f85d3433d574ae55d0d9130cb1649e",
+      "lock_integrity": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-libvips-linuxmusl-x64-1.3.3/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-libvips-linuxmusl-x64-1.3.5/00-LICENSE",
           "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-x64@1.3.3",
-      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/6e5971d333377743163edc3ad9e5d0b897abcbc9/LICENSE",
+      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-x64@1.3.5",
+      "license_source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linux-arm",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-arm/0.35.4",
-      "artifact_sha256": "a61cdc511a63db8ce34791bd1eb9d5b6b17d0c85f20a8e1b0b8a73c0af0b7af6",
-      "lock_integrity": "sha512-7OAS8gI0EReKGVN2HssHlM6umJgxF5VI3xN0p9FA91p/YO+ou5hiNghLdZ5BEHztwaaK5+bLKRf8x/o2L2nk9A==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-arm/0.35.6",
+      "artifact_sha256": "e35509949b7258f221a2138533666276164a6b6bba9d7dc32325424ca05e2595",
+      "lock_integrity": "sha512-Bt+upJ9wz8U77LRFAX+Js8m4YV77rSJzQaproiujWp+iuGixrb5K7fiB45r4z6Ggr2bNKtwOTAAYz/QwfLtGjw==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linux-arm-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linux-arm-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linux-arm@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linux-arm@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linux-arm64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-arm64/0.35.4",
-      "artifact_sha256": "556157e2f5de993f0b022d2cce22fd8248daeb95610c37d5a7cb7cca41d5d467",
-      "lock_integrity": "sha512-De4jpEnAU8Hd5oT0j1G3uL4ZvTuipVMn7YC6vPaJhy6/7EwEae0SVAoBrUMYQbkLGDm85taVWwuPc1a44LTzCQ==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-arm64/0.35.6",
+      "artifact_sha256": "5e0db562d3aa96cabed71d41bf9b527f60140923096b91014565e298e34c1493",
+      "lock_integrity": "sha512-XcdFuf3VFqBnbe6GzK2HJVrm4qxZFjvVt7MUO3+kIY2vVVt92/6RgnFlyYPr2jIMMYh2L0u3y6Cu51W+vlDeXg==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linux-arm64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linux-arm64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linux-arm64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linux-arm64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linux-ppc64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-ppc64/0.35.4",
-      "artifact_sha256": "c1d241e79afba66ca2388d10520457d4dc5d5c0005df84e3a7f253a5c87dcede",
-      "lock_integrity": "sha512-2oYZJeIl4kCcMGk4ouZVjnkCtFrpQFlNEtJ6GbxzhHQchwH0NH/qEb9ykmOl29dqwMq+JhFdZn+1ak2FKhI9fQ==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-ppc64/0.35.6",
+      "artifact_sha256": "290fe3c6b6615fa5d1ac60f977306e4b47570b85f1a245c3c2a4afeda4df4915",
+      "lock_integrity": "sha512-kjOL3DyNNtMZp/yMMNjak5F0LrAB0tdkI23mq5vLBqKBbT/z4+Xm3BIt588j/1OIuj2/zT37B6HuuL65KLDUJQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linux-ppc64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linux-ppc64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linux-ppc64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linux-ppc64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linux-riscv64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-riscv64/0.35.4",
-      "artifact_sha256": "9da242532a2feed3e05c9a8483aeb694cf50500d0212c4c36feafdfa60ccc071",
-      "lock_integrity": "sha512-cPbNChoRURAWdebDIHSenxRpgEdy7JkPydSnUxRm9VvKD7m0/xVaR/8Fzlu81pk5nHEvHH87UZUA7cTtwnbJSA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-riscv64/0.35.6",
+      "artifact_sha256": "90c333e5a2694d5a8702a4dc235f68e040bb2215333110c1c31b26bc63147782",
+      "lock_integrity": "sha512-Py3xmzx9Kdfon125Y8mhUxty+8HT002EZvXpO/5ChlBUssL7/wTsdioqe90ssgcKUacBIY6XPWDCNy3ga3vO7g==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linux-riscv64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linux-riscv64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linux-riscv64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linux-riscv64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linux-s390x",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-s390x/0.35.4",
-      "artifact_sha256": "acc64aa0412f713f0085041f0de930da4a1fb96cc4daa5718bd7bcfc9eb8891b",
-      "lock_integrity": "sha512-RY0JFY8Fd6RonCBtHz+DvadaPkXDSI1AUn6yWL9TipqkZ1vY8w8evqdgyDFnkm4/K1ve1TvZiaePP5oSd4+WVQ==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-s390x/0.35.6",
+      "artifact_sha256": "9fb27c5aa0132217475840c5b6379536ff45d4d43f9c5421e7151bd3881512c7",
+      "lock_integrity": "sha512-zaUowlVkx7BNhLh4FwTiR3rPK24BzgdS31V2FBdYZPVPqCjevlWj+UyoEvAjUEsaVAIBBWvJ3ykExLgMAIz/rQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linux-s390x-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linux-s390x-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linux-s390x@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linux-s390x@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linux-x64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-x64/0.35.4",
-      "artifact_sha256": "9fe2de0bf57643eb603f16d5ed237dceb1c1229ea76f5094aacab1e99162bf3b",
-      "lock_integrity": "sha512-9qvvEAuk8k89TfWUoX2htWjbAMX8p+NxCppjpcg5k6xMsjhBQPTsoIh36h9Qde4WRuGpJeYnOjdosDn/cnv+OA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linux-x64/0.35.6",
+      "artifact_sha256": "30e90ad87be175bfa95d0b4ad0fc787967d0636724a8fec12d99254fadf3ccd5",
+      "lock_integrity": "sha512-z3/TzV7HWy04uyYKJwZPoUIbiKeFhDZCfDbnSs8QidcXNT+EIWm5TqveYCRqcpN3prdZsG4rp58ImdPZXmeKQQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linux-x64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linux-x64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linux-x64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linux-x64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linuxmusl-arm64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-arm64/0.35.4",
-      "artifact_sha256": "2372869bf1f00317ffb250f983f888de18e747d37ee52795393caf2fa591ff53",
-      "lock_integrity": "sha512-KB5jxpfWQTr0nc3xdHtWChdbifHrBGsd2SM62Eyxrl8afikm+f5qGBU75SJIZBT/S1MC8XyacdlXBMSWq6OURA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-arm64/0.35.6",
+      "artifact_sha256": "b73a3d8c93e984da914dfdc8ec442b4839e590f613ee4b9ac153d98847a04466",
+      "lock_integrity": "sha512-1Zm1Fls7MArY5PYUDb9NXjm12oKCmhMoT0gd2u+gIzzXURtEe00Z7iBOYmgHmeSOk2vnQt1mQ73wvnRoWLT5Ag==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linuxmusl-arm64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linuxmusl-arm64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linuxmusl-arm64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linuxmusl-arm64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-linuxmusl-x64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-x64/0.35.4",
-      "artifact_sha256": "8a15504e5c86d724aed9af846e4d62f34c360f846ae6d8fdd6390aa415342c18",
-      "lock_integrity": "sha512-f+eZJZIQNEEd26RPSW+76chwOf1XtA2Y/O+5ocVyLliHkeih3e+jhLVBdNTd2rS3IbNXK8+ug93Vf5ZXtF5Lxg==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-x64/0.35.6",
+      "artifact_sha256": "f2eec07c3ae0d9f3b12ee16bb62a62e7fb439d8c1ce4d14e48614201356c5adf",
+      "lock_integrity": "sha512-PW4giS1EckJ9xRssMaqByoapbipIlHqeisneFxzyMfe6DzWm7l0n7P/6pYXisNKVG0YCLpGi2O7SHlap0qn7Fg==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-linuxmusl-x64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-linuxmusl-x64-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-linuxmusl-x64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-linuxmusl-x64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-wasm32",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-wasm32/0.35.4",
-      "artifact_sha256": "d9ea28a3dc30c74046eff4e363041c0fa397308193be45b6c32b717cbf5d8b6b",
-      "lock_integrity": "sha512-zQnl4Kwp7Q6NHsENtU2T/00Zi+w3AQNwz3+UaTyVBy2FpXrzXzGjndpK61onhZjRtRpQXxCTeqw19bVyXOh7jA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-wasm32/0.35.6",
+      "artifact_sha256": "011130ad2328435c4bedb619466518ea5429150b5ae20eed9db8d5a40d65d5d9",
+      "lock_integrity": "sha512-rHnklXQRJbyqcbSXK6mKSep9M9XM70xtiYQfwmlgzlWDgXutzvDXRL8Si2lYleuypW1VENqZoupsiKJEaS0kjg==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-wasm32-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-wasm32-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-wasm32@0.35.4"
+      "purl": "pkg:npm/@img/sharp-wasm32@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-webcontainers-wasm32",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-webcontainers-wasm32/0.35.4",
-      "artifact_sha256": "b73eede74d68f536eddccb8ac994ba4506587591e0bdd28cd61daa840d0f9a6f",
-      "lock_integrity": "sha512-ESfNkywmCfPNyaZjxooddJQiQ+l/nTpGEOGthxiLnIHXC/CmcBixnfwUleX9mCz9ovrUUvKMap/pm8RYbzfwaA==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-webcontainers-wasm32/0.35.6",
+      "artifact_sha256": "8cc67371999100aa3505c4e5bbac7bfd3a475dbc7aec57d9290f98e52bd28ccc",
+      "lock_integrity": "sha512-N7Bw58M1wpNGLdW7i0PQ79Mrp9btFePJEee68kD1ucxBcMbEwbQHGrzClqDZ1S7eNDK5LuSqs661VwW9LilAlA==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-webcontainers-wasm32-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-webcontainers-wasm32-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-webcontainers-wasm32@0.35.4"
+      "purl": "pkg:npm/@img/sharp-webcontainers-wasm32@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-win32-arm64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0 AND LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-win32-arm64/0.35.4",
-      "artifact_sha256": "1a8c901a8dffaf4b1ae55fa5757e05188c12b16279eeff96b5c40a1ddcaa1d30",
-      "lock_integrity": "sha512-iNdlBX9gLVvqe2I3uIJSIKTq6wckP/DYxZtcqxm09x5Gi24DnFBmPAWZmr60ZyYMG0xlzo6goG3670ar+RXvRw==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-win32-arm64/0.35.6",
+      "artifact_sha256": "50ea8a6132c239ca0d5a86649a8bd6882ad5bc148eeda91db8e5eb17253aac16",
+      "lock_integrity": "sha512-KpzGhqW+gri4DQI2qWNSWFluXyX6Ads+9I+zAvfTzBJGPV77M8fx7pNSrt/U9LiYpgQwLFxINl0QpKckYD5h3A==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-win32-arm64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-win32-arm64-0.35.6/00-LICENSE",
           "sha256": "dc1f5d2d43c5531dfe0acaf4e950ea5dbe3e61e1850cf0e983bda7efc10d6693"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-win32-arm64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-win32-arm64@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-win32-ia32",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0 AND LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-win32-ia32/0.35.4",
-      "artifact_sha256": "f66f80d858292b6e31e574473d3c4225699521bfed1af5522295587b7d5c98d4",
-      "lock_integrity": "sha512-kqRsbaa5CS6KHlpxnN7WhE6vAAugXyZButpRdvDWetlv6Qv4N9WTcrWzF7tXfB9T7MsoadqdI8hmwLq6UlLvtw==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-win32-ia32/0.35.6",
+      "artifact_sha256": "701cabe127252cefabef259ab0438aa5f8e61ade231f8202b671bdb81a528b06",
+      "lock_integrity": "sha512-c/6yly6sQDY0C4f95WJ798K6pkzVETMrxCoWeaZAS7G/GKdQAgJXZZ410KhTle0xsmVYn1APJgiuSERRIgX4FQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-win32-ia32-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-win32-ia32-0.35.6/00-LICENSE",
           "sha256": "dc1f5d2d43c5531dfe0acaf4e950ea5dbe3e61e1850cf0e983bda7efc10d6693"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-win32-ia32@0.35.4"
+      "purl": "pkg:npm/@img/sharp-win32-ia32@0.35.6"
     },
     {
       "ecosystem": "npm",
       "name": "@img/sharp-win32-x64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0 AND LGPL-3.0-or-later",
-      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-win32-x64/0.35.4",
-      "artifact_sha256": "5bae8109aa0c7d115788abc3dd9b241caa8d316c838f163a9dadc310dff4008b",
-      "lock_integrity": "sha512-XtmnYhBcrORsJ4XJngyzr/EWP0hRZLAZRFaApdKuviyqF78+ylxh2y06ZmtULAMOnObJ3ucpN0AcwSWnMowTRg==",
+      "metadata_source": "https://registry.npmjs.org/@img%2Fsharp-win32-x64/0.35.6",
+      "artifact_sha256": "06ef6ca2a5f796e0ee177765089e65c26eb5cbbe244e1843620c82846ce7bb37",
+      "lock_integrity": "sha512-EUgDbmorr4LYwGXHxhioVad3HkCu3kFVuuDzIQqEKrk6XwOCxXEIgqQchMdZpzfb1rnWLa/jDlC2ZLU5hz6zNQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_img_sharp-win32-x64-0.35.4/00-LICENSE",
+          "path": "licenses/npm/_img_sharp-win32-x64-0.35.6/00-LICENSE",
           "sha256": "dc1f5d2d43c5531dfe0acaf4e950ea5dbe3e61e1850cf0e983bda7efc10d6693"
         }
       ],
-      "purl": "pkg:npm/@img/sharp-win32-x64@0.35.4"
+      "purl": "pkg:npm/@img/sharp-win32-x64@0.35.6"
     },
     {
       "ecosystem": "npm",
@@ -1147,181 +1147,181 @@
     {
       "ecosystem": "npm",
       "name": "@next/env",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fenv/16.3.8",
-      "artifact_sha256": "e7a57b40302e5834051ce474b23195d78027e5ce3938e43aaf144b538c2534b9",
-      "lock_integrity": "sha512-Al9zqHVV7TJv0eFuOU4U7Lvv74PTih4Ch63sk2xCIpSTkE3udFnaOcnzP2lQVymiL7yS9Cj2iClUXlR3EQ5sEw==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fenv/16.4.6",
+      "artifact_sha256": "5f4bef2762c82df93bcebb536a261db6b93011de61077c10553110b955f6bab0",
+      "lock_integrity": "sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_env-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_env-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/env@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/env@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/eslint-plugin-next",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Feslint-plugin-next/16.3.8",
-      "artifact_sha256": "93018023d0100c0a1315799e651bd3d41f413bd61e3875f735e3170c40d01345",
-      "lock_integrity": "sha512-eCR9RcLTZrVS+K3+VOhi0xMdUUGNuriCHHhU1ZoABC/QQ/Gp0OWbLKQxV2/9DkmihYdYRcQWFmZXW8M1AMUXYw==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Feslint-plugin-next/16.4.6",
+      "artifact_sha256": "99666725caee446b4285456863eab6d6d4022d02c21aa45459cab43b4af57638",
+      "lock_integrity": "sha512-HdqERVOafOD8JaUSAkwf9aSu/1rsHlkN8C5GcXYBH3C/z1MxBhZFxB5rz/xqMMRiIj7r9tIv8OCLQ9JWUxCvWA==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_eslint-plugin-next-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_eslint-plugin-next-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/eslint-plugin-next@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/eslint-plugin-next@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-darwin-arm64",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-darwin-arm64/16.3.8",
-      "artifact_sha256": "781f04929baaeb7424a466a1eae79bcefc517c0a5ccdbc4b12974fe4d58f317c",
-      "lock_integrity": "sha512-2JPRMh2nmQG5CiL7cXGL9AGwnPWJQ//cTtAUCT+w511QHk79SYz3LGv/pc5X643B/WEO0rvu3Yww0hqwt3kgeA==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-darwin-arm64/16.4.6",
+      "artifact_sha256": "c8433695d1c2580d44caf1e99ff07b8b7c3928f810ebdcd9b2b0f38152a11e30",
+      "lock_integrity": "sha512-kJ4VVZkley17xKaJx72QN2IBqjrj7zenCQZaUF0l9ShS/1Mt2kW4+Z5KGG6vgr3L/J562xTOizVyM1iA/u5nlg==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-darwin-arm64-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-darwin-arm64-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-darwin-arm64@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-darwin-arm64@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-darwin-x64",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-darwin-x64/16.3.8",
-      "artifact_sha256": "802faf0326df6a97847447ae6623aa525310387dbf49452dff20dfe92928a3dd",
-      "lock_integrity": "sha512-GZtCCOBKJ4leVIT/Th0llWKhD1ca92lzbQiS5R5ON9QkoiFnilFsebDae1JU2a3HWoKMEmEZWGs1AGLavVM72Q==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-darwin-x64/16.4.6",
+      "artifact_sha256": "008cbbad7869bf127eda4f90978430b706b596da62d468a02efa617668492807",
+      "lock_integrity": "sha512-eIPGZIqC+8JKaeZmvnCANJQF4xWkkHqSnAAajtFxgwDMAOnCgxNvP52SeWZ41PyVwoe+Le/NQuZSaQ8j7YshSA==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-darwin-x64-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-darwin-x64-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-darwin-x64@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-darwin-x64@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-arm64-gnu",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-gnu/16.3.8",
-      "artifact_sha256": "821f1e1c9142a4d882a44538485199d3b42bc8315b27a03861e2d179dc39b255",
-      "lock_integrity": "sha512-O659ygeQYqneJ1fBKMpFxIFqYkYswu8IAS1OCKK/4f3ZgJJm1dRz4fVJZRi/kLLWjnBKnebOePA4WNv+sV1pVA==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-gnu/16.4.6",
+      "artifact_sha256": "e253ba86f5a1242108600445612f533b94c6d6a6a31e84de2bbc05a8ad0bb85f",
+      "lock_integrity": "sha512-9nI6O8vvczH2D9ZNdMGqb/3NuT15T9ksOZnAmx9/gjF2cOi74+xxyf1Hk96uIMfm14c9y6wHeBq6SH8g6udvcA==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-linux-arm64-gnu-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-linux-arm64-gnu-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-linux-arm64-gnu@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-linux-arm64-gnu@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-arm64-musl",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-musl/16.3.8",
-      "artifact_sha256": "738c23cdf3e4519fe91d68a17955d2c724783371d58d986a9e520af24d074c84",
-      "lock_integrity": "sha512-dSjKSyWpzxoO1d3DIZZcP4XJcNaKeLmxQMFOiYl5vuBRMmweIqnAhty8tAmRsvTss779cK1FtYnDMj40e4TQlg==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-musl/16.4.6",
+      "artifact_sha256": "a974c0fb2e6c7c2880c5e7a218edafab7f63722419a582e5c515a681e11c16b4",
+      "lock_integrity": "sha512-7/qPhTxDp2ScluOJOhLuhWmlA17o1yZ0SIgpISBCpBxXgtnK4+KGywBpFkfLPiU1rnSM1faFGzYkH6i7JdTrqA==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-linux-arm64-musl-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-linux-arm64-musl-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-linux-arm64-musl@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-linux-arm64-musl@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-x64-gnu",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-x64-gnu/16.3.8",
-      "artifact_sha256": "1edacab83f15c56f4059b17adc37155248e3f273a1cbc6a2e1cd3020368a786f",
-      "lock_integrity": "sha512-lbqOuz3RPRcv+o9msNsJw5x4+Y1ZwPTs6vmL6DCf7i0fZfvng/F59wyeDwqHIvV0mK//RBy/jJkZ+nCKsSMXjQ==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-x64-gnu/16.4.6",
+      "artifact_sha256": "9695f19eb812ce0f0de0eb6a1065a4ae040270d5eaef3962e7082cfd8c709e0d",
+      "lock_integrity": "sha512-oOpbNa8XOW1qCGd9VvzC4fbkkRxEls7/WI6tz+YHC0xRA7KpV1U7DrAnCPjzVyOk/karzWEepCOcTIDmwK8FwQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-linux-x64-gnu-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-linux-x64-gnu-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-linux-x64-gnu@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-linux-x64-gnu@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-x64-musl",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-x64-musl/16.3.8",
-      "artifact_sha256": "197315b0727ad600ed6672532eb421366de2baa592ffee2aaaa0b709a28ecf7e",
-      "lock_integrity": "sha512-+316WswI8ScVgZeUd+1KGaXkHhaYQzCjvH/05TZSpJ8zBizb1a4G7DtO7F12jcBIqMOtsz9ji1t48fmKtzqsGA==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-linux-x64-musl/16.4.6",
+      "artifact_sha256": "a6172a4c2f0c2d16aed1b18ea30f638a5372e329c3d450fa38f46d48faf29b4c",
+      "lock_integrity": "sha512-aM8CZ+OR2EwXaAYw7KGkW2GDmNDsLBIRe1MMRZCJPTdw/xhTD0IMUVO4sf3KqrzuRouGzwwLZn34+gFeVXiUQA==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-linux-x64-musl-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-linux-x64-musl-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-linux-x64-musl@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-linux-x64-musl@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-win32-arm64-msvc",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-win32-arm64-msvc/16.3.8",
-      "artifact_sha256": "421a2a9de85247bbe5ac72e22b3086bd6fae52ee01e7d70ee59c992f57c4fef3",
-      "lock_integrity": "sha512-ji0gd4kMYUxO+1fJBIbiBVRCjzG/lloiyCccnlebvb1ZJ5qXCPZqYg4Jl1DrrixnWNMKylzgpmMWx0yNDYXlzw==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-win32-arm64-msvc/16.4.6",
+      "artifact_sha256": "44ecaa6964466a1123470096bb58989544d19f5dd52248447e19168d9ce5ee49",
+      "lock_integrity": "sha512-U0p7/tEtqvHX2crhd841CDwKtp5CFkKXVjOhmfccR3Pvp64sj8KBwRqsvltqLOwVBbj0NtkxwXSDpEHYGbxeXQ==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-win32-arm64-msvc-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-win32-arm64-msvc-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-win32-arm64-msvc@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-win32-arm64-msvc@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
       "ecosystem": "npm",
       "name": "@next/swc-win32-x64-msvc",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-win32-x64-msvc/16.3.8",
-      "artifact_sha256": "8d13c776a833f3e7c575b51c4c1ac72aec294f8ff4b7e67bcf8c0d7604b97fb4",
-      "lock_integrity": "sha512-WcTlaKt/TWkh5kUjdJcUmB1XgZ+1c6fz4Y9fDHL73YNSdGaUWjceeWrrlwF0nv19iABYWC4iAq1oX1w4Bn0vfg==",
+      "metadata_source": "https://registry.npmjs.org/@next%2Fswc-win32-x64-msvc/16.4.6",
+      "artifact_sha256": "d621eee532c251af2c184be327f946dc21ddf136b58f52c48a7e2ec2221c638d",
+      "lock_integrity": "sha512-3ZG15/5WIdlTQsIEvc9sPTTSL5XFrlLklIKmfF4fwsDnoAhu6NcBDXsk3mbGxNyo6aVLEGex+fHCv2MahY7a9g==",
       "license_files": [
         {
-          "path": "licenses/npm/_next_swc-win32-x64-msvc-16.3.8/00-license.md",
+          "path": "licenses/npm/_next_swc-win32-x64-msvc-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/@next/swc-win32-x64-msvc@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/@next/swc-win32-x64-msvc@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
@@ -3445,19 +3445,19 @@
     {
       "ecosystem": "npm",
       "name": "eslint-config-next",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/eslint-config-next/16.3.8",
-      "artifact_sha256": "7c56bb144a853c3b2b9011a753f8a390c68ccf1157176e21a3193b8a0399d799",
-      "lock_integrity": "sha512-81vovwMe6NGnoFsl0KUJWzlS+y239i3fdsxs49gSEX3pDQW2cuKy+fxUPXNkQqqx6OCPheYPtBlSufc9aZ0k+w==",
+      "metadata_source": "https://registry.npmjs.org/eslint-config-next/16.4.6",
+      "artifact_sha256": "efdbaaca7e9b3093361e96c891c9c020623b7006fd484b5d3ef8045057669231",
+      "lock_integrity": "sha512-IBGGrVf9E6pL0NGL0hmeicVGeSyv1VEzIWq6IecDqkw+YFByhEtDJS9u1r6s6a1VxK6rssh69KyNFQUgfaacqw==",
       "license_files": [
         {
-          "path": "licenses/npm/eslint-config-next-16.3.8/00-license.md",
+          "path": "licenses/npm/eslint-config-next-16.4.6/00-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/eslint-config-next@16.3.8",
-      "license_source": "https://raw.githubusercontent.com/vercel/next.js/b0fad0d45eb4c4430fda5eeeb442e8a5af08a5f6/license.md",
+      "purl": "pkg:npm/eslint-config-next@16.4.6",
+      "license_source": "https://raw.githubusercontent.com/vercel/next.js/54b876b6b161b0ecda19562eb264bec637e60d6d/license.md",
       "license_origin": "upstream repository; commit from npm gitHead or resolved version tag/HEAD"
     },
     {
@@ -5575,542 +5575,542 @@
     {
       "ecosystem": "npm",
       "name": "next",
-      "version": "16.3.8",
+      "version": "16.4.6",
       "license": "MIT",
-      "metadata_source": "https://registry.npmjs.org/next/16.3.8",
-      "artifact_sha256": "f6f312a6f62b3addcf3dbf10a5d908940bd9d772c59561341d8ac134fd077ff6",
-      "lock_integrity": "sha512-U7QEZaTini6wKrb8A8hqLLqYQyCetegKjCpJOyxk642vWoMoU1x5PyZCJFvgYgiptA8xc5j/9xYlZFO7w9Sjmw==",
+      "metadata_source": "https://registry.npmjs.org/next/16.4.6",
+      "artifact_sha256": "954cc114e2e4f57464f6d2f6640ec9b7a8e493ad4373c692b2d37d135da2806a",
+      "lock_integrity": "sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA==",
       "license_files": [
         {
-          "path": "licenses/npm/next-16.3.8/00-dist_compiled__babel_runtime_LICENSE",
+          "path": "licenses/npm/next-16.4.6/00-dist_compiled__babel_runtime_LICENSE",
           "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
         },
         {
-          "path": "licenses/npm/next-16.3.8/01-dist_compiled__hapi_accept_LICENSE",
+          "path": "licenses/npm/next-16.4.6/01-dist_compiled__hapi_accept_LICENSE",
           "sha256": "ff96bbd6a7408c166f16dbed7f2c87a8061e5a21289ec8f2d3069f8d3b15fc0a"
         },
         {
-          "path": "licenses/npm/next-16.3.8/02-dist_compiled__mswjs_interceptors_ClientRequest_LICENSE",
+          "path": "licenses/npm/next-16.4.6/02-dist_compiled__mswjs_interceptors_ClientRequest_LICENSE",
           "sha256": "bb3a5cb8fb224f632970e31425348f556f7a83b165d5384ea5e142575f5c412e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/03-dist_compiled__napi-rs_triples_LICENSE",
+          "path": "licenses/npm/next-16.4.6/03-dist_compiled__napi-rs_triples_LICENSE",
           "sha256": "7b34e99bc43641767fded49f7f03563ffd50c689b1f3b0d50700b4727bc4ae24"
         },
         {
-          "path": "licenses/npm/next-16.3.8/04-dist_compiled__opentelemetry_api_LICENSE",
+          "path": "licenses/npm/next-16.4.6/04-dist_compiled__opentelemetry_api_LICENSE",
           "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
         },
         {
-          "path": "licenses/npm/next-16.3.8/05-dist_compiled__vercel_blob_LICENSE",
+          "path": "licenses/npm/next-16.4.6/05-dist_compiled__vercel_blob_LICENSE",
           "sha256": "2b6fc3f4a995e6ad29f4e2ed8881a32979058b8d6557efaa6d86b7e985849f40"
         },
         {
-          "path": "licenses/npm/next-16.3.8/06-dist_compiled__vercel_detect-agent_LICENSE",
+          "path": "licenses/npm/next-16.4.6/06-dist_compiled__vercel_detect-agent_LICENSE",
           "sha256": "b070d77bfb2c52a1dd6996de0ce5f64c49a0ca55c889b163a963ddf5cb001ee2"
         },
         {
-          "path": "licenses/npm/next-16.3.8/07-dist_compiled__vercel_nft_LICENSE",
+          "path": "licenses/npm/next-16.4.6/07-dist_compiled__vercel_nft_LICENSE",
           "sha256": "0b31f3a6ab66b272b7de451df39835f310a309a06b1a8aafb3a2fdab20adc166"
         },
         {
-          "path": "licenses/npm/next-16.3.8/08-dist_compiled__vercel_og_LICENSE",
+          "path": "licenses/npm/next-16.4.6/08-dist_compiled__vercel_og_LICENSE",
           "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
         },
         {
-          "path": "licenses/npm/next-16.3.8/09-dist_compiled__vercel_og_satori_LICENSE",
+          "path": "licenses/npm/next-16.4.6/09-dist_compiled__vercel_og_satori_LICENSE",
           "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
         },
         {
-          "path": "licenses/npm/next-16.3.8/10-dist_compiled__vercel_routing-utils_LICENSE",
+          "path": "licenses/npm/next-16.4.6/10-dist_compiled__vercel_routing-utils_LICENSE",
           "sha256": "b070d77bfb2c52a1dd6996de0ce5f64c49a0ca55c889b163a963ddf5cb001ee2"
         },
         {
-          "path": "licenses/npm/next-16.3.8/11-dist_compiled_acorn_LICENSE",
+          "path": "licenses/npm/next-16.4.6/11-dist_compiled_acorn_LICENSE",
           "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
         },
         {
-          "path": "licenses/npm/next-16.3.8/12-dist_compiled_anser_LICENSE",
+          "path": "licenses/npm/next-16.4.6/12-dist_compiled_anser_LICENSE",
           "sha256": "6d2abc90a426cf65bbf84f7cedf9487f7ff86a3daf0e130b335a45c112f040d0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/13-dist_compiled_assert_LICENSE",
+          "path": "licenses/npm/next-16.4.6/13-dist_compiled_assert_LICENSE",
           "sha256": "6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43"
         },
         {
-          "path": "licenses/npm/next-16.3.8/14-dist_compiled_async-retry_LICENSE",
+          "path": "licenses/npm/next-16.4.6/14-dist_compiled_async-retry_LICENSE",
           "sha256": "8cec82f7beeab8459fa6165c973f5cd6f89aceea7a07de0aa8fc30a9dd339a05"
         },
         {
-          "path": "licenses/npm/next-16.3.8/15-dist_compiled_async-sema_LICENSE",
+          "path": "licenses/npm/next-16.4.6/15-dist_compiled_async-sema_LICENSE",
           "sha256": "291ff3e2bd22891edef553930da53ba64adf79d83f0bd1c5b7f6fe9727526b37"
         },
         {
-          "path": "licenses/npm/next-16.3.8/16-dist_compiled_babel_LICENSE",
+          "path": "licenses/npm/next-16.4.6/16-dist_compiled_babel_LICENSE",
           "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
         },
         {
-          "path": "licenses/npm/next-16.3.8/17-dist_compiled_browserify-zlib_LICENSE",
+          "path": "licenses/npm/next-16.4.6/17-dist_compiled_browserify-zlib_LICENSE",
           "sha256": "ddd770379e07bf0574dfaa4485be80a23b3248b36d09f33ec79276c09b829daf"
         },
         {
-          "path": "licenses/npm/next-16.3.8/18-dist_compiled_browserslist_LICENSE",
+          "path": "licenses/npm/next-16.4.6/18-dist_compiled_browserslist_LICENSE",
           "sha256": "f25bf9bf3ae8984bcd43bf7fb8f78e7eec8d577081fb8d0989cfa7c67ecebb8e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/19-dist_compiled_buffer_LICENSE",
+          "path": "licenses/npm/next-16.4.6/19-dist_compiled_buffer_LICENSE",
           "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
         },
         {
-          "path": "licenses/npm/next-16.3.8/20-dist_compiled_busboy_LICENSE",
+          "path": "licenses/npm/next-16.4.6/20-dist_compiled_busboy_LICENSE",
           "sha256": "d06b5d27bbbbe22c36b1fd88406b1208876e2d37d795f5b8eaed951a459a3111"
         },
         {
-          "path": "licenses/npm/next-16.3.8/21-dist_compiled_bytes_LICENSE",
+          "path": "licenses/npm/next-16.4.6/21-dist_compiled_bytes_LICENSE",
           "sha256": "e3b44af066615de2ea48d18d852d0762f18c0b2efcea714fa48a6f729d405b85"
         },
         {
-          "path": "licenses/npm/next-16.3.8/22-dist_compiled_ci-info_LICENSE",
+          "path": "licenses/npm/next-16.4.6/22-dist_compiled_ci-info_LICENSE",
           "sha256": "25bd22427e27b0d3f1c3da2670bb44b622bcced22ebdf4777d5488ac129370a1"
         },
         {
-          "path": "licenses/npm/next-16.3.8/23-dist_compiled_cli-select_LICENSE",
+          "path": "licenses/npm/next-16.4.6/23-dist_compiled_cli-select_LICENSE",
           "sha256": "a8e260b5b60eb27746ff2c5967489e6878c5a6ba99400cbec84c89a9b49a46ca"
         },
         {
-          "path": "licenses/npm/next-16.3.8/24-dist_compiled_commander_LICENSE",
+          "path": "licenses/npm/next-16.4.6/24-dist_compiled_commander_LICENSE",
           "sha256": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/25-dist_compiled_comment-json_LICENSE",
+          "path": "licenses/npm/next-16.4.6/25-dist_compiled_comment-json_LICENSE",
           "sha256": "9dbd86998d3cdafc1d8c298aea636146568d05d429b81386e60cfce11e6cedb6"
         },
         {
-          "path": "licenses/npm/next-16.3.8/26-dist_compiled_compression_LICENSE",
+          "path": "licenses/npm/next-16.4.6/26-dist_compiled_compression_LICENSE",
           "sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68"
         },
         {
-          "path": "licenses/npm/next-16.3.8/27-dist_compiled_conf_LICENSE",
+          "path": "licenses/npm/next-16.4.6/27-dist_compiled_conf_LICENSE",
           "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/28-dist_compiled_content-disposition_LICENSE",
+          "path": "licenses/npm/next-16.4.6/28-dist_compiled_content-disposition_LICENSE",
           "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
         },
         {
-          "path": "licenses/npm/next-16.3.8/29-dist_compiled_content-type_LICENSE",
+          "path": "licenses/npm/next-16.4.6/29-dist_compiled_content-type_LICENSE",
           "sha256": "257aed98914108e91a337912727b6a802eef218248507f74b76faffaff517a38"
         },
         {
-          "path": "licenses/npm/next-16.3.8/30-dist_compiled_cookie_LICENSE",
+          "path": "licenses/npm/next-16.4.6/30-dist_compiled_cookie_LICENSE",
           "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858"
         },
         {
-          "path": "licenses/npm/next-16.3.8/31-dist_compiled_cross-spawn_LICENSE",
+          "path": "licenses/npm/next-16.4.6/31-dist_compiled_cross-spawn_LICENSE",
           "sha256": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1"
         },
         {
-          "path": "licenses/npm/next-16.3.8/32-dist_compiled_crypto-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/32-dist_compiled_crypto-browserify_LICENSE",
           "sha256": "6134c69bc22c8289252e70de3af20bd67071233459055be74d83acfcc4865e7e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/33-dist_compiled_debug_LICENSE",
+          "path": "licenses/npm/next-16.4.6/33-dist_compiled_debug_LICENSE",
           "sha256": "98c970de440dcfc77471610aec2377c9d9b0db2b3be6d1add524a586e1d7f422"
         },
         {
-          "path": "licenses/npm/next-16.3.8/34-dist_compiled_devalue_LICENSE",
+          "path": "licenses/npm/next-16.4.6/34-dist_compiled_devalue_LICENSE",
           "sha256": "e399db7e952e45cae84f1b53d72ba8dbad2daaa7ab8cd1f0ab72fea5ab73b225"
         },
         {
-          "path": "licenses/npm/next-16.3.8/35-dist_compiled_domain-browser_LICENSE",
+          "path": "licenses/npm/next-16.4.6/35-dist_compiled_domain-browser_LICENSE",
           "sha256": "fc06db8dd5e7840db84ab328d9f58bdb91a56fbbf045bb977c11fcd07e2d8e3e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/36-dist_compiled_edge-runtime_LICENSE",
+          "path": "licenses/npm/next-16.4.6/36-dist_compiled_edge-runtime_LICENSE",
           "sha256": "e4f76a7a19ef2989dd79339bd3abf8afcf1d6f065e5a10c76c19415ffd727eb3"
         },
         {
-          "path": "licenses/npm/next-16.3.8/37-dist_compiled_events_LICENSE",
+          "path": "licenses/npm/next-16.4.6/37-dist_compiled_events_LICENSE",
           "sha256": "631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599"
         },
         {
-          "path": "licenses/npm/next-16.3.8/38-dist_compiled_find-up_LICENSE",
+          "path": "licenses/npm/next-16.4.6/38-dist_compiled_fast-jwt_LICENSE",
+          "sha256": "9592377807fad09c3c1d7210d2e36db54c55e1e4cf2077497063c78e0b9a218b"
+        },
+        {
+          "path": "licenses/npm/next-16.4.6/39-dist_compiled_find-up_LICENSE",
           "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/39-dist_compiled_fresh_LICENSE",
+          "path": "licenses/npm/next-16.4.6/40-dist_compiled_fresh_LICENSE",
           "sha256": "a0ec0dab16b3666f24950f86d257930ac2ad475557b4bfe245620e0817d8a45d"
         },
         {
-          "path": "licenses/npm/next-16.3.8/40-dist_compiled_glob_LICENSE",
+          "path": "licenses/npm/next-16.4.6/41-dist_compiled_glob_LICENSE",
           "sha256": "6236fa0b88a4a0cce3dda0367979491b2052b3c8d6b1c10b3668de083e86a7f0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/41-dist_compiled_gzip-size_LICENSE",
+          "path": "licenses/npm/next-16.4.6/42-dist_compiled_gzip-size_LICENSE",
           "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/42-dist_compiled_hash.js_sha256_LICENSE",
+          "path": "licenses/npm/next-16.4.6/43-dist_compiled_hash.js_sha256_LICENSE",
           "sha256": "7261b3ab93df04c6d8f3398f87275d28f0e87d88cbd0033b788fb50402de03c5"
         },
         {
-          "path": "licenses/npm/next-16.3.8/43-dist_compiled_https-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/44-dist_compiled_https-browserify_LICENSE",
           "sha256": "ff151c00207c908581639851dd8504ce4255be0650b2b236edec2aa90342b0cd"
         },
         {
-          "path": "licenses/npm/next-16.3.8/44-dist_compiled_httpxy_LICENSE",
+          "path": "licenses/npm/next-16.4.6/45-dist_compiled_httpxy_LICENSE",
           "sha256": "4249bd020d1b5c503d20a196c1b686b3bdebcd1c7ac06909c546d9624c64f79b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/45-dist_compiled_icss-utils_LICENSE",
+          "path": "licenses/npm/next-16.4.6/46-dist_compiled_icss-utils_LICENSE",
           "sha256": "b2b54c738525e98cc42d4a1c239c9d8421507816acce98950e81d0943daae68e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/46-dist_compiled_ignore-loader_LICENSE",
+          "path": "licenses/npm/next-16.4.6/47-dist_compiled_ignore-loader_LICENSE",
           "sha256": "62ba766e9b50f9b175b0229f4ea03e93730c9180408acec50dd617e9ae1fa059"
         },
         {
-          "path": "licenses/npm/next-16.3.8/47-dist_compiled_image-size_LICENSE",
+          "path": "licenses/npm/next-16.4.6/48-dist_compiled_image-size_LICENSE",
           "sha256": "3109783dad7527b490aabc49c3cb148573c19b41b843e70cf9388a93f3d7fccd"
         },
         {
-          "path": "licenses/npm/next-16.3.8/48-dist_compiled_ipaddr.js_LICENSE",
+          "path": "licenses/npm/next-16.4.6/49-dist_compiled_ipaddr.js_LICENSE",
           "sha256": "62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/49-dist_compiled_is-animated_LICENSE",
+          "path": "licenses/npm/next-16.4.6/50-dist_compiled_is-animated_LICENSE",
           "sha256": "e08c030e1274fadc495c71e0489612f0c74673b69ae8e41460526c233a94a728"
         },
         {
-          "path": "licenses/npm/next-16.3.8/50-dist_compiled_is-docker_LICENSE",
+          "path": "licenses/npm/next-16.4.6/51-dist_compiled_is-docker_LICENSE",
           "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/51-dist_compiled_is-wsl_LICENSE",
+          "path": "licenses/npm/next-16.4.6/52-dist_compiled_is-wsl_LICENSE",
           "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/52-dist_compiled_jest-worker_LICENSE",
+          "path": "licenses/npm/next-16.4.6/53-dist_compiled_jest-worker_LICENSE",
           "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
         },
         {
-          "path": "licenses/npm/next-16.3.8/53-dist_compiled_json5_LICENSE",
+          "path": "licenses/npm/next-16.4.6/54-dist_compiled_json5_LICENSE",
           "sha256": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927"
         },
         {
-          "path": "licenses/npm/next-16.3.8/54-dist_compiled_jsonwebtoken_LICENSE",
-          "sha256": "2144eb6894cb440fde6b2b3aaae3b617c8f1dc9bb19813079dcf62ec6c517042"
-        },
-        {
-          "path": "licenses/npm/next-16.3.8/55-dist_compiled_loader-runner_LICENSE",
+          "path": "licenses/npm/next-16.4.6/55-dist_compiled_loader-runner_LICENSE",
           "sha256": "498d39c83164cf8de195090f5564fc0308ab271344ca2f95484a7f1020952d00"
         },
         {
-          "path": "licenses/npm/next-16.3.8/56-dist_compiled_loader-utils2_LICENSE",
+          "path": "licenses/npm/next-16.4.6/56-dist_compiled_loader-utils2_LICENSE",
           "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/57-dist_compiled_loader-utils3_LICENSE",
+          "path": "licenses/npm/next-16.4.6/57-dist_compiled_loader-utils3_LICENSE",
           "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/58-dist_compiled_lodash.curry_LICENSE",
+          "path": "licenses/npm/next-16.4.6/58-dist_compiled_lodash.curry_LICENSE",
           "sha256": "ffd8b33b354585f4ce119f19c53728281e48a97b074491eb6bf6d5c5ff305272"
         },
         {
-          "path": "licenses/npm/next-16.3.8/59-dist_compiled_lru-cache_LICENSE",
+          "path": "licenses/npm/next-16.4.6/59-dist_compiled_lru-cache_LICENSE",
           "sha256": "451ec07eeb9c4e1b86de9abdaa426462a8be48f887ec7421cf0bbb9c769555ab"
         },
         {
-          "path": "licenses/npm/next-16.3.8/60-dist_compiled_mini-css-extract-plugin_LICENSE",
+          "path": "licenses/npm/next-16.4.6/60-dist_compiled_mini-css-extract-plugin_LICENSE",
           "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/61-dist_compiled_nanoid_LICENSE",
+          "path": "licenses/npm/next-16.4.6/61-dist_compiled_nanoid_LICENSE",
           "sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
         },
         {
-          "path": "licenses/npm/next-16.3.8/62-dist_compiled_native-url_LICENSE",
+          "path": "licenses/npm/next-16.4.6/62-dist_compiled_native-url_LICENSE",
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         },
         {
-          "path": "licenses/npm/next-16.3.8/63-dist_compiled_neo-async_LICENSE",
+          "path": "licenses/npm/next-16.4.6/63-dist_compiled_neo-async_LICENSE",
           "sha256": "811238ba7d85f6fe6b820703a32f92705bcf77bc352ddc3476783491c64a129a"
         },
         {
-          "path": "licenses/npm/next-16.3.8/64-dist_compiled_node-html-parser_LICENSE",
+          "path": "licenses/npm/next-16.4.6/64-dist_compiled_node-html-parser_LICENSE",
           "sha256": "ea75e9321945b7f0bc4644da1e404ad76ce55e9bc05cae3b2f5f2d973aede83b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/65-dist_compiled_ora_LICENSE",
+          "path": "licenses/npm/next-16.4.6/65-dist_compiled_ora_LICENSE",
           "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
         },
         {
-          "path": "licenses/npm/next-16.3.8/66-dist_compiled_os-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/66-dist_compiled_os-browserify_LICENSE",
           "sha256": "d25d1d6d28c35cb6f358e2833e405c4e53fec2fa24d156323ddea5cd438d3407"
         },
         {
-          "path": "licenses/npm/next-16.3.8/67-dist_compiled_p-limit_LICENSE",
+          "path": "licenses/npm/next-16.4.6/67-dist_compiled_p-limit_LICENSE",
           "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
         },
         {
-          "path": "licenses/npm/next-16.3.8/68-dist_compiled_p-queue_LICENSE",
+          "path": "licenses/npm/next-16.4.6/68-dist_compiled_p-queue_LICENSE",
           "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
         },
         {
-          "path": "licenses/npm/next-16.3.8/69-dist_compiled_path-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/69-dist_compiled_path-browserify_LICENSE",
           "sha256": "a22b9d5763f574e5db347c30acc0b33eaf4846767c03d2e27d012e864e79a824"
         },
         {
-          "path": "licenses/npm/next-16.3.8/70-dist_compiled_path-to-regexp_LICENSE",
+          "path": "licenses/npm/next-16.4.6/70-dist_compiled_path-to-regexp_LICENSE",
           "sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25"
         },
         {
-          "path": "licenses/npm/next-16.3.8/71-dist_compiled_picomatch_LICENSE",
+          "path": "licenses/npm/next-16.4.6/71-dist_compiled_picomatch_LICENSE",
           "sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
         },
         {
-          "path": "licenses/npm/next-16.3.8/72-dist_compiled_postcss-flexbugs-fixes_LICENSE",
+          "path": "licenses/npm/next-16.4.6/72-dist_compiled_postcss-flexbugs-fixes_LICENSE",
           "sha256": "f26c92c1c16e78c6b1f7474792f7195b7abc851caccb4a73dcc5b3c31efc7321"
         },
         {
-          "path": "licenses/npm/next-16.3.8/73-dist_compiled_postcss-modules-extract-imports_LICENSE",
+          "path": "licenses/npm/next-16.4.6/73-dist_compiled_postcss-modules-extract-imports_LICENSE",
           "sha256": "9e534cfb7f7ae1300e16fe1ee7d203fdfe707dc932429c37246f747c3699ee14"
         },
         {
-          "path": "licenses/npm/next-16.3.8/74-dist_compiled_postcss-modules-local-by-default_LICENSE",
+          "path": "licenses/npm/next-16.4.6/74-dist_compiled_postcss-modules-local-by-default_LICENSE",
           "sha256": "dd40f37957ddcb6a6157f40b677d6f43697583f956144fbce25443e35630453e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/75-dist_compiled_postcss-modules-scope_LICENSE",
+          "path": "licenses/npm/next-16.4.6/75-dist_compiled_postcss-modules-scope_LICENSE",
           "sha256": "7774c8c4a3f750b294b416818062201a404fc2d6c8756d8b89a1688e24b5d5a7"
         },
         {
-          "path": "licenses/npm/next-16.3.8/76-dist_compiled_postcss-modules-values_LICENSE",
+          "path": "licenses/npm/next-16.4.6/76-dist_compiled_postcss-modules-values_LICENSE",
           "sha256": "655287aefbf8e292057318c385d77767b1dd9819c87709fd26730b7090efe4d9"
         },
         {
-          "path": "licenses/npm/next-16.3.8/77-dist_compiled_postcss-preset-env_LICENSE",
+          "path": "licenses/npm/next-16.4.6/77-dist_compiled_postcss-preset-env_LICENSE",
           "sha256": "597756adcb51f243ef4fb386920377f61d012ace0904364e1a8ee9aaec6afc84"
         },
         {
-          "path": "licenses/npm/next-16.3.8/78-dist_compiled_postcss-safe-parser_LICENSE",
+          "path": "licenses/npm/next-16.4.6/78-dist_compiled_postcss-safe-parser_LICENSE",
           "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/79-dist_compiled_postcss-scss_LICENSE",
+          "path": "licenses/npm/next-16.4.6/79-dist_compiled_postcss-scss_LICENSE",
           "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/80-dist_compiled_postcss-value-parser_LICENSE",
+          "path": "licenses/npm/next-16.4.6/80-dist_compiled_postcss-value-parser_LICENSE",
           "sha256": "3687447039151857a6ba378db062172c7f33d4aa70a615c87a43a9c50e990485"
         },
         {
-          "path": "licenses/npm/next-16.3.8/81-dist_compiled_process_LICENSE",
+          "path": "licenses/npm/next-16.4.6/81-dist_compiled_process_LICENSE",
           "sha256": "59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/82-dist_compiled_querystring-es3_LICENSE",
+          "path": "licenses/npm/next-16.4.6/82-dist_compiled_querystring-es3_LICENSE",
           "sha256": "cb72d9714ddc21e758d63f423be0caddf909d23ccbb10a2f5201a870818e4f57"
         },
         {
-          "path": "licenses/npm/next-16.3.8/83-dist_compiled_raw-body_LICENSE",
+          "path": "licenses/npm/next-16.4.6/83-dist_compiled_raw-body_LICENSE",
           "sha256": "c8e6bca7230689d536a3bd7158f66e9c4f89f95d0748743a0370ac229e9023ad"
         },
         {
-          "path": "licenses/npm/next-16.3.8/84-dist_compiled_react-dom-experimental_LICENSE",
+          "path": "licenses/npm/next-16.4.6/84-dist_compiled_react-dom-experimental_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/85-dist_compiled_react-dom_LICENSE",
+          "path": "licenses/npm/next-16.4.6/85-dist_compiled_react-dom_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/86-dist_compiled_react-experimental_LICENSE",
+          "path": "licenses/npm/next-16.4.6/86-dist_compiled_react-experimental_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/87-dist_compiled_react-is_LICENSE",
+          "path": "licenses/npm/next-16.4.6/87-dist_compiled_react-is_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/88-dist_compiled_react-refresh_LICENSE",
+          "path": "licenses/npm/next-16.4.6/88-dist_compiled_react-refresh_LICENSE",
           "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
         },
         {
-          "path": "licenses/npm/next-16.3.8/89-dist_compiled_react-server-dom-turbopack-experimental_LICENSE",
+          "path": "licenses/npm/next-16.4.6/89-dist_compiled_react-server-dom-turbopack-experimental_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/90-dist_compiled_react-server-dom-turbopack_LICENSE",
+          "path": "licenses/npm/next-16.4.6/90-dist_compiled_react-server-dom-turbopack_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/91-dist_compiled_react-server-dom-webpack-experimental_LICENSE",
+          "path": "licenses/npm/next-16.4.6/91-dist_compiled_react-server-dom-webpack-experimental_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/92-dist_compiled_react-server-dom-webpack_LICENSE",
+          "path": "licenses/npm/next-16.4.6/92-dist_compiled_react-server-dom-webpack_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/93-dist_compiled_react_LICENSE",
+          "path": "licenses/npm/next-16.4.6/93-dist_compiled_react_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/94-dist_compiled_regenerator-runtime_LICENSE",
+          "path": "licenses/npm/next-16.4.6/94-dist_compiled_regenerator-runtime_LICENSE",
           "sha256": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
         },
         {
-          "path": "licenses/npm/next-16.3.8/95-dist_compiled_safe-stable-stringify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/95-dist_compiled_safe-stable-stringify_LICENSE",
           "sha256": "3a6d6de49d284a36c5d271ef0e62eca1838cc460dd7630e3f2c347c8f5b2232a"
         },
         {
-          "path": "licenses/npm/next-16.3.8/96-dist_compiled_sass-loader_LICENSE",
+          "path": "licenses/npm/next-16.4.6/96-dist_compiled_sass-loader_LICENSE",
           "sha256": "2af12ca8b612a22e6659ae68e0e59ee7ac792718c45524a989b512c49c5f5879"
         },
         {
-          "path": "licenses/npm/next-16.3.8/97-dist_compiled_scheduler-experimental_LICENSE",
+          "path": "licenses/npm/next-16.4.6/97-dist_compiled_scheduler-experimental_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/98-dist_compiled_scheduler_LICENSE",
+          "path": "licenses/npm/next-16.4.6/98-dist_compiled_scheduler_LICENSE",
           "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
         },
         {
-          "path": "licenses/npm/next-16.3.8/99-dist_compiled_schema-utils2_LICENSE",
+          "path": "licenses/npm/next-16.4.6/99-dist_compiled_schema-utils2_LICENSE",
           "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/100-dist_compiled_schema-utils3_LICENSE",
+          "path": "licenses/npm/next-16.4.6/100-dist_compiled_schema-utils3_LICENSE",
           "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/101-dist_compiled_semver_LICENSE",
+          "path": "licenses/npm/next-16.4.6/101-dist_compiled_semver_LICENSE",
           "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/102-dist_compiled_send_LICENSE",
+          "path": "licenses/npm/next-16.4.6/102-dist_compiled_send_LICENSE",
           "sha256": "25a328069fe771f8ed5b6f983ed4b0e6c84b3312ac0f69b28c3d52dc277962c9"
         },
         {
-          "path": "licenses/npm/next-16.3.8/103-dist_compiled_serve-handler_LICENSE",
+          "path": "licenses/npm/next-16.4.6/103-dist_compiled_serve-handler_LICENSE",
           "sha256": "be8ba42db3b7c3dbb064bcdc1bbbb191c0a39c8851c2a53564e97c7eea301bca"
         },
         {
-          "path": "licenses/npm/next-16.3.8/104-dist_compiled_shell-quote_LICENSE",
+          "path": "licenses/npm/next-16.4.6/104-dist_compiled_shell-quote_LICENSE",
           "sha256": "8bb16db1b047019e4395965f2cf3611b06c34bf86dc2d0210b3c3f91b53c21fe"
         },
         {
-          "path": "licenses/npm/next-16.3.8/105-dist_compiled_source-map_LICENSE",
+          "path": "licenses/npm/next-16.4.6/105-dist_compiled_source-map_LICENSE",
           "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
         },
         {
-          "path": "licenses/npm/next-16.3.8/106-dist_compiled_source-map08_LICENSE",
+          "path": "licenses/npm/next-16.4.6/106-dist_compiled_source-map08_LICENSE",
           "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
         },
         {
-          "path": "licenses/npm/next-16.3.8/107-dist_compiled_stacktrace-parser_LICENSE",
+          "path": "licenses/npm/next-16.4.6/107-dist_compiled_stacktrace-parser_LICENSE",
           "sha256": "e1898814043cb5500483d9c8517edda824b352f696d35e5043fcfb537c221531"
         },
         {
-          "path": "licenses/npm/next-16.3.8/108-dist_compiled_stream-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/108-dist_compiled_stream-browserify_LICENSE",
           "sha256": "96e5193183476a03da6667d217ce14110191d26ee105338086e94339edf40d5a"
         },
         {
-          "path": "licenses/npm/next-16.3.8/109-dist_compiled_stream-http_LICENSE",
+          "path": "licenses/npm/next-16.4.6/109-dist_compiled_stream-http_LICENSE",
           "sha256": "a0e6357a5e8ea65827addeb383e0948a1874d2f46bc7feaf6349b7a376ed6e98"
         },
         {
-          "path": "licenses/npm/next-16.3.8/110-dist_compiled_string_decoder_LICENSE",
+          "path": "licenses/npm/next-16.4.6/110-dist_compiled_string_decoder_LICENSE",
           "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/111-dist_compiled_strip-ansi_LICENSE",
+          "path": "licenses/npm/next-16.4.6/111-dist_compiled_strip-ansi_LICENSE",
           "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
         },
         {
-          "path": "licenses/npm/next-16.3.8/112-dist_compiled_superstruct_LICENSE",
+          "path": "licenses/npm/next-16.4.6/112-dist_compiled_superstruct_LICENSE",
           "sha256": "0f644bc01d85e4b1958bdfe5a851704bd886404c78188d4d6fba43dc8293bc91"
         },
         {
-          "path": "licenses/npm/next-16.3.8/113-dist_compiled_tar_LICENSE",
+          "path": "licenses/npm/next-16.4.6/113-dist_compiled_tar_LICENSE",
           "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
         },
         {
-          "path": "licenses/npm/next-16.3.8/114-dist_compiled_terser_LICENSE",
+          "path": "licenses/npm/next-16.4.6/114-dist_compiled_terser_LICENSE",
           "sha256": "901d0a7fcaccaae9917d165039c0473c354e5da2e0e94140dde67aad9ffb19da"
         },
         {
-          "path": "licenses/npm/next-16.3.8/115-dist_compiled_text-table_LICENSE",
+          "path": "licenses/npm/next-16.4.6/115-dist_compiled_text-table_LICENSE",
           "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/116-dist_compiled_timers-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/116-dist_compiled_timers-browserify_LICENSE",
           "sha256": "d5f14c3258420dfe5a3b641a143d6e6dd90eabb5962244d937e25699c3a45ec9"
         },
         {
-          "path": "licenses/npm/next-16.3.8/117-dist_compiled_tty-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/117-dist_compiled_tty-browserify_LICENSE",
           "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
         },
         {
-          "path": "licenses/npm/next-16.3.8/118-dist_compiled_ua-parser-js_LICENSE",
+          "path": "licenses/npm/next-16.4.6/118-dist_compiled_ua-parser-js_LICENSE",
           "sha256": "fb9548e36708f09ae0cc1047ebd8153928bfe5bed67e4051f0ace552bdcbf0b3"
         },
         {
-          "path": "licenses/npm/next-16.3.8/119-dist_compiled_util_LICENSE",
+          "path": "licenses/npm/next-16.4.6/119-dist_compiled_util_LICENSE",
           "sha256": "6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43"
         },
         {
-          "path": "licenses/npm/next-16.3.8/120-dist_compiled_vm-browserify_LICENSE",
+          "path": "licenses/npm/next-16.4.6/120-dist_compiled_vm-browserify_LICENSE",
           "sha256": "3a62887f73cd035ac1068bc0127ce94291f7a03843391f56df3520e2ca2037f8"
         },
         {
-          "path": "licenses/npm/next-16.3.8/121-dist_compiled_watchpack_LICENSE",
+          "path": "licenses/npm/next-16.4.6/121-dist_compiled_watchpack_LICENSE",
           "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/122-dist_compiled_web-vitals-attribution_LICENSE",
+          "path": "licenses/npm/next-16.4.6/122-dist_compiled_web-vitals-attribution_LICENSE",
           "sha256": "bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff"
         },
         {
-          "path": "licenses/npm/next-16.3.8/123-dist_compiled_web-vitals_LICENSE",
+          "path": "licenses/npm/next-16.4.6/123-dist_compiled_web-vitals_LICENSE",
           "sha256": "bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff"
         },
         {
-          "path": "licenses/npm/next-16.3.8/124-dist_compiled_webpack-sources1_LICENSE",
+          "path": "licenses/npm/next-16.4.6/124-dist_compiled_webpack-sources1_LICENSE",
           "sha256": "214d0ac13edb475ec426df1979d96fd46b443debc466c0fb592e32152ae5a940"
         },
         {
-          "path": "licenses/npm/next-16.3.8/125-dist_compiled_webpack-sources3_LICENSE",
+          "path": "licenses/npm/next-16.4.6/125-dist_compiled_webpack-sources3_LICENSE",
           "sha256": "214d0ac13edb475ec426df1979d96fd46b443debc466c0fb592e32152ae5a940"
         },
         {
-          "path": "licenses/npm/next-16.3.8/126-dist_compiled_webpack_LICENSE",
+          "path": "licenses/npm/next-16.4.6/126-dist_compiled_webpack_LICENSE",
           "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
         },
         {
-          "path": "licenses/npm/next-16.3.8/127-dist_compiled_write-file-atomic_LICENSE",
+          "path": "licenses/npm/next-16.4.6/127-dist_compiled_write-file-atomic_LICENSE",
           "sha256": "ea7f376fe7a1fc28572b83ac8f806d92effb31852b9981bc9ba9d5266caa6b28"
         },
         {
-          "path": "licenses/npm/next-16.3.8/128-dist_compiled_ws_LICENSE",
+          "path": "licenses/npm/next-16.4.6/128-dist_compiled_ws_LICENSE",
           "sha256": "dcd0a622a3a2c94fe3aa6238b76363f87df442afe788cbad966afe943ed62281"
         },
         {
-          "path": "licenses/npm/next-16.3.8/129-dist_compiled_zod-validation-error_LICENSE",
+          "path": "licenses/npm/next-16.4.6/129-dist_compiled_zod-validation-error_LICENSE",
           "sha256": "03cc9a630489a2544b799548a0e8b134f382fe09fa06dc22b339091b28b8f4a8"
         },
         {
-          "path": "licenses/npm/next-16.3.8/130-dist_compiled_zod_LICENSE",
+          "path": "licenses/npm/next-16.4.6/130-dist_compiled_zod_LICENSE",
           "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
         },
         {
-          "path": "licenses/npm/next-16.3.8/131-license.md",
+          "path": "licenses/npm/next-16.4.6/131-license.md",
           "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224"
         }
       ],
-      "purl": "pkg:npm/next@16.3.8"
+      "purl": "pkg:npm/next@16.4.6"
     },
     {
       "ecosystem": "npm",
@@ -6827,34 +6827,34 @@
     {
       "ecosystem": "npm",
       "name": "semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
-      "metadata_source": "https://registry.npmjs.org/semver/6.3.1",
-      "artifact_sha256": "3c9b042a38e099cbd00a9bd792042aefb62a70b3f0f1ba1a3cbddf07e5eb1230",
-      "lock_integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "metadata_source": "https://registry.npmjs.org/semver/6.3.2",
+      "artifact_sha256": "3fafae919f99dd61e0c6f33a703fba8b8d7f242f5b6df6834645e5617e133fc1",
+      "lock_integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
       "license_files": [
         {
-          "path": "licenses/npm/semver-6.3.1/00-LICENSE",
+          "path": "licenses/npm/semver-6.3.2/00-LICENSE",
           "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
         }
       ],
-      "purl": "pkg:npm/semver@6.3.1"
+      "purl": "pkg:npm/semver@6.3.2"
     },
     {
       "ecosystem": "npm",
       "name": "semver",
-      "version": "7.8.5",
+      "version": "7.8.6",
       "license": "ISC",
-      "metadata_source": "https://registry.npmjs.org/semver/7.8.5",
-      "artifact_sha256": "d85045d4300d7d57c891336b95df532e73f34c22ffcd222452b6d08b9d127d5d",
-      "lock_integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "metadata_source": "https://registry.npmjs.org/semver/7.8.6",
+      "artifact_sha256": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+      "lock_integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
       "license_files": [
         {
-          "path": "licenses/npm/semver-7.8.5/00-LICENSE",
+          "path": "licenses/npm/semver-7.8.6/00-LICENSE",
           "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
         }
       ],
-      "purl": "pkg:npm/semver@7.8.5"
+      "purl": "pkg:npm/semver@7.8.6"
     },
     {
       "ecosystem": "npm",
@@ -6907,18 +6907,18 @@
     {
       "ecosystem": "npm",
       "name": "sharp",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "license": "Apache-2.0",
-      "metadata_source": "https://registry.npmjs.org/sharp/0.35.4",
-      "artifact_sha256": "6ebef10290372c7309d9e22e3ecb9e32ca6a3aa6e07f3d83aa904df8ae4f6a5a",
-      "lock_integrity": "sha512-n++8XWcj+jCOr2IOl7h8LbKnGBDY4aPbmprMONBNFdn0ImXqpGVv5zliDs0V9HbmbCQLpbuo2ej9rAoOQTvMDA==",
+      "metadata_source": "https://registry.npmjs.org/sharp/0.35.6",
+      "artifact_sha256": "a25cc735c6353da86410bbdbd2d8de88d66f6bf392cb791f2a70c3b784df2022",
+      "lock_integrity": "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA==",
       "license_files": [
         {
-          "path": "licenses/npm/sharp-0.35.4/00-LICENSE",
+          "path": "licenses/npm/sharp-0.35.6/00-LICENSE",
           "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
         }
       ],
-      "purl": "pkg:npm/sharp@0.35.4"
+      "purl": "pkg:npm/sharp@0.35.6"
     },
     {
       "ecosystem": "npm",
@@ -7019,18 +7019,18 @@
     {
       "ecosystem": "npm",
       "name": "source-map-js",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "license": "BSD-3-Clause",
-      "metadata_source": "https://registry.npmjs.org/source-map-js/1.2.1",
-      "artifact_sha256": "f126a6f9fca487a43219d8cb8c3a955279187a966119d548eb5cd47e999d4853",
-      "lock_integrity": "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==",
+      "metadata_source": "https://registry.npmjs.org/source-map-js/1.2.2",
+      "artifact_sha256": "05c8cf8e7c3a6b56cada7668fe9342b10f4b625efc92aba9ba05b9e8fe4d71a3",
+      "lock_integrity": "sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==",
       "license_files": [
         {
-          "path": "licenses/npm/source-map-js-1.2.1/00-LICENSE",
+          "path": "licenses/npm/source-map-js-1.2.2/00-LICENSE",
           "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
         }
       ],
-      "purl": "pkg:npm/source-map-js@1.2.1"
+      "purl": "pkg:npm/source-map-js@1.2.2"
     },
     {
       "ecosystem": "npm",

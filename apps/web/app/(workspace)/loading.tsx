@@ -1,3 +1,12 @@
+import { ListSkeleton, PageHeaderSkeleton } from "@/components/ui/skeleton";
+
 export default function Loading() {
-  return <div role="status" className="surface rounded-2xl p-8 text-sm text-stone-500">正在打开页面…</div>;
+  return (
+    <div>
+      <PageHeaderSkeleton />
+      <div className="mt-7">
+        <ListSkeleton rows={4} label="正在打开页面" />
+      </div>
+    </div>
+  );
 }

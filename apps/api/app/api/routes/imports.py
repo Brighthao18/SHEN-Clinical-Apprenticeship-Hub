@@ -26,13 +26,23 @@ logger = logging.getLogger(__name__)
 
 
 def _serialize_batch(session: Session, batch: ImportBatch) -> ImportBatchRead:
+    # Which encounter (if any) each item's document became: one lookup for the
+    # whole batch, reading only the three ids the status view shows. A batch is
+    # polled while it is processed, so this must not grow with its size.
+    document_ids = [item.document_id for item in batch.items if item.document_id]
+    imported: dict[uuid.UUID, tuple[uuid.UUID, uuid.UUID]] = {}
+    if document_ids:
+        imported = {
+            document_id: (encounter_id, patient_id)
+            for document_id, encounter_id, patient_id in session.execute(
+                select(Encounter.primary_document_id, Encounter.id, Encounter.patient_id).where(
+                    Encounter.primary_document_id.in_(document_ids)
+                )
+            )
+        }
     items: list[ImportItemRead] = []
     for item in sorted(batch.items, key=lambda current: current.ordinal):
-        encounter = None
-        if item.document_id:
-            encounter = session.scalar(
-                select(Encounter).where(Encounter.primary_document_id == item.document_id)
-            )
+        encounter_id, patient_id = imported.get(item.document_id, (None, None))
         items.append(
             ImportItemRead(
                 id=item.id,
@@ -41,8 +51,8 @@ def _serialize_batch(session: Session, batch: ImportBatch) -> ImportBatchRead:
                 document_id=item.document_id,
                 status=item.status,
                 error_code=item.error_code,
-                patient_id=encounter.patient_id if encounter else None,
-                encounter_id=encounter.id if encounter else None,
+                patient_id=patient_id,
+                encounter_id=encounter_id,
             )
         )
     return ImportBatchRead(
@@ -210,6 +220,10 @@ def get_import(batch_id: uuid.UUID, user: CurrentUser, db: DbSession) -> ImportB
     batch = db.get(ImportBatch, batch_id)
     if batch is None:
         raise HTTPException(status_code=404, detail="Import batch not found")
+    # The counters are re-derived from the items on every read, as before, so
+    # the answer never lags a worker. They are WRITTEN only when that changed
+    # them: an idle status poll is a pure read.
     recalculate_batch(db, batch.id)
-    db.commit()
+    if db.is_modified(batch):
+        db.commit()
     return _serialize_batch(db, batch)

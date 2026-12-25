@@ -138,7 +138,7 @@ def _enable_vision(monkeypatch, provider) -> None:
     )
     if provider is not None:
         monkeypatch.setattr(
-            "app.services.pipeline.get_vision_verification_provider", lambda: provider
+            "app.services.pipeline.structuring.get_vision_verification_provider", lambda: provider
         )
 
 
