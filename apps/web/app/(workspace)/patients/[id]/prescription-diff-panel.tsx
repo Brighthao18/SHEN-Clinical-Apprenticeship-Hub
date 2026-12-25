@@ -316,7 +316,7 @@ export function PrescriptionDiffPanel({
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-orange-200 bg-orange-50 p-3 text-xs leading-5 text-orange-900">
               <CircleAlert aria-hidden="true" className="mt-0.5 shrink-0" size={15} />
               <span>
-                {result.summary.normalization_pending} 味药的 canonical 尚待确认；仅在前后原药名精确一致且一对一时进行匹配，未采用 AI 建议名。
+                {result.summary.normalization_pending} 味药的标准药名尚待确认；仅在前后原药名精确一致且一对一时进行匹配，未采用 AI 建议名。
               </span>
             </div>
           ) : null}

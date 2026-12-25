@@ -119,7 +119,7 @@ export function TeacherNotePanel({
         <div>
           <p className="flex items-center gap-2 text-sm font-bold text-ink">
             <BookOpenText aria-hidden="true" size={17} className="text-accent" />
-            跟师笔记（师承写作 · Phase 9）
+            跟师笔记（师承写作）
           </p>
           <p className="mt-1 text-xs leading-5 text-subtle">
             围绕本次就诊，把结构化事实、学生补录与确定性处方变化整理成七段式草稿；

@@ -42,13 +42,13 @@ const SLOT_META: Record<
 > = {
   clinical_extraction: {
     adapter: "live_openai_compatible",
-    title: "结构化抽取 Provider",
+    title: "病历结构化服务",
     blurb:
-      "ClinicalAIExtractor 使用该 Provider 把 OCR 文本结构化为临床事实。密钥加密保存于本机数据库，不会回传到页面；可随时更换或清除。",
+      "系统使用该服务把识别出的病历文字整理为结构化的临床事实。密钥加密保存于本机数据库，不会回传到页面；可随时更换或清除。",
     confirmText:
-      "我确认理解：真实病历 OCR 文本包含姓名/病历号等标识，将被发送到上述 Provider 用于结构化抽取；该行为会被记录到审计日志（不含密钥与病历内容）。",
-    savedNote: "已保存。抽取管线会立即使用该 Provider。",
-    clearedNote: "已清除。抽取回到 mock/fail-closed 模式。",
+      "我确认理解：真实病历 OCR 文本包含姓名/病历号等标识，将被发送到上述服务用于结构化抽取；该行为会被记录到审计日志（不含密钥与病历内容）。",
+    savedNote: "已保存。病历结构化会立即使用该服务。",
+    clearedNote: "已清除。不再调用外部 AI：只有内置演示数据可用，其余病历保持“未解决”，不会猜测内容。",
     presets: {
       zhipu: {
         label: "智谱 GLM",
@@ -78,13 +78,13 @@ const SLOT_META: Record<
   },
   vision_verification: {
     adapter: "live_openai_compatible",
-    title: "视觉核验 Provider（Vision Verification Fallback）",
+    title: "图片核验服务（文字识别缺损时的备用核对）",
     blurb:
-      "仅当 Validator 判定错误可能来自 OCR 缺损（如包装单位/病历号缺失）时，系统会把原始病历图片发送到该 Provider 做一次受约束的字段核验；读不清必须返回空，不会猜测。需后端同时开启 AI_VISION_VERIFICATION_ENABLED 才会生效。须选择支持图片输入的模型。",
+      "仅当校验规则判定错误可能来自文字识别缺损（如包装单位/病历号缺失）时，系统会把原始病历图片发送到该服务做一次受约束的字段核验；读不清必须返回空，不会猜测。还需要在部署配置中开启 AI_VISION_VERIFICATION_ENABLED 才会生效。须选择支持图片输入的模型。",
     confirmText:
-      "我确认理解：原始病历图片包含姓名/病历号等标识，将在上述受限场景被发送到该 Provider 做字段核验；该行为连同图片哈希会被记录到审计日志（不含密钥与病历内容）。",
-    savedNote: "已保存。视觉核验会在触发时使用该 Provider。",
-    clearedNote: "已清除。视觉核验回到不可用（文档保持 UNRESOLVED，安全默认）。",
+      "我确认理解：原始病历图片包含姓名/病历号等标识，将在上述受限场景被发送到该服务做字段核验；该行为连同图片哈希会被记录到审计日志（不含密钥与病历内容）。",
+    savedNote: "已保存。图片核验会在触发时使用该服务。",
+    clearedNote: "已清除。图片核验不可用：相关病历保持“未解决”，这是安全默认。",
     presets: {
       zhipu_vision: {
         label: "智谱 GLM 视觉",
@@ -108,13 +108,13 @@ const SLOT_META: Record<
   },
   longitudinal_analysis: {
     adapter: "live_openai_compatible",
-    title: "患者纵向分析 Provider",
+    title: "病程分析服务",
     blurb:
-      "仅接收系统生成的去标识化纵向病程上下文与 Phase 7 确定性处方 Diff，用于生成结构化、可追溯的 AI 推测。不会接收姓名、病历号、原始图片或未过滤 OCR。建议配置较强的文本模型。",
+      "仅接收系统生成的、已去除身份信息的病程内容与按规则算出的处方对比，用于生成结构化、可追溯的 AI 推测。不会接收姓名、病历号、原始图片或未过滤的识别文字。建议配置较强的文本模型。",
     confirmText:
-      "我确认理解：去标识化的临床事实、学生补录与确定性处方变化将被发送到上述 Provider；系统会在发送前再次执行标识符检查，并保存模型、提示词版本与上下文哈希。",
-    savedNote: "已保存。患者纵向分析会使用该独立 Provider。",
-    clearedNote: "已清除。纵向分析将停止外部调用，既有版本仍保留。",
+      "我确认理解：去标识化的临床事实、学生补录与确定性处方变化将被发送到上述服务；系统会在发送前再次执行标识符检查，并保存模型、提示词版本与上下文哈希。",
+    savedNote: "已保存。病程分析会使用这项独立配置的服务。",
+    clearedNote: "已清除。病程分析将停止外部调用，既有版本仍保留。",
     presets: {
       zhipu: {
         label: "智谱 GLM",
@@ -144,12 +144,12 @@ const SLOT_META: Record<
   },
   apprenticeship_writing: {
     adapter: "live_openai_compatible",
-    title: "师承写作 Provider（跟师笔记 / 医案整理）",
+    title: "师承写作服务（跟师笔记 / 医案整理）",
     blurb:
-      "仅接收系统生成的去标识化就诊事实、学生补录与 Phase 7 确定性处方 Diff，用于产出可追溯的写作草稿。不会接收姓名、病历号或原始图片；AI 输出永远是草稿，最终稿由用户定稿。建议配置较强的中文文本模型。",
+      "仅接收系统生成的、已去除身份信息的就诊事实、学生补录与按规则算出的处方对比，用于产出可追溯的写作草稿。不会接收姓名、病历号或原始图片；AI 输出永远是草稿，最终稿由用户定稿。建议配置较强的中文文本模型。",
     confirmText:
-      "我确认理解：去标识化的临床事实、学生补录与确定性处方变化将被发送到上述 Provider 用于生成写作草稿；系统会在发送前再次执行标识符检查，并保存模型、提示词版本与上下文哈希。",
-    savedNote: "已保存。跟师笔记与医案整理会使用该独立 Provider。",
+      "我确认理解：去标识化的临床事实、学生补录与确定性处方变化将被发送到上述服务用于生成写作草稿；系统会在发送前再次执行标识符检查，并保存模型、提示词版本与上下文哈希。",
+    savedNote: "已保存。跟师笔记与医案整理会使用这项独立配置的服务。",
     clearedNote: "已清除。师承写作将停止外部调用，既有笔记版本仍保留。",
     presets: {
       zhipu: {
@@ -180,17 +180,17 @@ const SLOT_META: Record<
   },
   mineru_ocr: {
     adapter: "mineru_cloud_api",
-    title: "MinerU OCR Provider（云端 OCR）",
+    title: "MinerU 文字识别服务（云端 OCR）",
     blurb:
-      "MinerU 负责把原始病历文件解析为 OCR 文本。这是独立的隐私边界：原始文件（含姓名/病历号）会上传到 MinerU 云端。密钥加密保存于本机数据库；实际启用仍需后端 OCR_PROVIDER=mineru 且 ALLOW_IDENTIFIABLE_MINERU_UPLOAD=true。",
+      "MinerU 负责把原始病历文件识别成文字。这是独立的隐私边界：原始文件（含姓名/病历号）会上传到 MinerU 云端。密钥加密保存于本机数据库；实际启用还需要在部署配置中设置 OCR_PROVIDER=mineru 且 ALLOW_IDENTIFIABLE_MINERU_UPLOAD=true。",
     confirmText:
       "我确认理解：原始病历文件包含姓名/病历号等标识，将在 OCR 时上传到上述 MinerU 服务；该行为会被记录到审计日志（不含密钥与病历内容）。",
     savedNote:
-      "已保存。OCR 运行时将使用该配置（若环境变量 MINERU_API_TOKEN 已设置，则环境变量优先）。",
-    clearedNote: "已清除。OCR 回到环境变量配置；两者都缺失时 OCR 失败（fail-closed）。",
+      "已保存。文字识别将使用该配置（若部署配置中已设置 MINERU_API_TOKEN，则以部署配置为准）。",
+    clearedNote: "已清除。文字识别改用部署配置；两者都没有时文字识别会明确失败，不会猜测内容。",
     modelLabel: "模型版本（model_version）",
-    apiKeyLabel: "API Token",
-    apiKeyPlaceholder: "MinerU API Token（mineru.net 申请）",
+    apiKeyLabel: "访问密钥（API Token）",
+    apiKeyPlaceholder: "MinerU 访问密钥（在 mineru.net 申请）",
     presets: {
       mineru_vlm: {
         label: "MinerU 云端 VLM",
@@ -310,8 +310,8 @@ function ProviderCard({ slot, view, onChanged }: {
       onChanged(updated);
       setNotice(
         updated.enabled
-          ? "已启用。运行时恢复使用该 Provider。"
-          : "已停用。配置保留，运行时立即回退（环境变量或 fail-closed）。",
+          ? "已启用。系统恢复使用该服务。"
+          : "已停用。配置保留；系统立即改用部署配置，没有部署配置时该功能明确停用，不会猜测内容。",
       );
     } catch (err) {
       setError((err as Error).message);
@@ -397,14 +397,14 @@ function ProviderCard({ slot, view, onChanged }: {
             <p className="font-semibold text-ink">未配置</p>
             <p className="mt-0.5 text-xs text-subtle">
               {slot === "vision_verification"
-                ? "未配置时，OCR 缺损的病历将安全地保持 UNRESOLVED，不会触发图片外发。"
+                ? "未配置时，文字识别缺损的病历会安全地保持“未解决”，不会把图片发送出去。"
                 : slot === "longitudinal_analysis"
-                  ? "未配置时不能生成新纵向分析；既有版本不受影响。"
+                  ? "未配置时不能生成新的病程分析；既有版本不受影响。"
                   : slot === "apprenticeship_writing"
                     ? "未配置时不能生成新的跟师笔记/医案草稿；既有笔记版本不受影响。"
                     : slot === "mineru_ocr"
-                      ? "未配置时 OCR 使用环境变量 MINERU_API_TOKEN；两者都缺失时 OCR 失败（fail-closed）。"
-                      : "未配置时抽取处于 mock / fail-closed 模式。"}
+                      ? "未配置时文字识别使用部署配置中的 MINERU_API_TOKEN；两者都没有时文字识别会明确失败，不会猜测内容。"
+                      : "未配置时不调用外部 AI：只有内置演示数据可用，其余病历保持“未解决”。"}
             </p>
           </>
         )}
@@ -412,7 +412,7 @@ function ProviderCard({ slot, view, onChanged }: {
 
       <form onSubmit={save} className="mt-5 space-y-5">
         <div>
-          <p className="text-sm font-semibold text-ink-soft">选择 Provider</p>
+          <p className="text-sm font-semibold text-ink-soft">选择服务商</p>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {Object.entries(meta.presets).map(([key, preset]) => (
               <button
@@ -554,7 +554,7 @@ export function ProviderSettings() {
     apiFetch<{ slots: Record<SlotKey, ProviderSettingView> }>("/api/v1/settings/ai-provider")
       .then((payload) => setViews(payload.slots))
       .catch((reason: Error) => {
-        setLoadError(reason.message || "读取 Provider 配置失败");
+        setLoadError(reason.message || "读取服务配置失败");
       })
       .finally(() => setLoaded(true));
   }, []);
@@ -570,22 +570,22 @@ export function ProviderSettings() {
   return (
     <div className="mx-auto w-full max-w-3xl">
       <header>
-        <h1 className="text-xl font-bold text-ink">AI Provider 设置</h1>
+        <h1 className="text-xl font-bold text-ink">AI 服务设置</h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
-          为结构化抽取、视觉核验、患者纵向分析、师承写作与 MinerU 云端
-          OCR 分别配置 Provider。密钥加密保存于本机数据库，绝不回传页面；修改地址/模型时可不重输密钥；每个
-          Provider 可随时停用/启用或清除。点击页签切换分组，圆点表示状态：绿色已启用、琥珀色已停用、灰色未配置。
+          为病历结构化、图片核验、病程分析、师承写作与 MinerU
+          云端文字识别分别配置服务。密钥加密保存于本机数据库，绝不回传页面；修改地址/模型时可不重输密钥；每项
+          服务可随时停用/启用或清除。点击页签切换分组，圆点表示状态：绿色已启用、琥珀色已停用、灰色未配置。
         </p>
       </header>
 
       {loadError ? (
         <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
-          读取 Provider 配置失败：{loadError}。下方显示的不是当前真实配置状态。
+          读取服务配置失败：{loadError}。下方显示的不是当前真实配置状态。
         </p>
       ) : null}
 
       <nav
-        aria-label="Provider 分组页签"
+        aria-label="服务分组页签"
         className="sticky top-16 z-20 -mx-1 mt-5 flex flex-wrap gap-2 bg-paper/95 px-1 py-2 backdrop-blur"
       >
         {SLOT_KEYS.map((slot) => {
@@ -758,7 +758,7 @@ function BackupStatusCard() {
             </div>
           </dl>
           <p className="mt-3 text-xs leading-5 text-subtle">
-            完整性验证：未找到运行记录。备份清单（backup_manifest.json）内含各文件 SHA-256，可据此人工或脚本核对；清单存在本身不算验证成功。
+            完整性验证：未找到运行记录。备份清单（backup_manifest.json）内含各文件的校验值（SHA-256），可据此人工或用脚本核对；清单存在本身不算验证成功。
           </p>
           {status.backups.length ? (
             <ul className="mt-4 divide-y divide-line-soft text-xs text-muted">

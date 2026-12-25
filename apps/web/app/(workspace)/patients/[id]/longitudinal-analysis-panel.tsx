@@ -221,7 +221,7 @@ export function LongitudinalAnalysisPanel({
             <h2 className="font-bold text-ink">纵向分析</h2>
           </div>
           <p className="mt-2 text-sm leading-6 text-subtle">
-            数据库与 Phase 7 Diff 回答“发生了什么”；AI 只串联证据，并把推测单独标记。未记录不会被解释为正常或消失。
+            已记录的事实与按规则算出的处方对比回答“发生了什么”；AI 只串联证据，并把推测单独标记。未记录不会被解释为正常或消失。
           </p>
         </div>
         {versions.length ? (

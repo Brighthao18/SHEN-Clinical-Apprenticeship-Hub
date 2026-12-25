@@ -197,7 +197,7 @@ export function ImportWorkspace() {
       return;
     }
     if (provider === "mock" && files.length !== 1) {
-      setError("Mock OCR 一次只接收一份文件；切换 MinerU 后可批量上传。");
+      setError("演示模式一次只接收一份文件；启用 MinerU 文字识别后可批量上传。");
       return;
     }
     setError("");
@@ -296,7 +296,7 @@ export function ImportWorkspace() {
             </span>
             <span className="mt-4 text-sm font-semibold text-ink">选择扫描图片或 PDF</span>
             <span className="mt-1 text-xs leading-5 text-subtle">
-              {provider === "mock" ? "Mock 模式：一次一份" : "MinerU 模式：可选择多份"}
+              {provider === "mock" ? "演示模式：一次一份" : "MinerU 模式：可选择多份"}
             </span>
           </button>
           <input
@@ -322,8 +322,8 @@ export function ImportWorkspace() {
 
           {provider === "mock" ? (
             <div className="mt-5">
-              <label htmlFor="mock-text" className="text-sm font-semibold text-ink-soft">Mock OCR 明文</label>
-              <p className="mt-1 text-xs leading-5 text-subtle">开发/回归测试专用。系统只使用你明确提供的文字，不读取图片内容。</p>
+              <label htmlFor="mock-text" className="text-sm font-semibold text-ink-soft">病历文字（演示模式）</label>
+              <p className="mt-1 text-xs leading-5 text-subtle">演示与测试专用：系统只使用你在这里明确提供的文字，不读取图片内容。</p>
               {ocrText === sampleText ? (
                 <p role="alert" className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
                   注意：当前仍是内置示例文本（张三）。此时上传的图片不会参与解析——入库的是这份示例病历。正式使用请切换 MinerU 或清空改写此文本。
@@ -397,7 +397,7 @@ export function ImportWorkspace() {
               ) : null}
               {batch.review_items ? (
                 <p className="border-b border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-5 text-amber-900">
-                  另有 {batch.review_items} 项来自旧版兼容审查队列；它们不属于当前 UNRESOLVED 流程。
+                  另有 {batch.review_items} 项来自早期导入留下的兼容审查记录；它们与当前的“未解决”流程无关。
                 </p>
               ) : null}
               <div className="divide-y divide-line-soft">

@@ -126,8 +126,8 @@ export function DrugDictionaryView() {
         <h1 className="text-xl font-bold text-ink">中药词典</h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-subtle">
           老师的常用药集合相对稳定：一味新药只需确认一次，之后系统永久复用。确认前条目为
-          PENDING，对应处方条目已随病例入库并保留原始药名、canonical 暂空，统计口径可排除。
-          PENDING 是药名标准化状态，不是未进入临床数据库的 UNRESOLVED。
+          “待确认”：对应处方条目已随病例入库并保留原始药名，标准药名暂时留空，统计时可以排除。
+          “待确认”只是药名还没有标准化，不等于病例“未解决”（未解决的病例没有进入临床数据库）。
         </p>
       </header>
 

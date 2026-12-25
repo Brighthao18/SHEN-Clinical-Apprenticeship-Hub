@@ -152,7 +152,7 @@ export function CaseRecordPanel({
             <h2 className="font-bold text-ink">医案整理</h2>
           </div>
           <p className="mt-2 text-sm leading-6 text-subtle">
-            按就诊时间顺序整理一段真实病程：初诊、二诊……方药变化直接引用 Phase 7 确定性 Diff，
+            按就诊时间顺序整理一段真实病程：初诊、二诊……方药变化直接引用系统按规则算出的处方对比，
             按语单独标注为 AI 辅助理解。AI 只产出草稿，最终医案由你定稿。
           </p>
         </div>
