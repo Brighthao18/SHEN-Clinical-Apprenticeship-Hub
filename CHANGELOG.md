@@ -8,6 +8,7 @@
 - Report an unreachable or failing API on the Web login as unavailable (503/502) rather than as a wrong password or an unhandled error, and return a JSON 502 from the backend proxy when the API cannot be reached.
 - Add authentication tests and a Web login exchange unit test.
 - Override `source-map-js` to 1.2.2 for GHSA-68fv-2mgg-jv7q (production path next -> postcss) and update only that component's inventory, SBOM and license entry.
+- Upgrade Next.js and `eslint-config-next` from 16.3.8 to 16.4.6 and override `semver` to 6.3.2/7.8.6 after the production audit began reporting 12 advisories (2 critical); `sharp` moves to 0.35.6 with it. Exactly 41 locked packages are replaced, and only their inventory, SBOM and license entries change.
 
 Clinical ingestion, matching, dose calculations, deterministic prescription comparison and append-only writing behavior are unchanged. No schema migration is added.
 

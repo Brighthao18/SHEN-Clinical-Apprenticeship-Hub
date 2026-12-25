@@ -975,9 +975,9 @@
     {
       "type": "library",
       "name": "@img/sharp-darwin-arm64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-darwin-arm64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-darwin-arm64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-darwin-arm64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-darwin-arm64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -988,22 +988,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-darwin-arm64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-darwin-arm64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "03e524ae990783e8b343b0d32425f1582216a4f1cd9c140d34c964ed4cf9450a"
+          "content": "eced7e4ac797fbd5010a5f79f65db13baf4e0dc82815df63a2a17051667463aa"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-darwin-x64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-darwin-x64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-darwin-x64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-darwin-x64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-darwin-x64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1014,22 +1014,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-darwin-x64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-darwin-x64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9b253050dc8b68f6e0750e05c10ce652a13fbd69a5c6d909af68d0846600f21d"
+          "content": "ade99fc9cd018cb229d2fbaf39b75ea8b3031ccea4a3cc69cdf45cdaad003c5e"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-freebsd-wasm32",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-freebsd-wasm32@0.35.4",
-      "purl": "pkg:npm/@img/sharp-freebsd-wasm32@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-freebsd-wasm32@0.35.6",
+      "purl": "pkg:npm/@img/sharp-freebsd-wasm32@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1040,22 +1040,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-freebsd-wasm32/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-freebsd-wasm32/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1e3209fcd5889ae7aad9c8e83edd9198bdf678d8e98edd99d1d5bc48ce4d1b34"
+          "content": "78bdb0bf89937cc6b97ee9ab98157f47d077702fead38ee598296716cc83f5b1"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-darwin-arm64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-darwin-arm64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-darwin-arm64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-darwin-arm64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-darwin-arm64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1066,22 +1066,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-arm64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-arm64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "81b140db70a2e92420c1ddeb2dacf43dc70a76c7d55bc1dde118b5914a067b99"
+          "content": "621dcd7e48eabaa250f822f6cba9aabc77fc1349c448e1c2e46837c9049f4e70"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-darwin-x64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-darwin-x64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-darwin-x64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-darwin-x64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-darwin-x64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1092,22 +1092,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-x64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-darwin-x64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "23c0a9cec8e8c8a663b10cb56f39b310fde4efb0ffabb520aa8c00f6d8fb38b4"
+          "content": "7738f7ad3b97c4ff5bbb9ccc272e71717ba7b55c224fdd30fedfbf5a3ede20d4"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linux-arm",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-arm@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linux-arm@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-arm@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-arm@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1118,22 +1118,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0443175cbaca2f548049da8ef3204007beef38030799b3d9fb06c56b009b59ef"
+          "content": "c91d56b600270fc6d8e04d9f48ace7c19f396223c51701a6b6f14637df585219"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linux-arm64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-arm64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linux-arm64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-arm64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-arm64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1144,22 +1144,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-arm64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b56f6488e113c385a463fd3be8134b043a17114228f544701fc9c040227e4a59"
+          "content": "f84ec2e063e030d8aaa223f6461b01788544a8aac4b989d7e33b0c6e3797bc1b"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linux-ppc64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-ppc64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linux-ppc64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-ppc64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-ppc64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1170,22 +1170,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-ppc64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-ppc64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "866e8a21ea15c79556ea93c0a28702888a1a9a8cad1883d6e5f7290b74a7c252"
+          "content": "29baae2bbcfc9925479c78c217d6b627d35abcf616d414193712d97c3865abce"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linux-riscv64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-riscv64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linux-riscv64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-riscv64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-riscv64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1196,22 +1196,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-riscv64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-riscv64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f61dea685bcdb3740c3b4b0c83de018d5073da066684e137de169bd2be3065fb"
+          "content": "48cad5a9fe74f8c42e34d450046f8590054065e5a9e15938351c3b681845c055"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linux-s390x",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-s390x@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linux-s390x@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-s390x@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-s390x@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1222,22 +1222,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-s390x/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-s390x/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b8d8c75eda81f597c1577c6a31f8640c9f45d077463af37a0981af0f5a200422"
+          "content": "7a54b969b7566cbf453f55197b590be66815a4f535647cda22442cfd461fd8ca"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linux-x64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-x64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linux-x64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linux-x64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linux-x64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1248,22 +1248,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-x64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-x64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "74b6fa0abb2e41a163853a00e2f247188df5ec1e25bf62c4c5a041f2042a1f6a"
+          "content": "608d489355053a22215a3f6cf0f5741f907c3b5ff38b7fb5c9f4e84e8298e008"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linuxmusl-arm64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linuxmusl-arm64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-arm64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linuxmusl-arm64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-arm64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1274,22 +1274,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-arm64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-arm64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5f00ec306367cc523e641d43fbfbb539f20519103b075caa1c628810b9fe73a6"
+          "content": "25dcf22711d68d794b89a424e5c9e765527ed5bc8d641ba45d3868c6a84026f7"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-libvips-linuxmusl-x64",
-      "version": "1.3.3",
-      "bom-ref": "pkg:npm/@img/sharp-libvips-linuxmusl-x64@1.3.3",
-      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-x64@1.3.3",
+      "version": "1.3.5",
+      "bom-ref": "pkg:npm/@img/sharp-libvips-linuxmusl-x64@1.3.5",
+      "purl": "pkg:npm/@img/sharp-libvips-linuxmusl-x64@1.3.5",
       "licenses": [
         {
           "license": {
@@ -1300,22 +1300,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-x64/1.3.3"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-x64/1.3.5"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4261dcae140dbb569ff4b96a09dbfb1c75fec728b8ff1f58b00b60e828947333"
+          "content": "477d52ada4f4eb410c65d38c4593c998c0f85d3433d574ae55d0d9130cb1649e"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linux-arm",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linux-arm@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linux-arm@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linux-arm@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linux-arm@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1326,22 +1326,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-arm/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-arm/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a61cdc511a63db8ce34791bd1eb9d5b6b17d0c85f20a8e1b0b8a73c0af0b7af6"
+          "content": "e35509949b7258f221a2138533666276164a6b6bba9d7dc32325424ca05e2595"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linux-arm64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linux-arm64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linux-arm64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linux-arm64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linux-arm64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1352,22 +1352,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-arm64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-arm64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "556157e2f5de993f0b022d2cce22fd8248daeb95610c37d5a7cb7cca41d5d467"
+          "content": "5e0db562d3aa96cabed71d41bf9b527f60140923096b91014565e298e34c1493"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linux-ppc64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linux-ppc64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linux-ppc64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linux-ppc64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linux-ppc64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1378,22 +1378,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-ppc64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-ppc64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c1d241e79afba66ca2388d10520457d4dc5d5c0005df84e3a7f253a5c87dcede"
+          "content": "290fe3c6b6615fa5d1ac60f977306e4b47570b85f1a245c3c2a4afeda4df4915"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linux-riscv64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linux-riscv64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linux-riscv64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linux-riscv64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linux-riscv64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1404,22 +1404,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-riscv64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-riscv64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9da242532a2feed3e05c9a8483aeb694cf50500d0212c4c36feafdfa60ccc071"
+          "content": "90c333e5a2694d5a8702a4dc235f68e040bb2215333110c1c31b26bc63147782"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linux-s390x",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linux-s390x@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linux-s390x@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linux-s390x@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linux-s390x@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1430,22 +1430,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-s390x/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-s390x/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "acc64aa0412f713f0085041f0de930da4a1fb96cc4daa5718bd7bcfc9eb8891b"
+          "content": "9fb27c5aa0132217475840c5b6379536ff45d4d43f9c5421e7151bd3881512c7"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linux-x64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linux-x64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linux-x64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linux-x64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linux-x64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1456,22 +1456,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-x64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linux-x64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9fe2de0bf57643eb603f16d5ed237dceb1c1229ea76f5094aacab1e99162bf3b"
+          "content": "30e90ad87be175bfa95d0b4ad0fc787967d0636724a8fec12d99254fadf3ccd5"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linuxmusl-arm64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linuxmusl-arm64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linuxmusl-arm64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linuxmusl-arm64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linuxmusl-arm64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1482,22 +1482,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-arm64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-arm64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2372869bf1f00317ffb250f983f888de18e747d37ee52795393caf2fa591ff53"
+          "content": "b73a3d8c93e984da914dfdc8ec442b4839e590f613ee4b9ac153d98847a04466"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-linuxmusl-x64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-linuxmusl-x64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-linuxmusl-x64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-linuxmusl-x64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-linuxmusl-x64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1508,22 +1508,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-x64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-linuxmusl-x64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8a15504e5c86d724aed9af846e4d62f34c360f846ae6d8fdd6390aa415342c18"
+          "content": "f2eec07c3ae0d9f3b12ee16bb62a62e7fb439d8c1ce4d14e48614201356c5adf"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-wasm32",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-wasm32@0.35.4",
-      "purl": "pkg:npm/@img/sharp-wasm32@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-wasm32@0.35.6",
+      "purl": "pkg:npm/@img/sharp-wasm32@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1534,22 +1534,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-wasm32/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-wasm32/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d9ea28a3dc30c74046eff4e363041c0fa397308193be45b6c32b717cbf5d8b6b"
+          "content": "011130ad2328435c4bedb619466518ea5429150b5ae20eed9db8d5a40d65d5d9"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-webcontainers-wasm32",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-webcontainers-wasm32@0.35.4",
-      "purl": "pkg:npm/@img/sharp-webcontainers-wasm32@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-webcontainers-wasm32@0.35.6",
+      "purl": "pkg:npm/@img/sharp-webcontainers-wasm32@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1560,22 +1560,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-webcontainers-wasm32/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-webcontainers-wasm32/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b73eede74d68f536eddccb8ac994ba4506587591e0bdd28cd61daa840d0f9a6f"
+          "content": "8cc67371999100aa3505c4e5bbac7bfd3a475dbc7aec57d9290f98e52bd28ccc"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-win32-arm64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-win32-arm64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-win32-arm64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-win32-arm64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-win32-arm64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1586,22 +1586,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-win32-arm64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-win32-arm64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1a8c901a8dffaf4b1ae55fa5757e05188c12b16279eeff96b5c40a1ddcaa1d30"
+          "content": "50ea8a6132c239ca0d5a86649a8bd6882ad5bc148eeda91db8e5eb17253aac16"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-win32-ia32",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-win32-ia32@0.35.4",
-      "purl": "pkg:npm/@img/sharp-win32-ia32@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-win32-ia32@0.35.6",
+      "purl": "pkg:npm/@img/sharp-win32-ia32@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1612,22 +1612,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-win32-ia32/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-win32-ia32/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f66f80d858292b6e31e574473d3c4225699521bfed1af5522295587b7d5c98d4"
+          "content": "701cabe127252cefabef259ab0438aa5f8e61ade231f8202b671bdb81a528b06"
         }
       ]
     },
     {
       "type": "library",
       "name": "@img/sharp-win32-x64",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/@img/sharp-win32-x64@0.35.4",
-      "purl": "pkg:npm/@img/sharp-win32-x64@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/@img/sharp-win32-x64@0.35.6",
+      "purl": "pkg:npm/@img/sharp-win32-x64@0.35.6",
       "licenses": [
         {
           "license": {
@@ -1638,13 +1638,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img%2Fsharp-win32-x64/0.35.4"
+          "url": "https://registry.npmjs.org/@img%2Fsharp-win32-x64/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5bae8109aa0c7d115788abc3dd9b241caa8d316c838f163a9dadc310dff4008b"
+          "content": "06ef6ca2a5f796e0ee177765089e65c26eb5cbbe244e1843620c82846ce7bb37"
         }
       ]
     },
@@ -1807,9 +1807,9 @@
     {
       "type": "library",
       "name": "@next/env",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/env@16.3.8",
-      "purl": "pkg:npm/@next/env@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/env@16.4.6",
+      "purl": "pkg:npm/@next/env@16.4.6",
       "licenses": [
         {
           "license": {
@@ -1820,22 +1820,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fenv/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fenv/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e7a57b40302e5834051ce474b23195d78027e5ce3938e43aaf144b538c2534b9"
+          "content": "5f4bef2762c82df93bcebb536a261db6b93011de61077c10553110b955f6bab0"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/eslint-plugin-next",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/eslint-plugin-next@16.3.8",
-      "purl": "pkg:npm/@next/eslint-plugin-next@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/eslint-plugin-next@16.4.6",
+      "purl": "pkg:npm/@next/eslint-plugin-next@16.4.6",
       "licenses": [
         {
           "license": {
@@ -1846,22 +1846,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Feslint-plugin-next/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Feslint-plugin-next/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "93018023d0100c0a1315799e651bd3d41f413bd61e3875f735e3170c40d01345"
+          "content": "99666725caee446b4285456863eab6d6d4022d02c21aa45459cab43b4af57638"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-darwin-arm64",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-darwin-arm64@16.3.8",
-      "purl": "pkg:npm/@next/swc-darwin-arm64@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-darwin-arm64@16.4.6",
+      "purl": "pkg:npm/@next/swc-darwin-arm64@16.4.6",
       "licenses": [
         {
           "license": {
@@ -1872,22 +1872,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-darwin-arm64/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-darwin-arm64/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "781f04929baaeb7424a466a1eae79bcefc517c0a5ccdbc4b12974fe4d58f317c"
+          "content": "c8433695d1c2580d44caf1e99ff07b8b7c3928f810ebdcd9b2b0f38152a11e30"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-darwin-x64",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-darwin-x64@16.3.8",
-      "purl": "pkg:npm/@next/swc-darwin-x64@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-darwin-x64@16.4.6",
+      "purl": "pkg:npm/@next/swc-darwin-x64@16.4.6",
       "licenses": [
         {
           "license": {
@@ -1898,22 +1898,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-darwin-x64/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-darwin-x64/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "802faf0326df6a97847447ae6623aa525310387dbf49452dff20dfe92928a3dd"
+          "content": "008cbbad7869bf127eda4f90978430b706b596da62d468a02efa617668492807"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-linux-arm64-gnu",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-linux-arm64-gnu@16.3.8",
-      "purl": "pkg:npm/@next/swc-linux-arm64-gnu@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-linux-arm64-gnu@16.4.6",
+      "purl": "pkg:npm/@next/swc-linux-arm64-gnu@16.4.6",
       "licenses": [
         {
           "license": {
@@ -1924,22 +1924,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-gnu/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-gnu/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "821f1e1c9142a4d882a44538485199d3b42bc8315b27a03861e2d179dc39b255"
+          "content": "e253ba86f5a1242108600445612f533b94c6d6a6a31e84de2bbc05a8ad0bb85f"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-linux-arm64-musl",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-linux-arm64-musl@16.3.8",
-      "purl": "pkg:npm/@next/swc-linux-arm64-musl@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-linux-arm64-musl@16.4.6",
+      "purl": "pkg:npm/@next/swc-linux-arm64-musl@16.4.6",
       "licenses": [
         {
           "license": {
@@ -1950,22 +1950,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-musl/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-linux-arm64-musl/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "738c23cdf3e4519fe91d68a17955d2c724783371d58d986a9e520af24d074c84"
+          "content": "a974c0fb2e6c7c2880c5e7a218edafab7f63722419a582e5c515a681e11c16b4"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-linux-x64-gnu",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-linux-x64-gnu@16.3.8",
-      "purl": "pkg:npm/@next/swc-linux-x64-gnu@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-linux-x64-gnu@16.4.6",
+      "purl": "pkg:npm/@next/swc-linux-x64-gnu@16.4.6",
       "licenses": [
         {
           "license": {
@@ -1976,22 +1976,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-linux-x64-gnu/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-linux-x64-gnu/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1edacab83f15c56f4059b17adc37155248e3f273a1cbc6a2e1cd3020368a786f"
+          "content": "9695f19eb812ce0f0de0eb6a1065a4ae040270d5eaef3962e7082cfd8c709e0d"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-linux-x64-musl",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-linux-x64-musl@16.3.8",
-      "purl": "pkg:npm/@next/swc-linux-x64-musl@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-linux-x64-musl@16.4.6",
+      "purl": "pkg:npm/@next/swc-linux-x64-musl@16.4.6",
       "licenses": [
         {
           "license": {
@@ -2002,22 +2002,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-linux-x64-musl/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-linux-x64-musl/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "197315b0727ad600ed6672532eb421366de2baa592ffee2aaaa0b709a28ecf7e"
+          "content": "a6172a4c2f0c2d16aed1b18ea30f638a5372e329c3d450fa38f46d48faf29b4c"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-win32-arm64-msvc",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-win32-arm64-msvc@16.3.8",
-      "purl": "pkg:npm/@next/swc-win32-arm64-msvc@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-win32-arm64-msvc@16.4.6",
+      "purl": "pkg:npm/@next/swc-win32-arm64-msvc@16.4.6",
       "licenses": [
         {
           "license": {
@@ -2028,22 +2028,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-win32-arm64-msvc/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-win32-arm64-msvc/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "421a2a9de85247bbe5ac72e22b3086bd6fae52ee01e7d70ee59c992f57c4fef3"
+          "content": "44ecaa6964466a1123470096bb58989544d19f5dd52248447e19168d9ce5ee49"
         }
       ]
     },
     {
       "type": "library",
       "name": "@next/swc-win32-x64-msvc",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/@next/swc-win32-x64-msvc@16.3.8",
-      "purl": "pkg:npm/@next/swc-win32-x64-msvc@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/@next/swc-win32-x64-msvc@16.4.6",
+      "purl": "pkg:npm/@next/swc-win32-x64-msvc@16.4.6",
       "licenses": [
         {
           "license": {
@@ -2054,13 +2054,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next%2Fswc-win32-x64-msvc/16.3.8"
+          "url": "https://registry.npmjs.org/@next%2Fswc-win32-x64-msvc/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8d13c776a833f3e7c575b51c4c1ac72aec294f8ff4b7e67bcf8c0d7604b97fb4"
+          "content": "d621eee532c251af2c184be327f946dc21ddf136b58f52c48a7e2ec2221c638d"
         }
       ]
     },
@@ -5369,9 +5369,9 @@
     {
       "type": "library",
       "name": "eslint-config-next",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/eslint-config-next@16.3.8",
-      "purl": "pkg:npm/eslint-config-next@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/eslint-config-next@16.4.6",
+      "purl": "pkg:npm/eslint-config-next@16.4.6",
       "licenses": [
         {
           "license": {
@@ -5382,13 +5382,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/eslint-config-next/16.3.8"
+          "url": "https://registry.npmjs.org/eslint-config-next/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7c56bb144a853c3b2b9011a753f8a390c68ccf1157176e21a3193b8a0399d799"
+          "content": "efdbaaca7e9b3093361e96c891c9c020623b7006fd484b5d3ef8045057669231"
         }
       ]
     },
@@ -8775,9 +8775,9 @@
     {
       "type": "library",
       "name": "next",
-      "version": "16.3.8",
-      "bom-ref": "pkg:npm/next@16.3.8",
-      "purl": "pkg:npm/next@16.3.8",
+      "version": "16.4.6",
+      "bom-ref": "pkg:npm/next@16.4.6",
+      "purl": "pkg:npm/next@16.4.6",
       "licenses": [
         {
           "license": {
@@ -8788,13 +8788,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/next/16.3.8"
+          "url": "https://registry.npmjs.org/next/16.4.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f6f312a6f62b3addcf3dbf10a5d908940bd9d772c59561341d8ac134fd077ff6"
+          "content": "954cc114e2e4f57464f6d2f6640ec9b7a8e493ad4373c692b2d37d135da2806a"
         }
       ]
     },
@@ -9945,9 +9945,9 @@
     {
       "type": "library",
       "name": "semver",
-      "version": "6.3.1",
-      "bom-ref": "pkg:npm/semver@6.3.1",
-      "purl": "pkg:npm/semver@6.3.1",
+      "version": "6.3.2",
+      "bom-ref": "pkg:npm/semver@6.3.2",
+      "purl": "pkg:npm/semver@6.3.2",
       "licenses": [
         {
           "license": {
@@ -9958,22 +9958,22 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/semver/6.3.1"
+          "url": "https://registry.npmjs.org/semver/6.3.2"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3c9b042a38e099cbd00a9bd792042aefb62a70b3f0f1ba1a3cbddf07e5eb1230"
+          "content": "3fafae919f99dd61e0c6f33a703fba8b8d7f242f5b6df6834645e5617e133fc1"
         }
       ]
     },
     {
       "type": "library",
       "name": "semver",
-      "version": "7.8.5",
-      "bom-ref": "pkg:npm/semver@7.8.5",
-      "purl": "pkg:npm/semver@7.8.5",
+      "version": "7.8.6",
+      "bom-ref": "pkg:npm/semver@7.8.6",
+      "purl": "pkg:npm/semver@7.8.6",
       "licenses": [
         {
           "license": {
@@ -9984,13 +9984,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/semver/7.8.5"
+          "url": "https://registry.npmjs.org/semver/7.8.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d85045d4300d7d57c891336b95df532e73f34c22ffcd222452b6d08b9d127d5d"
+          "content": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf"
         }
       ]
     },
@@ -10075,9 +10075,9 @@
     {
       "type": "library",
       "name": "sharp",
-      "version": "0.35.4",
-      "bom-ref": "pkg:npm/sharp@0.35.4",
-      "purl": "pkg:npm/sharp@0.35.4",
+      "version": "0.35.6",
+      "bom-ref": "pkg:npm/sharp@0.35.6",
+      "purl": "pkg:npm/sharp@0.35.6",
       "licenses": [
         {
           "license": {
@@ -10088,13 +10088,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/sharp/0.35.4"
+          "url": "https://registry.npmjs.org/sharp/0.35.6"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6ebef10290372c7309d9e22e3ecb9e32ca6a3aa6e07f3d83aa904df8ae4f6a5a"
+          "content": "a25cc735c6353da86410bbdbd2d8de88d66f6bf392cb791f2a70c3b784df2022"
         }
       ]
     },
