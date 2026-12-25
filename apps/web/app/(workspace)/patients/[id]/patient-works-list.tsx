@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { RequestGeneration } from "@/lib/request-generation";
 
-import { listPatientNotes, versionTypeLabels, type NoteListItem } from "./note-editor";
+import { listPatientNotes, versionTypeLabels, type NoteListItem } from "./note-types";
 import { noteTypeLabels } from "./patient-types";
 
 /** This patient's teacher notes and case records, newest first, one page at a time. */

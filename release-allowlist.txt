@@ -178,6 +178,10 @@ apps/web/app/(workspace)/patients/[id]/encounter-date-index.tsx
 apps/web/app/(workspace)/patients/[id]/encounter-record.tsx
 apps/web/app/(workspace)/patients/[id]/longitudinal-analysis-panel.tsx
 apps/web/app/(workspace)/patients/[id]/note-editor.tsx
+apps/web/app/(workspace)/patients/[id]/note-evidence-panel.tsx
+apps/web/app/(workspace)/patients/[id]/note-export.ts
+apps/web/app/(workspace)/patients/[id]/note-save-notices.tsx
+apps/web/app/(workspace)/patients/[id]/note-types.ts
 apps/web/app/(workspace)/patients/[id]/page.tsx
 apps/web/app/(workspace)/patients/[id]/patient-timeline.tsx
 apps/web/app/(workspace)/patients/[id]/patient-types.ts
@@ -185,7 +189,9 @@ apps/web/app/(workspace)/patients/[id]/patient-works-list.tsx
 apps/web/app/(workspace)/patients/[id]/prescription-diff-panel.tsx
 apps/web/app/(workspace)/patients/[id]/student-quick-note.tsx
 apps/web/app/(workspace)/patients/[id]/teacher-note-panel.tsx
+apps/web/app/(workspace)/patients/[id]/use-note-workspace.ts
 apps/web/app/(workspace)/patients/[id]/use-student-quick-note.ts
+apps/web/app/(workspace)/patients/[id]/version-diff.tsx
 apps/web/app/(workspace)/patients/page.tsx
 apps/web/app/(workspace)/patients/patient-directory.tsx
 apps/web/app/(workspace)/reviews/page.tsx

@@ -7,7 +7,8 @@ import { useCallback, useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { apiFetch } from "@/lib/api";
 
-import { NoteWorkspace, type NoteHistory } from "../../patients/[id]/note-editor";
+import { NoteWorkspace } from "../../patients/[id]/note-editor";
+import { type NoteHistory } from "../../patients/[id]/note-types";
 
 const noteTypeLabels: Record<string, string> = {
   teacher_note: "跟师笔记",

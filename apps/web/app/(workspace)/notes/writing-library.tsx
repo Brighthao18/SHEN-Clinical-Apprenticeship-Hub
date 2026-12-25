@@ -21,7 +21,7 @@ import { CardSkeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
 import { useApiQuery } from "@/lib/use-api-query";
 
-import { versionTypeLabels, type NoteVersionSummary } from "../patients/[id]/note-editor";
+import { versionTypeLabels, type NoteVersionSummary } from "../patients/[id]/note-types";
 
 type LibraryPatient = {
   id: string;

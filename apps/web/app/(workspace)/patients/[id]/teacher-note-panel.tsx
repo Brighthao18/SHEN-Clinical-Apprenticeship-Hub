@@ -5,7 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 
 import { apiFetch } from "@/lib/api";
 
-import { NoteWorkspace, listPatientNotes, type NoteListItem } from "./note-editor";
+import { NoteWorkspace } from "./note-editor";
+import { listPatientNotes, type NoteListItem } from "./note-types";
 
 export function TeacherNotePanel({
   patientId,
