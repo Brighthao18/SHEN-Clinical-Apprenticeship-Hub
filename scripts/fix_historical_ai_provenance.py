@@ -1,6 +1,6 @@
 """One-time historical provenance correction (explicit, idempotent, dry-run first).
 
-Background: before the Goal Mode hardening fix in ``app/services/pipeline.py``,
+Background: before the Goal Mode hardening fix in ``app/services/pipeline``,
 encounters ingested by the ClinicalAIExtractor stored the encounter narrative
 (``Encounter.raw_source_type``) and every symptom row
 (``SymptomObservation.source_type``) as ``physician_record`` even though the

@@ -905,7 +905,7 @@ def test_teacher_note_api_generates_and_appends_versions(
     patient, encounters = _seed_writing_patient(db_session)
     stub = StubWritingProvider()
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: stub,
     )
 
@@ -975,7 +975,7 @@ def test_case_record_api_range_and_fail_closed(
     patient, encounters = _seed_writing_patient(db_session)
 
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: None,
     )
     missing_provider = client.post(
@@ -988,7 +988,7 @@ def test_case_record_api_range_and_fail_closed(
 
     failing = StubWritingProvider(invalid="diff")
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: failing,
     )
     rejected = client.post(
@@ -1001,7 +1001,7 @@ def test_case_record_api_range_and_fail_closed(
 
     stub = StubWritingProvider()
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: stub,
     )
     created = client.post(
@@ -1051,7 +1051,7 @@ def test_user_original_note_keeps_user_text_through_ai_and_final(
     patient, encounters = _seed_writing_patient(db_session)
     stub = StubWritingProvider()
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: stub,
     )
 
@@ -1136,7 +1136,7 @@ def test_evidence_appendix_is_system_maintained_across_revisions(
 
     patient, encounters = _seed_writing_patient(db_session)
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: None,
     )
 
@@ -1231,7 +1231,7 @@ def test_note_revision_version_conflict_retries_and_appends(
     assert second.status_code == 201, second.text
     assert second.json()["version"] == 2
 
-    from app.api.routes import notes as notes_module
+    from app.api.notes import versions as notes_module
 
     real_next = notes_module._next_note_version
     calls = {"count": 0}
@@ -1266,7 +1266,7 @@ def test_regenerate_version_conflict_retries_without_second_ai_call(
     patient, encounters = _seed_writing_patient(db_session)
     stub = StubWritingProvider()
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: stub,
     )
     created = client.post(
@@ -1282,7 +1282,7 @@ def test_regenerate_version_conflict_retries_without_second_ai_call(
     )
     assert revision.status_code == 201, revision.text
 
-    from app.api.routes import notes as notes_module
+    from app.api.notes import versions as notes_module
 
     real_next = notes_module._next_note_version
     calls = {"count": 0}
@@ -1367,7 +1367,7 @@ def test_ai_draft_rejection_keeps_prior_versions_intact(
     patient, encounters = _seed_writing_patient(db_session)
     stub = StubWritingProvider()
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: stub,
     )
     created = client.post(
@@ -1379,7 +1379,7 @@ def test_ai_draft_rejection_keeps_prior_versions_intact(
     original_content = created.json()["content"]
 
     monkeypatch.setattr(
-        "app.api.routes.notes.get_apprenticeship_writing_provider",
+        "app.api.notes.drafts.get_apprenticeship_writing_provider",
         lambda session: StubWritingProvider(invalid="attribution"),
     )
     rejected = client.post(f"/api/v1/notes/{note_id}/regenerate", headers=auth_headers)

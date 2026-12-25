@@ -36,6 +36,13 @@ apps/api/alembic/versions/e8f1b4c7a250_phase9_apprenticeship_note_versions.py
 apps/api/alembic/versions/f2a4c6e8b930_phase6_2_dictionary_lifecycle.py
 apps/api/app/__init__.py
 apps/api/app/api/__init__.py
+apps/api/app/api/notes/__init__.py
+apps/api/app/api/notes/context.py
+apps/api/app/api/notes/drafts.py
+apps/api/app/api/notes/evidence.py
+apps/api/app/api/notes/listing.py
+apps/api/app/api/notes/revisions.py
+apps/api/app/api/notes/versions.py
 apps/api/app/api/router.py
 apps/api/app/api/routes/__init__.py
 apps/api/app/api/routes/analyses.py
@@ -68,6 +75,7 @@ apps/api/app/models/domain.py
 apps/api/app/models/enums.py
 apps/api/app/schemas/__init__.py
 apps/api/app/schemas/api.py
+apps/api/app/schemas/notes.py
 apps/api/app/services/__init__.py
 apps/api/app/services/ai/__init__.py
 apps/api/app/services/ai/context.py
@@ -98,7 +106,14 @@ apps/api/app/services/parsers/prescription.py
 apps/api/app/services/parsers/types.py
 apps/api/app/services/patient_matching.py
 apps/api/app/services/pii.py
-apps/api/app/services/pipeline.py
+apps/api/app/services/pipeline/__init__.py
+apps/api/app/services/pipeline/batch.py
+apps/api/app/services/pipeline/domain.py
+apps/api/app/services/pipeline/jobs.py
+apps/api/app/services/pipeline/review.py
+apps/api/app/services/pipeline/structuring.py
+apps/api/app/services/pipeline/types.py
+apps/api/app/services/pipeline/validation.py
 apps/api/app/services/prescription_diff.py
 apps/api/app/services/recalculation.py
 apps/api/app/services/reprocess.py

@@ -193,7 +193,7 @@ def test_second_pass_verification_corrects_and_imports(
     corrected = deepcopy(payload)
     payload["encounter"]["encounter_date"] = None
     monkeypatch.setattr(
-        "app.services.pipeline.get_clinical_extraction_provider",
+        "app.services.pipeline.structuring.get_clinical_extraction_provider",
         lambda: _ScriptedExtractionProvider(payload, corrected),
     )
     document = _document("second-pass", FIXTURE_OCR)
@@ -220,7 +220,7 @@ def test_second_pass_verification_decline_keeps_unresolved(
     payload = _base_payload()
     payload["encounter"]["encounter_date"] = None
     monkeypatch.setattr(
-        "app.services.pipeline.get_clinical_extraction_provider",
+        "app.services.pipeline.structuring.get_clinical_extraction_provider",
         lambda: _ScriptedExtractionProvider(payload, None),
     )
     document = _document("second-pass-decline", FIXTURE_OCR)
@@ -294,7 +294,7 @@ def test_legacy_llm_structuring_rejected_blocks_unresolved(
     _disable_ai_extraction(monkeypatch)
     monkeypatch.setattr(get_settings(), "legacy_llm_structuring_enabled", True)
     monkeypatch.setattr(
-        "app.services.pipeline.get_legacy_structuring_provider",
+        "app.services.pipeline.structuring.get_legacy_structuring_provider",
         lambda: MockLegacyStructuringProvider(None),
     )
     document = _document("legacy-rejected", LEGACY_OCR_UNPARSEABLE)
@@ -322,7 +322,7 @@ def test_legacy_llm_structuring_success_reenters_normal_gates(
     _disable_ai_extraction(monkeypatch)
     monkeypatch.setattr(get_settings(), "legacy_llm_structuring_enabled", True)
     monkeypatch.setattr(
-        "app.services.pipeline.get_legacy_structuring_provider",
+        "app.services.pipeline.structuring.get_legacy_structuring_provider",
         lambda: MockLegacyStructuringProvider(_legacy_structuring_payload()),
     )
     _seed_canonical_drug(db_session, "金银花")
