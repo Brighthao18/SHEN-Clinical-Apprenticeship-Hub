@@ -1,9 +1,10 @@
 """Pipeline failure/assist paths beyond the happy chain.
 
 Covers: the fail-closed mock OCR terminal, retryable OCR provider failures
-with retry scheduling, the optional second-pass verification re-check, and
-LLM-assisted legacy structuring (disabled / rejected / accepted). All
-provider doubles are deterministic fixtures; none of these tests make
+with retry scheduling, the optional second-pass verification re-check,
+LLM-assisted legacy structuring (disabled / rejected / accepted), and the
+review-record location of a reason code outside the critical-field table.
+All provider doubles are deterministic fixtures; none of these tests make
 AI-accuracy claims.
 """
 
@@ -28,15 +29,18 @@ from app.models.domain import (
     Prescription,
     PrescriptionItem,
     ProcessingJob,
+    ReviewItem,
     UnresolvedIngestion,
 )
 from app.models.enums import DocumentType, JobStatus, ProcessingStatus, SourceType
+from app.services.ai.extractor import ClinicalExtractionRejected
 from app.services.legacy_structuring import (
     STRUCTURING_SOURCE_LLM,
     MockLegacyStructuringProvider,
 )
 from app.services.ocr.base import OCRProviderError
 from app.services.pipeline import PipelineRetryableError, PipelineService
+from app.services.pipeline.review import _CRITICAL_FIELDS_BY_REASON
 
 FIXTURE_OCR = (Path(__file__).parent / "fixtures" / "jnu_outpatient_v1.txt").read_text(
     encoding="utf-8"
@@ -357,3 +361,53 @@ def test_legacy_llm_structuring_success_reenters_normal_gates(
     assert patient is not None
     identity = patient.identities[0]
     assert identity.hospital_medical_record_number == "LEG-0001"
+
+
+# ---------------------------------------------------------------------------
+# Review-record location for a reason code outside the critical-field table
+# ---------------------------------------------------------------------------
+
+SYNTHETIC_UNMAPPED_REASON = "SYNTHETIC_UNMAPPED_REASON"
+
+
+class _RejectingExtractionProvider:
+    name = "fixture"
+
+    def extract(self, ocr_text: str) -> dict:
+        raise ClinicalExtractionRejected(
+            "synthetic rejection", issue_code=SYNTHETIC_UNMAPPED_REASON
+        )
+
+
+def test_unmapped_reason_code_records_document_level_field_path(
+    db_session, monkeypatch
+) -> None:
+    """A reason code missing from the critical-field table is recorded at the
+    whole-document location on the review item, the same value the unresolved
+    ledger already used, not at the first character of that path
+    (docs/OPEN_DECISIONS.md, 2026-12-25)."""
+
+    assert SYNTHETIC_UNMAPPED_REASON not in _CRITICAL_FIELDS_BY_REASON
+    monkeypatch.setattr(
+        "app.services.pipeline.structuring.get_clinical_extraction_provider",
+        lambda: _RejectingExtractionProvider(),
+    )
+    document = _document("unmapped-reason", FIXTURE_OCR)
+    db_session.add(document)
+    db_session.commit()
+
+    result = PipelineService(db_session).process(document.id)
+
+    assert result.status == ProcessingStatus.UNRESOLVED
+    db_session.expire_all()
+    reviews = db_session.scalars(select(ReviewItem)).all()
+    assert len(reviews) == 1
+    assert reviews[0].issue_code == SYNTHETIC_UNMAPPED_REASON
+    assert reviews[0].blocking is True
+    assert reviews[0].field_path == "document.ingestion"
+    ledger = db_session.scalar(select(UnresolvedIngestion))
+    assert ledger is not None
+    assert ledger.failure_reason_code == SYNTHETIC_UNMAPPED_REASON
+    assert ledger.critical_fields_affected == ["document.ingestion"]
+    assert db_session.scalar(select(func.count(Patient.id))) == 0
+    assert db_session.scalar(select(func.count(Encounter.id))) == 0

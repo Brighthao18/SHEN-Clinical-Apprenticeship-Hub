@@ -237,5 +237,5 @@ class ReviewMixin:
 
 
 def _field_path_for_reason(reason_code: str) -> str:
-    fields = _CRITICAL_FIELDS_BY_REASON.get(reason_code, ("document.ingestion"))
+    fields = _CRITICAL_FIELDS_BY_REASON.get(reason_code, ("document.ingestion",))
     return fields[0]

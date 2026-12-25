@@ -18,8 +18,9 @@
 - Count visits for the patient list with one grouped query instead of loading every visit; resolve import-status links in one query and write only when batch counters changed, so an idle status poll is read-only.
 - Declare response shapes for `GET /api/v1/dashboard` and `GET /api/v1/patients` (responses byte-identical), and generate `apps/web/lib/api-types.gen.ts` from the API with `scripts/generate_api_types.py`; the backend suite fails when that file is out of date.
 - Add `tests/test_speed_budget.py`: SQL-statement and time budgets for nine everyday read endpoints on synthetic data, run on every platform and on PostgreSQL in CI.
+- Fix the location recorded on a review record when its reason code is missing from the critical-field table: `field_path` is now `document.ingestion` instead of `d`, the first character of that path (a one-element tuple was written without its comma). This is a documented exception to the ingestion freeze (`docs/OPEN_DECISIONS.md`, 2026-12-25): accept/unresolved decisions and clinical writes are unchanged, and existing rows are left as they are, with no migration or backfill.
 
-Clinical ingestion, matching, dose calculations, deterministic prescription comparison and append-only writing behavior are unchanged. No schema migration is added.
+Apart from that `field_path` value, clinical ingestion, matching, dose calculations, deterministic prescription comparison and append-only writing behavior are unchanged. No schema migration is added.
 
 ## 0.2.0-rc.1 — 2026-10-05
 
