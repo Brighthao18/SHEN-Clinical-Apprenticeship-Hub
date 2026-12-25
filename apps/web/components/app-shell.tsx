@@ -16,6 +16,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { clearQueryCache } from "@/lib/query-cache";
 
 // Four daily entries; maintenance surfaces live in the secondary group and
 // stay out of the daily path (mobile bottom bar carries only the primary
@@ -69,6 +70,8 @@ export function AppShell({ children, demo = false }: { children: React.ReactNode
     try {
       const response = await fetch("/api/session", { method: "DELETE" });
       if (!response.ok) throw new Error("logout failed");
+      // 退出后内存中不再保留任何已读取的临床内容。
+      clearQueryCache();
       router.replace("/login");
       router.refresh();
     } catch {

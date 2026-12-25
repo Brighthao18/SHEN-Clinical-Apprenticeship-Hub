@@ -2,10 +2,15 @@
 
 import { ArrowRight, Search, UserRound } from "lucide-react";
 import Link from "next/link";
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { FormEvent, useState } from "react";
 
 import { EmptyState } from "@/components/empty-state";
-import { apiFetch } from "@/lib/api";
+import { Button, buttonClass } from "@/components/ui/button";
+import { controlClass } from "@/components/ui/field";
+import { PageHeader } from "@/components/ui/page-header";
+import { RefreshNotice } from "@/components/ui/refresh-notice";
+import { ListSkeleton } from "@/components/ui/skeleton";
+import { prefetchApi, useApiQuery } from "@/lib/use-api-query";
 
 type Patient = {
   id: string;
@@ -20,50 +25,27 @@ type Patient = {
 const PAGE_SIZE = 50;
 
 export function PatientDirectory() {
-  const [patients, setPatients] = useState<Patient[]>([]);
+  // `query` is the text field; `submittedQuery` + `page` are what the list
+  // on screen was asked for, and together they name the cached read.
   const [query, setQuery] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
-  const [total, setTotal] = useState(0);
   const [page, setPage] = useState(0);
-  const request = useRef<AbortController | null>(null);
+  const list = useApiQuery<{ items: Patient[]; total: number }>(
+    `/api/v1/patients?query=${encodeURIComponent(submittedQuery)}&limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`,
+  );
+  const patients = list.data?.items ?? [];
+  const total = list.data?.total ?? 0;
+  const loading = list.loading;
+  const failed = Boolean(list.error) && !list.data;
 
-  const load = useCallback(async (search = "", nextPage = 0) => {
-    request.current?.abort();
-    const controller = new AbortController();
-    request.current = controller;
-    setLoading(true);
-    setError("");
+  function show(search: string, nextPage: number) {
     setSubmittedQuery(search.trim());
-    try {
-      const data = await apiFetch<{ items: Patient[]; total: number }>(
-        `/api/v1/patients?query=${encodeURIComponent(search.trim())}&limit=${PAGE_SIZE}&offset=${nextPage * PAGE_SIZE}`,
-        { signal: controller.signal },
-      );
-      if (!controller.signal.aborted) {
-        setPatients(data.items);
-        setTotal(data.total);
-        setPage(nextPage);
-      }
-    } catch (reason) {
-      if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : "读取失败");
-    } finally {
-      if (!controller.signal.aborted) setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => void load(), 0);
-    return () => {
-      window.clearTimeout(timer);
-      request.current?.abort();
-    };
-  }, [load]);
+    setPage(nextPage);
+  }
 
   function search(event: FormEvent) {
     event.preventDefault();
-    load(query);
+    show(query, 0);
   }
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -73,9 +55,11 @@ export function PatientDirectory() {
 
   return (
     <div>
-      <p className="text-sm font-medium text-accent">纵向临床身份</p>
-      <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">患者</h1>
-      <p className="mt-2 text-sm text-subtle">以稳定患者代码和就诊时间线为中心，不把病例退化成文件夹。</p>
+      <PageHeader
+        eyebrow="纵向临床身份"
+        title="患者"
+        description="以稳定患者代码和就诊时间线为中心，不把病例退化成文件夹。"
+      />
 
       <form onSubmit={search} className="mt-6 flex max-w-xl gap-2">
         <label htmlFor="patient-query" className="sr-only">按患者代码或姓名精确查找</label>
@@ -86,26 +70,49 @@ export function PatientDirectory() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="患者代码，或完整姓名精确查找"
-            className="focus-ring w-full rounded-xl border border-line bg-raised py-2.5 pl-10 pr-3 text-sm"
+            className={`${controlClass} pl-10`}
           />
         </div>
-        <button type="submit" className="focus-ring rounded-xl bg-jade px-4 text-sm font-semibold text-white">查找</button>
+        <Button type="submit" variant="primary">查找</Button>
       </form>
 
-      {submittedQuery ? <button type="button" onClick={() => { setQuery(""); void load(); }} className="focus-ring mt-3 rounded-lg px-2 py-1 text-sm text-accent">清除搜索，查看全部患者</button> : null}
-      <div className="mt-6" aria-busy={loading}>
+      {submittedQuery ? (
+        <Button variant="ghost" size="sm" className="mt-3 text-accent" onClick={() => { setQuery(""); show("", 0); }}>
+          清除搜索，查看全部患者
+        </Button>
+      ) : null}
+      <div className="mt-6" aria-busy={loading || list.refreshing}>
         <p role="status" className="mb-3 text-sm text-subtle">
-          {loading ? "正在查找患者…" : error ? "查询未完成，请重试。" : `${showingRange}${submittedQuery ? "（搜索结果）" : ""}`}
+          {loading ? "正在查找患者…" : failed ? "查询未完成，请重试。" : `${showingRange}${submittedQuery ? "（搜索结果）" : ""}`}
         </p>
-        {loading ? <div aria-hidden="true" className="h-56 animate-pulse rounded-2xl bg-raised/60" /> : null}
-        {error ? <div role="alert"><EmptyState title="患者列表暂时无法读取" detail={error} /><button type="button" onClick={() => void load(submittedQuery, page)} className="focus-ring mt-3 rounded-xl border border-line px-4 py-2 text-sm">重试查询</button></div> : null}
-        {!loading && !error && !patients.length ? <EmptyState title={submittedQuery ? "没有匹配患者" : "尚无患者记录"} detail={submittedQuery ? "请核对完整姓名或患者代码，也可以清除搜索查看全部患者。" : "成功导入病历后，患者及就诊时间线会出现在这里。"} /> : null}
-        {!loading && !error && !patients.length && !submittedQuery ? <Link href="/imports" className="focus-ring mt-3 inline-flex rounded-xl bg-jade px-4 py-2 text-sm text-white">导入第一份病历</Link> : null}
-        {!loading && !error && patients.length ? (
+        {loading ? <ListSkeleton rows={6} label="正在查找患者" /> : null}
+        {failed ? (
+          <div role="alert">
+            <EmptyState title="患者列表暂时无法读取" detail={list.error} />
+            <Button className="mt-3" onClick={() => void list.reload()}>重试查询</Button>
+          </div>
+        ) : null}
+        {list.data && !patients.length ? (
+          <EmptyState
+            title={submittedQuery ? "没有匹配患者" : "尚无患者记录"}
+            detail={submittedQuery ? "请核对完整姓名或患者代码，也可以清除搜索查看全部患者。" : "成功导入病历后，患者及就诊时间线会出现在这里。"}
+          />
+        ) : null}
+        {list.data && !patients.length && !submittedQuery ? (
+          <Link href="/imports" className={buttonClass({ variant: "primary", className: "mt-3" })}>导入第一份病历</Link>
+        ) : null}
+        {list.data && patients.length ? (
           <>
-            <div className="surface divide-y divide-line-soft rounded-2xl">
+            <RefreshNotice error={list.error} onRetry={() => void list.reload()} className="mb-3" />
+            <div className="surface divide-y divide-line-soft overflow-hidden rounded-2xl">
               {patients.map((patient) => (
-                <Link key={patient.id} href={`/patients/${patient.id}`} className="focus-ring flex items-center gap-4 px-4 py-4 hover:bg-sunken sm:px-5">
+                <Link
+                  key={patient.id}
+                  href={`/patients/${patient.id}`}
+                  onPointerEnter={() => prefetchApi(`/api/v1/patients/${patient.id}?view=summary`)}
+                  onFocus={() => prefetchApi(`/api/v1/patients/${patient.id}?view=summary`)}
+                  className="focus-ring flex items-center gap-4 px-4 py-4 hover:bg-sunken sm:px-5"
+                >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-jade-soft text-accent"><UserRound aria-hidden="true" size={19} /></span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -123,23 +130,9 @@ export function PatientDirectory() {
             </div>
             {totalPages > 1 ? (
               <nav aria-label="患者分页" className="mt-4 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  disabled={page === 0 || loading}
-                  onClick={() => void load(submittedQuery, page - 1)}
-                  className="focus-ring rounded-xl border border-line bg-raised px-4 py-2 text-sm text-ink-soft disabled:opacity-50"
-                >
-                  上一页
-                </button>
+                <Button disabled={page === 0} onClick={() => show(submittedQuery, page - 1)}>上一页</Button>
                 <p className="text-sm text-subtle">第 {page + 1} / {totalPages} 页</p>
-                <button
-                  type="button"
-                  disabled={page + 1 >= totalPages || loading}
-                  onClick={() => void load(submittedQuery, page + 1)}
-                  className="focus-ring rounded-xl border border-line bg-raised px-4 py-2 text-sm text-ink-soft disabled:opacity-50"
-                >
-                  下一页
-                </button>
+                <Button disabled={page + 1 >= totalPages} onClick={() => show(submittedQuery, page + 1)}>下一页</Button>
               </nav>
             ) : null}
           </>

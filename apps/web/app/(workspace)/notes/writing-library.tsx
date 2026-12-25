@@ -8,11 +8,18 @@ import {
   Stamp,
 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { EmptyState } from "@/components/empty-state";
+import { Button, buttonClass } from "@/components/ui/button";
+import { controlClass } from "@/components/ui/field";
+import { Notice } from "@/components/ui/notice";
+import { PageHeader } from "@/components/ui/page-header";
+import { RefreshNotice } from "@/components/ui/refresh-notice";
+import { CardSkeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
+import { useApiQuery } from "@/lib/use-api-query";
 
 import { versionTypeLabels, type NoteVersionSummary } from "../patients/[id]/note-editor";
 
@@ -104,10 +111,7 @@ function NoteCard({ item }: { item: LibraryNoteItem }) {
             </p>
           ) : null}
         </div>
-        <Link
-          href={`/notes/${item.note_id}`}
-          className="focus-ring inline-flex shrink-0 items-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white"
-        >
+        <Link href={`/notes/${item.note_id}`} className={buttonClass({ variant: "primary", className: "shrink-0" })}>
           <FileText aria-hidden="true" size={15} />
           打开编辑
         </Link>
@@ -136,86 +140,77 @@ function NoteCard({ item }: { item: LibraryNoteItem }) {
 
 const PAGE_SIZE = 20;
 
+type LibraryPage = { items: LibraryNoteItem[]; total: number };
+
+function libraryPath(filters: { type: string; status: string; patient: string }, offset: number) {
+  const params = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(offset) });
+  if (filters.type) params.set("note_type", filters.type);
+  if (filters.status === "finalized") params.set("finalized", "true");
+  if (filters.status === "in_progress") params.set("finalized", "false");
+  if (filters.patient) params.set("patient_id", filters.patient);
+  return `/api/v1/notes?${params.toString()}`;
+}
+
 export function WritingLibrary() {
   const router = useRouter();
-  const [notes, setNotes] = useState<LibraryNoteItem[] | null>(null);
-  const [total, setTotal] = useState(0);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [patients, setPatients] = useState<PatientOption[]>([]);
   const [typeFilter, setTypeFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [patientFilter, setPatientFilter] = useState("");
   const [selectedPatient, setSelectedPatient] = useState("");
-  const [error, setError] = useState("");
-  const request = useRef<AbortController | null>(null);
+  // 第一页经内存缓存读取（再次进入立即可见、后台刷新）；“加载更多”的后续
+  // 页只属于当前筛选，筛选一变即作废。
+  const firstPagePath = libraryPath({ type: typeFilter, status: statusFilter, patient: patientFilter }, 0);
+  // keepPrevious：切换筛选时旧列表与筛选栏留在原位（标为刷新中），不整块闪掉。
+  const firstPage = useApiQuery<LibraryPage>(firstPagePath, { keepPrevious: true });
+  const directory = useApiQuery<{ items: PatientOption[] }>("/api/v1/patients?limit=100");
+  const patients = directory.data?.items ?? [];
+  const [more, setMore] = useState<{ path: string; items: LibraryNoteItem[]; total: number | null }>({
+    path: firstPagePath,
+    items: [],
+    total: null,
+  });
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState("");
+  const appended = more.path === firstPagePath ? more : null;
 
-  function setItemsForPage(
-    library: { items: LibraryNoteItem[]; total: number },
-    offset: number,
-    append: boolean,
-  ) {
-    setTotal(library.total);
-    setNotes((current) => {
-      if (!append || current === null) return library.items;
-      // 追加去重：翻页窗口之间列表发生变化时也不会显示重复卡片。
-      const known = new Set(current.map((item) => item.note_id));
-      return [...current, ...library.items.filter((item) => !known.has(item.note_id))];
-    });
-  }
-
-  const load = useCallback(
-    async (offset: number, append: boolean) => {
-      request.current?.abort();
-      const controller = new AbortController();
-      request.current = controller;
-      const params = new URLSearchParams({
-        limit: String(PAGE_SIZE),
-        offset: String(offset),
-      });
-      if (typeFilter) params.set("note_type", typeFilter);
-      if (statusFilter === "finalized") params.set("finalized", "true");
-      if (statusFilter === "in_progress") params.set("finalized", "false");
-      if (patientFilter) params.set("patient_id", patientFilter);
-      try {
-        const [library, directory] = await Promise.all([
-          apiFetch<{ items: LibraryNoteItem[]; total: number }>(`/api/v1/notes?${params.toString()}`, {
-            signal: controller.signal,
-          }),
-          apiFetch<{ items: PatientOption[] }>("/api/v1/patients?limit=100", {
-            signal: controller.signal,
-          }),
-        ]);
-        if (!controller.signal.aborted) {
-          setItemsForPage(library, offset, append);
-          setPatients(directory.items);
-          setError("");
-        }
-      } catch (reason) {
-        if (!controller.signal.aborted) {
-          setError(reason instanceof Error ? reason.message : "读取写作库失败");
-        }
-      }
-    },
-    [typeFilter, statusFilter, patientFilter],
-  );
-
-  useEffect(() => {
-    // 筛选或首载：从第一页开始。
-    const timer = window.setTimeout(() => void load(0, false), 0);
-    return () => {
-      window.clearTimeout(timer);
-      request.current?.abort();
-    };
-  }, [load]);
+  const notes = useMemo(() => {
+    if (!firstPage.data) return null;
+    // 追加去重：翻页窗口之间列表发生变化时也不会显示重复卡片。
+    const known = new Set(firstPage.data.items.map((item) => item.note_id));
+    const extra = (appended?.items ?? []).filter((item) => !known.has(item.note_id));
+    return [...firstPage.data.items, ...extra];
+  }, [firstPage.data, appended]);
+  const total = appended?.total ?? firstPage.data?.total ?? 0;
+  const error = (!firstPage.data ? firstPage.error : "") || (!directory.data ? directory.error : "");
 
   async function loadMore() {
-    if (loadingMore) return;
+    if (loadingMore || notes === null || firstPage.showingPrevious) return;
+    const forPath = firstPagePath;
     setLoadingMore(true);
+    setMoreError("");
     try {
-      await load(notes?.length ?? 0, true);
+      const page = await apiFetch<LibraryPage>(
+        libraryPath({ type: typeFilter, status: statusFilter, patient: patientFilter }, notes.length),
+      );
+      setMore((current) => {
+        const base = current.path === forPath ? current.items : [];
+        const known = new Set(base.map((item) => item.note_id));
+        return {
+          path: forPath,
+          items: [...base, ...page.items.filter((item) => !known.has(item.note_id))],
+          total: page.total,
+        };
+      });
+    } catch (reason) {
+      setMoreError(reason instanceof Error ? reason.message : "读取写作库失败");
     } finally {
       setLoadingMore(false);
     }
+  }
+
+  function reloadAll() {
+    void firstPage.reload();
+    void directory.reload();
   }
 
   const notes_ = notes ?? [];
@@ -224,18 +219,19 @@ export function WritingLibrary() {
 
   return (
     <div>
-      <p className="text-sm font-medium text-accent">用户原稿 · AI 草稿 · 用户定稿</p>
-      <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">师承写作</h1>
-      <p className="mt-2 max-w-3xl text-sm text-subtle">
-        跟师笔记与医案整理的全部版本永久保留；AI 只产出草稿，定稿权在你。最近编辑与最近定稿分别显示，定稿后继续修改不会盖掉已定稿版本。
-      </p>
+      <PageHeader
+        eyebrow="用户原稿 · AI 草稿 · 用户定稿"
+        title="师承写作"
+        description="跟师笔记与医案整理的全部版本永久保留；AI 只产出草稿，定稿权在你。最近编辑与最近定稿分别显示，定稿后继续修改不会盖掉已定稿版本。"
+      />
 
       {error ? (
-        <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <Notice tone="danger" className="mt-5">
           <p>{error}</p>
-          <button type="button" onClick={() => void load(0, false)} className="focus-ring mt-2 rounded-xl border border-red-300 bg-raised px-3 py-1.5 text-sm">重试</button>
-        </div>
+          <Button variant="danger" size="sm" className="mt-2" onClick={reloadAll}>重试</Button>
+        </Notice>
       ) : null}
+      {firstPage.data ? <RefreshNotice error={firstPage.error} onRetry={reloadAll} className="mt-5" /> : null}
 
       <section aria-labelledby="start-writing-title" className="surface mt-6 rounded-2xl p-5 sm:p-6">
         <h2 id="start-writing-title" className="text-base font-bold text-ink">发起新写作</h2>
@@ -254,7 +250,7 @@ export function WritingLibrary() {
             id="start-writing-patient"
             value={selectedPatient}
             onChange={(event) => setSelectedPatient(event.target.value)}
-            className="focus-ring min-w-0 flex-1 rounded-xl border border-line bg-raised px-3 py-2.5 text-sm sm:max-w-md"
+            className={`${controlClass} min-w-0 flex-1 sm:max-w-md`}
           >
             <option value="">选择患者…</option>
             {patients.map((patient) => (
@@ -263,18 +259,17 @@ export function WritingLibrary() {
               </option>
             ))}
           </select>
-          <button
-            type="submit"
-            disabled={!selectedPatient}
-            className="focus-ring inline-flex items-center gap-2 rounded-xl bg-jade px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
-          >
+          <Button type="submit" variant="primary" disabled={!selectedPatient}>
             进入患者工作区 <ArrowRight aria-hidden="true" size={15} />
-          </button>
+          </Button>
         </form>
       </section>
 
       {notes === null && !error ? (
-        <div className="mt-6 h-40 animate-pulse rounded-2xl bg-raised/60" aria-busy="true" />
+        <div className="mt-6 space-y-3">
+          <CardSkeleton lines={2} label="正在读取写作库" />
+          <CardSkeleton lines={2} label="正在读取写作库" />
+        </div>
       ) : null}
 
       {notes !== null && continueEditing.length ? (
@@ -321,7 +316,7 @@ export function WritingLibrary() {
           </div>
 
           {notes.length ? (
-            <div className="mt-4 space-y-3" aria-live="polite">
+            <div className={`mt-4 space-y-3 transition-opacity ${firstPage.showingPrevious ? "opacity-60" : ""}`} aria-live="polite" aria-busy={firstPage.showingPrevious}>
               {notes.map((item) => <NoteCard key={item.note_id} item={item} />)}
             </div>
           ) : (
@@ -332,16 +327,14 @@ export function WritingLibrary() {
               />
             </div>
           )}
+          {moreError ? (
+            <Notice tone="danger" className="mt-4">后续作品读取失败：{moreError}。已显示的作品不受影响，可再点一次“加载更多”。</Notice>
+          ) : null}
           {hasMore ? (
             <div className="mt-4 text-center">
-              <button
-                type="button"
-                onClick={() => void loadMore()}
-                disabled={loadingMore}
-                className="focus-ring inline-flex items-center gap-2 rounded-xl border border-line bg-raised px-4 py-2 text-sm font-medium text-ink-soft disabled:opacity-60"
-              >
+              <Button onClick={() => void loadMore()} disabled={loadingMore || firstPage.showingPrevious}>
                 {loadingMore ? "正在加载…" : `加载更多（已显示 ${notes.length}/${total} 篇）`}
-              </button>
+              </Button>
             </div>
           ) : null}
         </section>

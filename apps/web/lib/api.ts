@@ -1,3 +1,5 @@
+import { clearQueryCache, invalidateQueries } from "./query-cache.ts";
+
 export class ApiError extends Error {
   public readonly status: number;
   constructor(
@@ -13,6 +15,9 @@ export class ApiError extends Error {
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (!headers.has("Accept")) headers.set("Accept", "application/json");
+  // Any write attempt makes cached reads of other screens suspect — also one
+  // whose answer was lost, because it may still have landed on the server.
+  const isWrite = (init?.method ?? "GET").toUpperCase() !== "GET";
   let response: Response;
   try {
     response = await fetch(`/api/backend${path}`, {
@@ -21,10 +26,13 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
     headers,
     });
   } catch (reason) {
+    if (isWrite) invalidateQueries();
     if (init?.signal?.aborted) throw reason;
     throw new ApiError("无法连接服务，请检查连接。若刚提交保存或生成，请先核对结果再重试。", 0);
   }
+  if (isWrite) invalidateQueries();
   if (response.status === 401 && typeof window !== "undefined") {
+    clearQueryCache();
     // 回登录页时记住原位置：登录成功后回到刚才的编辑/列表，而不是工作台。
     const next = encodeURIComponent(`${window.location.pathname}${window.location.search}`);
     window.location.replace(`/login?next=${next}`);
